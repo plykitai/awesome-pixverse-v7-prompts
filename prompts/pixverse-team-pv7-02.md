@@ -1,6 +1,6 @@
-# PV7-02 · Four-Flavor Beverage Can Whip-Wipe Commercial (Clean Plate & Label Fidelity)
+# PV7-02 · 10s 4-Flavor Beverage Can Whip-Wipe Commercial (Plykit Lab Original)
 
-> **四口味罐装汽水擦镜旋转商广（无字幕净版 + 包装文字零糊字）**
+> **10 秒四口味汽水罐擦镜旋转商广（Plykit Lab 原创）**
 >
 > [![Watch & Remake on Plykit](https://img.shields.io/badge/Watch_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7/prompts?case=PV7-02&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
 

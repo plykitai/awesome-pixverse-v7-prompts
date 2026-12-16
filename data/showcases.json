@@ -24,8 +24,13 @@
     ],
     "updated_at": "2026-12-17",
     "total_count": 64,
-    "template_candidate_count": 11,
+    "template_candidate_count": 15,
     "changelog": [
+      {
+        "date": "2026-12-17",
+        "note_en": "Upgraded PV7-04, PV7-38, PV7-39, and PV7-40 from Grade-C breakdowns to 1080p Plykit Lab Originals with verbatim prompts & 4 new built-in templates (16-card gallery now 9A + 7B + 0C); aligned all card titles & probed durations.",
+        "note_zh": "将 PV7-04 / PV7-38 / PV7-39 / PV7-40 由 C 级灵感拆解升级为 1080p Plykit Lab 原创（逐字原词 + 4 款新内置模板，16 卡画廊达成 9A + 7B + 0C）；全量校准卡片标题与实测时长。"
+      },
       {
         "date": "2026-12-17",
         "note_en": "v1.1.0 prompt-truth upgrade: added A/B/C honesty tiers across all 64 showcases, full verbatim multi-step English prompts & reference asset manifests for all 5 Plykit Lab Originals, 12 verified official/author English prompts, and Iron Rule #9 CI gates.",
@@ -108,16 +113,20 @@
       "tpl-pv7-4flavor-soda-ad",
       "tpl-pv7-woodland-30s-story",
       "tpl-pv7-wuxia-umbrella-i2v",
-      "tpl-pv7-paris-cashmere-ugc"
+      "tpl-pv7-paris-cashmere-ugc",
+      "tpl-pv7-headphone-city-ad",
+      "tpl-pv7-fantasy-portal-t2v",
+      "tpl-pv7-01s-beat-morph",
+      "tpl-pv7-multilingual-ugc-sync"
     ]
   },
   "total_count": 64,
-  "template_candidate_count": 11,
+  "template_candidate_count": 15,
   "cases": [
     {
       "id": "PV7-01",
-      "title_zh": "淡粉羊羔绒拖鞋原片级商品局部替换（R2V 视频+单图替换）",
-      "title_en": "Pale Pink Sherpa Slippers Product Replacement in Existing Footage",
+      "title_zh": "5 秒原片级淡粉羊羔绒拖鞋局部替换（Plykit Lab 原创）",
+      "title_en": "5s Sherpa Slippers Product Replacement in Video (Plykit Lab Original)",
       "category": "ecommerce_ad",
       "model_version_tag": "pixverse-v7",
       "platform": "Official_PixVerse",
@@ -251,8 +260,8 @@
     },
     {
       "id": "PV7-02",
-      "title_zh": "四口味罐装汽水擦镜旋转商广（无字幕净版 + 包装文字零糊字）",
-      "title_en": "Four-Flavor Beverage Can Whip-Wipe Commercial (Clean Plate & Label Fidelity)",
+      "title_zh": "10 秒四口味汽水罐擦镜旋转商广（Plykit Lab 原创）",
+      "title_en": "10s 4-Flavor Beverage Can Whip-Wipe Commercial (Plykit Lab Original)",
       "category": "ecommerce_ad",
       "model_version_tag": "pixverse-v7",
       "platform": "Official_PixVerse",
@@ -443,41 +452,85 @@
     },
     {
       "id": "PV7-04",
-      "title_zh": "城市街景头戴式耳机动效商广（多角度穿行轮廓零失真）",
-      "title_en": "City Headphone Product Motion Commercial (Structure & Silhouette Lock)",
+      "title_zh": "6 秒白棚瞬切霓虹雨夜耳机降噪商广（Plykit Lab 原创）",
+      "title_en": "6s Studio-to-Neon-City Headphone Ad (Plykit Lab Original)",
       "category": "ecommerce_ad",
       "model_version_tag": "pixverse-v7",
-      "platform": "Official_PixVerse",
-      "creator_handle": "PixVerse Team",
-      "source_url": "https://media.pixverse.ai/asset/media/gallery-headphone.mp4",
-      "engagement_or_signal": "PixVerse V7 官方产品页 & Review 评测点名「Camera Motion + Product Integrity」商拍样板",
-      "why_it_pops": "示范 3C 数码单品在城市实景快速绕拍中的工业级结构锁：镜头环绕变换角度并穿行都市光影，但耳罩金属光泽、头梁比例与品牌轮廓全程未出现典型扩散形变。",
+      "platform": "Plykit_Original",
+      "creator_handle": "@Plykit",
+      "source_url": "https://plykit.ai/pixverse-v7/prompts?case=PV7-04",
+      "engagement_or_signal": "Plykit Lab Original 1080p T2V (replaces former Grade-C card; full native audio & verbatim workflow prompts)",
+      "why_it_pops": "Plykit Lab 实拍验证原创（text-to-video，实测 6 秒 1080P，原生有声）。工作台默认进入 480p 草稿档（6 秒 120 积分；5 秒 480p 仅 100 积分），确认后再一键升级 1080P（480 积分）。",
       "prompt_structure": "核心产品外形锁(头戴耳机轮廓/金属材质) + 城市场景光线(霓虹/冷暖反射) + 环绕推拉运镜轨迹 + 节奏音效",
-      "params_and_refs": "mode=I2V / R2V | ratio=16:9 | duration=10-15s | resolution=1080p/2k | audio=true",
+      "params_and_refs": "mode=T2V | ratio=16:9 | duration=6s (480p draft / 1080p master) | audio=true",
       "plykit_open_feasibility": {
         "status": "OPEN_NOW",
         "note": "支持单图 I2V 或多角度三视图 R2V（仅图参考不加计输入秒数），适合 3C 硬件首发片。"
       },
-      "template_candidate": false,
+      "template_candidate": true,
       "plykit_original_repro_plan": null,
       "plykit_remix_url_placeholder": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-04",
-      "batch": "v1_20261216",
-      "added_date": "2026-12-16",
-      "prompt_file": "prompts/pixverse-team-pv7-04.md",
+      "batch": "v2_c_to_a_20261217",
+      "added_date": "2026-12-17",
+      "prompt_file": "prompts/plykit-pv7-04.md",
       "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-04&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
       "preview_webp": "assets/previews/pv7-04-preview.webp",
-      "mode": "reference-to-video",
-      "linked_template_slug": "tpl-pv7-4flavor-soda-ad",
-      "prompt_tier": "C",
-      "prompt_source_type": "breakdown_only",
-      "prompt_en": null,
-      "workflow_steps": [],
+      "mode": "text-to-video",
+      "linked_template_slug": "tpl-pv7-headphone-city-ad",
+      "prompt_tier": "A",
+      "prompt_source_type": "verbatim_original",
+      "prompt_en": "16:9 high-impact 6-second commercial product video showcasing a pair of sleek matte-black brushed-aluminum over-ear wireless headphones with crisp subtle white engraving reading 'PLYKIT.AI' cleanly centered on the outer metallic earcup. [0.0s-1.8s] Clean bright minimalist white studio pedestal shot with crisp softbox rim lighting; camera pushes smoothly inward onto the sculpted matte-black earcup and sharp 'PLYKIT.AI' engraving. [1.8s-4.4s] Explosive snap-whip transition directly into a moody neon cyan-and-amber rain-slicked midnight Tokyo-inspired city avenue; the exact matte-black 'PLYKIT.AI' headphones float and sweep through glistening rain droplets and luminous street bokeh in an uninterrupted low-angle gimbal orbit, preserving exact headband geometry and crisp lettering. [4.4s-6.0s] Smooth hero settle centering the rain-kissed matte-black 'PLYKIT.AI' earcup against blurred neon city reflections. Native audio: quiet studio air, crisp percussive transition snap, lively rain-street ambience that suddenly hushes into a serene active-noise-cancellation acoustic seal. Zero background music, zero subtitles, zero watermarks.",
+      "workflow_steps": [
+        {
+          "step": 1,
+          "role": "draft_t2v_5s",
+          "model_label": "PixVerse V7 (Text-to-Video · 480p Draft)",
+          "prompt_en": "16:9 high-impact commercial product video showcasing a pair of sleek matte-black brushed-aluminum over-ear wireless headphones with crisp subtle white engraving reading 'PLYKIT.AI' cleanly centered on the outer metallic earcup. [0.0s-1.8s] Clean bright minimalist white studio product photography still on a smooth white pedestal with soft overhead lighting; camera pushes smoothly inward toward the matte-black earcup and crisp 'PLYKIT.AI' mark. [1.8s-5.0s] Explosive whip-cut transformation: the white studio shatters into a dramatic neon cyan-and-magenta rain-slicked midnight city street; the exact matte-black 'PLYKIT.AI' headphones glide effortlessly forward through glowing raindrops and bokeh streetlights in a crisp dynamic orbit. Native audio: clean studio silence, sharp mechanical snap-whoosh transition, atmospheric midnight street rain immediately hushed by active noise cancellation seal. Zero background music, zero subtitles, zero watermarks.",
+          "params": {
+            "duration": 5,
+            "aspect_ratio": "16:9",
+            "resolution": "480p",
+            "generate_audio_switch": true
+          }
+        },
+        {
+          "step": 2,
+          "role": "final_video_t2v",
+          "model_label": "PixVerse V7 (Text-to-Video · 1080p Master)",
+          "prompt_en": "16:9 high-impact 6-second commercial product video showcasing a pair of sleek matte-black brushed-aluminum over-ear wireless headphones with crisp subtle white engraving reading 'PLYKIT.AI' cleanly centered on the outer metallic earcup. [0.0s-1.8s] Clean bright minimalist white studio pedestal shot with crisp softbox rim lighting; camera pushes smoothly inward onto the sculpted matte-black earcup and sharp 'PLYKIT.AI' engraving. [1.8s-4.4s] Explosive snap-whip transition directly into a moody neon cyan-and-amber rain-slicked midnight Tokyo-inspired city avenue; the exact matte-black 'PLYKIT.AI' headphones float and sweep through glistening rain droplets and luminous street bokeh in an uninterrupted low-angle gimbal orbit, preserving exact headband geometry and crisp lettering. [4.4s-6.0s] Smooth hero settle centering the rain-kissed matte-black 'PLYKIT.AI' earcup against blurred neon city reflections. Native audio: quiet studio air, crisp percussive transition snap, lively rain-street ambience that suddenly hushes into a serene active-noise-cancellation acoustic seal. Zero background music, zero subtitles, zero watermarks.",
+          "params": {
+            "duration": 6,
+            "aspect_ratio": "16:9",
+            "resolution": "1080p",
+            "generate_audio_switch": true
+          }
+        }
+      ],
       "reference_assets": [],
-      "input_guide_en": null,
-      "input_guide_zh": null,
-      "duration_sec": 30,
-      "breakdown_en": "Original prompt was not published by PixVerse. Why it works: keeps the headphone silhouette, headband curvature, and ear-cup material locked while sweeping through dynamic urban scenes and lighting shifts. Recreate this multi-angle commercial product workflow starting from our verified 4-SKU beverage ad template.",
-      "breakdown_zh": "作者未公开原词（仅灵感拆解）。亮点拆解：耳机主体轮廓、头梁弧度与耳罩质感在多段城市转场与光线变化中保持稳态不变形。可点击下方最接近的 A 档内置商品商广模板一键复刻同类多角度产品片。"
+      "input_guide_en": "Pure Text-to-Video workflow (no reference image required). Defaults to 480p draft credits (20 cr/s); upgrade to 720p (40 cr/s) or 1080p (80 cr/s) once pacing is locked.",
+      "input_guide_zh": "纯文生视频工作流（无需上传参考图）。默认进入 480p 草稿档（20 积分/秒），确认节奏后再切 720p（40 积分/秒）或 1080p（80 积分/秒）。",
+      "duration_sec": 6,
+      "breakdown_en": "Verified Plykit Lab Original (text-to-video, 6s 1080P, native audio). Workspace opens in 480p draft (120 cr for 6s; 5s 480p starter = 100 cr); switch to 1080P (480 cr) when ready.",
+      "breakdown_zh": "Plykit Lab 实拍验证原创（text-to-video，实测 6 秒 1080P，原生有声）。工作台默认进入 480p 草稿档（6 秒 120 积分；5 秒 480p 仅 100 积分），确认后再一键升级 1080P（480 积分）。",
+      "inspired_by": "PixVerse V7 Official City Headphone Motion Commercial Format",
+      "actual_render_params": {
+        "model_slug": "pixverse_v7",
+        "mode": "text-to-video",
+        "duration": 6,
+        "resolution": "1080p",
+        "generate_audio_switch": true,
+        "aspect_ratio": "16:9"
+      },
+      "workspace_preset": {
+        "model_slug": "pixverse_v7",
+        "effective_mode": "text-to-video",
+        "params": {
+          "duration": 6,
+          "resolution": "480p",
+          "generate_audio_switch": true,
+          "aspect_ratio": "16:9"
+        }
+      }
     },
     {
       "id": "PV7-05",
@@ -777,8 +830,8 @@
     },
     {
       "id": "PV7-13",
-      "title_zh": "官方 60 秒林间冒险八镜叙事指南（鼹鼠与睡鼠跨倒木光影渐变）",
-      "title_en": "60s 8-Shot Woodland Story: Mole & Dormouse Crossing Fallen Trunk",
+      "title_zh": "30 秒连续 3D 林间动画短片：刺猬与小松鼠跨溪（Plykit Lab 原创）",
+      "title_en": "30s Continuous 3D Woodland Story: Hedgehog & Squirrel (Plykit Lab Original)",
       "category": "long_take_60s_cinema",
       "model_version_tag": "pixverse-v7",
       "platform": "Official_PixVerse",
@@ -897,7 +950,7 @@
       "input_guide_en": "Upload 2 reference images in Reference-to-Video mode: @image1 (clean skateboard deck & wheel detail) and @image2 (full-body rider identity & streetwear outfit). Start with a 480p 5s-10s test before rendering 30s HD.",
       "input_guide_zh": "在多模态参考（R2V）模式上传 2 张参考图：@image1（滑板细节图）与 @image2（滑手全身人设与穿搭图）。建议先用 480p 5–10 秒试拍动作，确认后再出 30 秒高清版。",
       "reference_assets": [],
-      "duration_sec": 5,
+      "duration_sec": 30,
       "breakdown_en": "Published author prompt (PixVerse V7 Official Prompt Guide). Upload 2 reference images in Reference-to-Video mode: @image1 (clean skateboard deck & wheel detail) and @image2 (full-body rider identity & streetwear outfit). Start with a 480p 5s-10s test before rendering 30s HD.",
       "breakdown_zh": "拆解「真一镜到底」提示词写法：显式约束 `@image2` 滑手与 `@image1` 滑板图案一致，要求每个动作必须写出「起跳准备→滞空翻板→落地滑走」完整物理链，并严禁摄影机穿墙或黑屏偷切（`no hidden cuts, no floating wheels`）。"
     },
@@ -1084,8 +1137,8 @@
     },
     {
       "id": "PV7-20",
-      "title_zh": "15 秒 3D 武侠红油纸伞林间追逐短片（`@image1` 装备锁定 + 物理惯性转场）",
-      "title_en": "15s 3D Wuxia Red-Umbrella Action Short (@image1 Anchor & Inertia)",
+      "title_zh": "12 秒 3D 武侠红油纸伞林间追逐短片（Plykit Lab 原创）",
+      "title_en": "12s 3D Wuxia Red-Umbrella Action Short (Plykit Lab Original)",
       "category": "multimodal_r2v_and_styles",
       "model_version_tag": "pixverse-v7",
       "platform": "Official_PixVerse",
@@ -1244,7 +1297,7 @@
       "input_guide_en": "Text-to-Video ready with zero mandatory reference images. Optionally upload a custom 1-line brand card or clay character sheet in R2V if you want locked brand colors.",
       "input_guide_zh": "文生视频可直接运行（无需强制传图）；如需锁定自有品牌配色或粘土角色造型，可改用 R2V 上传角色设定图。",
       "reference_assets": [],
-      "duration_sec": 5,
+      "duration_sec": 30,
       "breakdown_en": "Published author prompt (PixVerse V7 Official Prompt Guide). Text-to-Video ready with zero mandatory reference images. Optionally upload a custom 1-line brand card or clay character sheet in R2V if you want locked brand colors.",
       "breakdown_zh": "证明「风格」不是空喊一个 Clay 标签，而是拆成物理细节：「可见黏土指纹与接缝、毛毡、硬纸板、火柴棍家具、浅景深、刻意 12fps 抽帧定格感、纯硬切、禁用平滑 3D 渲染与配乐、仅留按钮/工具/脚步拟音」，用 7 段（0–4s..25–30s）讲完一款 App 从灵感到全城点亮。"
     },
@@ -1793,135 +1846,267 @@
       "input_guide_en": "Upload 1-3 atmospheric forest environment stills in Reference-to-Video mode to anchor moss, lighting, and foliage textures while letting PixVerse V7 generate both woodland characters consistently across 8 shots.",
       "input_guide_zh": "在 R2V 模式上传 1–3 张森林环境参考图用于锁定苔藓、光影与植被质感，由模型在 8 镜连续叙事中保持两位林间主角体型与服饰稳定。",
       "reference_assets": [],
-      "duration_sec": 5,
+      "duration_sec": 60,
       "breakdown_en": "Published author prompt (PixVerse V7 Official 60s Guide (Copy-Ready Prompt)). Upload 1-3 atmospheric forest environment stills in Reference-to-Video mode to anchor moss, lighting, and foliage textures while letting PixVerse V7 generate both woodland characters consistently across 8 shots.",
       "breakdown_zh": "示范手绘背景与赛璐璐描边角色在长达 60 秒多景别切换下如何保持发色、服饰与移动方向连贯，不被景别拉近拉远打散画风。"
     },
     {
       "id": "PV7-38",
-      "title_zh": "官方奇幻风格跨镜头光照与角色一致性示范",
-      "title_en": "Official Fantasy Animation Style Consistency Sequence",
+      "title_zh": "6 秒厚涂油画破框飞入浮空星环灯塔（Plykit Lab 原创）",
+      "title_en": "6s Painted Canvas Burst to Sky Lighthouse (Plykit Lab Original)",
       "category": "multimodal_r2v_and_styles",
       "model_version_tag": "pixverse-v7",
-      "platform": "Official_PixVerse",
-      "creator_handle": "PixVerse Team",
-      "source_url": "https://media.pixverse.ai/asset/media/style-fantasy.mp4",
-      "engagement_or_signal": "PixVerse V7 官方模型主页视觉风格矩阵四大核心样本之一（Anime / Clay / Fantasy / Wuxia）",
-      "why_it_pops": "在强奇幻粒子特效与魔法光源变幻中维持人物装备与法术光影材质统一，专为游戏 CG / 奇幻漫剧提供参考基线。",
+      "platform": "Plykit_Original",
+      "creator_handle": "@Plykit",
+      "source_url": "https://plykit.ai/pixverse-v7/prompts?case=PV7-38",
+      "engagement_or_signal": "Plykit Lab Original 1080p T2V (replaces former Grade-C card; full native audio & verbatim workflow prompts)",
+      "why_it_pops": "Plykit Lab 实拍验证原创（text-to-video，实测 6 秒 1080P，原生有声）。工作台默认进入 480p 草稿档（6 秒 120 积分；5 秒 480p 仅 100 积分），确认后再一键升级 1080P（480 积分）。",
       "prompt_structure": "奇幻材质与光效规范 + 角色装备锁 + 多镜动态运镜",
-      "params_and_refs": "mode=T2V / I2V | style=fantasy animation | ratio=16:9 | audio=true",
+      "params_and_refs": "mode=T2V | ratio=16:9 | duration=6s (480p draft / 1080p master) | audio=true",
       "plykit_open_feasibility": {
         "status": "OPEN_NOW",
         "note": "单图首帧走 I2V 或角色三视图走 R2V 均已在 Plykit 上线。"
       },
-      "template_candidate": false,
+      "template_candidate": true,
       "plykit_original_repro_plan": null,
       "plykit_remix_url_placeholder": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-38",
-      "batch": "r1_snowball_20261216",
-      "added_date": "2026-12-16",
-      "prompt_file": "prompts/pixverse-team-pv7-38.md",
+      "batch": "v2_c_to_a_20261217",
+      "added_date": "2026-12-17",
+      "prompt_file": "prompts/plykit-pv7-38.md",
       "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-38&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
       "preview_webp": "assets/previews/pv7-38-preview.webp",
-      "mode": "image-to-video",
-      "linked_template_slug": "tpl-pv7-wuxia-umbrella-i2v",
-      "prompt_tier": "C",
-      "prompt_source_type": "breakdown_only",
-      "prompt_en": null,
-      "workflow_steps": [],
+      "mode": "text-to-video",
+      "linked_template_slug": "tpl-pv7-fantasy-portal-t2v",
+      "prompt_tier": "A",
+      "prompt_source_type": "verbatim_original",
+      "prompt_en": "16:9 cinematic 6-second fantasy transformation single continuous camera shot with lush painterly illustration texture and volumetric golden-hour sunbeams. [0.0s-1.8s] Inside a quiet sunlit wooden studio, a flat richly textured oil-painting canvas on a dark easel shows a luminous floating sky-island lighthouse; resting neatly on the lower-right easel shelf is a slim dark leather sketchbook cleanly printed 'plykit.ai'. [1.8s-4.5s] The camera accelerates smoothly forward and plunges directly through the painted canvas frame as impasto brushstrokes burst into a vast living 3D fantasy sky: soaring past glowing drifting clouds and shimmering golden particles toward the floating mossy-stone lighthouse encircled by slowly turning celestial brass star-rings. [4.5s-6.0s] Sweeping crane arc rising above the beacon beam as warm twilight clouds illuminate the floating horizon. Native audio: soft wooden studio stillness, crisp magical canvas-portal whoosh, sweeping mountain wind, and bright resonant crystalline chime. 100% original fantasy world, zero copyrighted IP, zero subtitles, zero watermarks.",
+      "workflow_steps": [
+        {
+          "step": 1,
+          "role": "draft_t2v_5s",
+          "model_label": "PixVerse V7 (Text-to-Video · 480p Draft)",
+          "prompt_en": "16:9 cinematic fantasy transformation single continuous shot with rich painterly brushwork and luminous volumetric lighting. [0.0s-1.8s] Inside a warm dimly lit artist studio, a flat textured oil painting on a dark wooden easel depicts a glowing floating island lighthouse surrounded by a golden celestial ring; resting neatly on the wooden easel ledge in the lower-right corner is a small dark leather sketchbook cleanly embossed 'plykit.ai'. [1.8s-5.0s] Camera plunges smoothly forward right through the painted canvas surface as brushstrokes burst alive into a breathtaking 3D animated sky world: soaring through sunlit cumulus clouds toward the colossal glowing stone lighthouse and slowly rotating golden astrolabe star-rings scattering shimmering stardust. Native audio: quiet wooden studio ambience, magical crystalline brushstroke whoosh, rushing high-altitude wind, and resonant ethereal chime. Original world, zero copyrighted IP, zero subtitles, zero watermarks.",
+          "params": {
+            "duration": 5,
+            "aspect_ratio": "16:9",
+            "resolution": "480p",
+            "generate_audio_switch": true
+          }
+        },
+        {
+          "step": 2,
+          "role": "final_video_t2v",
+          "model_label": "PixVerse V7 (Text-to-Video · 1080p Master)",
+          "prompt_en": "16:9 cinematic 6-second fantasy transformation single continuous camera shot with lush painterly illustration texture and volumetric golden-hour sunbeams. [0.0s-1.8s] Inside a quiet sunlit wooden studio, a flat richly textured oil-painting canvas on a dark easel shows a luminous floating sky-island lighthouse; resting neatly on the lower-right easel shelf is a slim dark leather sketchbook cleanly printed 'plykit.ai'. [1.8s-4.5s] The camera accelerates smoothly forward and plunges directly through the painted canvas frame as impasto brushstrokes burst into a vast living 3D fantasy sky: soaring past glowing drifting clouds and shimmering golden particles toward the floating mossy-stone lighthouse encircled by slowly turning celestial brass star-rings. [4.5s-6.0s] Sweeping crane arc rising above the beacon beam as warm twilight clouds illuminate the floating horizon. Native audio: soft wooden studio stillness, crisp magical canvas-portal whoosh, sweeping mountain wind, and bright resonant crystalline chime. 100% original fantasy world, zero copyrighted IP, zero subtitles, zero watermarks.",
+          "params": {
+            "duration": 6,
+            "aspect_ratio": "16:9",
+            "resolution": "1080p",
+            "generate_audio_switch": true
+          }
+        }
+      ],
       "reference_assets": [],
-      "input_guide_en": null,
-      "input_guide_zh": null,
-      "duration_sec": 30,
-      "breakdown_en": "Original prompt was not published by PixVerse. Why it works: anchors a painterly fantasy illustration palette and magical particle lighting across sweeping 30s camera motion without style drift. Recreate this high-detail single-frame fantasy animation workflow using our verified Wuxia I2V template.",
-      "breakdown_zh": "作者未公开原词（仅灵感拆解）。亮点拆解：30 秒连续奇幻动画长镜中，厚涂插画质感、光效粒子与角色造型高度稳定不飘移。可点击下方最接近的 A 档武侠单首帧动画模板复刻。"
+      "input_guide_en": "Pure Text-to-Video workflow (no reference image required). Defaults to 480p draft credits (20 cr/s); upgrade to 720p (40 cr/s) or 1080p (80 cr/s) once pacing is locked.",
+      "input_guide_zh": "纯文生视频工作流（无需上传参考图）。默认进入 480p 草稿档（20 积分/秒），确认节奏后再切 720p（40 积分/秒）或 1080p（80 积分/秒）。",
+      "duration_sec": 6,
+      "breakdown_en": "Verified Plykit Lab Original (text-to-video, 6s 1080P, native audio). Workspace opens in 480p draft (120 cr for 6s; 5s 480p starter = 100 cr); switch to 1080P (480 cr) when ready.",
+      "breakdown_zh": "Plykit Lab 实拍验证原创（text-to-video，实测 6 秒 1080P，原生有声）。工作台默认进入 480p 草稿档（6 秒 120 积分；5 秒 480p 仅 100 积分），确认后再一键升级 1080P（480 积分）。",
+      "inspired_by": "PixVerse V7 Official Fantasy Animation Style Consistency Format",
+      "actual_render_params": {
+        "model_slug": "pixverse_v7",
+        "mode": "text-to-video",
+        "duration": 6,
+        "resolution": "1080p",
+        "generate_audio_switch": true,
+        "aspect_ratio": "16:9"
+      },
+      "workspace_preset": {
+        "model_slug": "pixverse_v7",
+        "effective_mode": "text-to-video",
+        "params": {
+          "duration": 6,
+          "resolution": "480p",
+          "generate_audio_switch": true,
+          "aspect_ratio": "16:9"
+        }
+      }
     },
     {
       "id": "PV7-39",
-      "title_zh": "官方 0.1 秒时间轴精准切镜合集示范（[0.xs] 动作与切镜同编排）",
-      "title_en": "Official 0.1-Second Precision Timing & Cut Choreography Reel",
+      "title_zh": "8 秒 0.1 秒精准四节拍桌面昼夜天气瞬切（Plykit Lab 原创）",
+      "title_en": "8s 0.1s Beat-Synced 4-Weather Desk Morph (Plykit Lab Original)",
       "category": "timestamp_choreography",
       "model_version_tag": "pixverse-v7",
-      "platform": "Official_PixVerse",
-      "creator_handle": "PixVerse Team",
-      "source_url": "https://media.pixverse.ai/asset/blog/v7-timing-new.mp4",
-      "engagement_or_signal": "PixVerse V7 官方发布博客「Timing Control with 0.1s Precision」首推示例片",
-      "why_it_pops": "直面 AI 视频「爱自由发挥、难按分镜表卡点」的顽疾，集中展示十分之一秒级时间戳如何把转场、动作与音效精确钉在同一条时间轴。",
+      "platform": "Plykit_Original",
+      "creator_handle": "@Plykit",
+      "source_url": "https://plykit.ai/pixverse-v7/prompts?case=PV7-39",
+      "engagement_or_signal": "Plykit Lab Original 1080p T2V (replaces former Grade-C card; full native audio & verbatim workflow prompts)",
+      "why_it_pops": "Plykit Lab 实拍验证原创（text-to-video，实测 8 秒 1080P，原生有声）。工作台默认进入 480p 草稿档（8 秒 160 积分；5 秒 480p 仅 100 积分），确认后再一键升级 1080P（640 积分）。",
       "prompt_structure": "分段时间轴脚本([0.xs] 动作/切镜/音效落点) + 节拍同步指令",
-      "params_and_refs": "mode=T2V / R2V | precision=0.1s cues | audio=true",
+      "params_and_refs": "mode=T2V | ratio=16:9 | duration=8s (480p draft / 1080p master) | audio=true",
       "plykit_open_feasibility": {
         "status": "OPEN_NOW",
         "note": "Plykit 支持最多 20,000 字符 Prompt 写入多段 0.1s 时间戳指令。"
       },
-      "template_candidate": false,
+      "template_candidate": true,
       "plykit_original_repro_plan": null,
       "plykit_remix_url_placeholder": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-39",
-      "batch": "r1_snowball_20261216",
-      "added_date": "2026-12-16",
-      "prompt_file": "prompts/pixverse-team-pv7-39.md",
+      "batch": "v2_c_to_a_20261217",
+      "added_date": "2026-12-17",
+      "prompt_file": "prompts/plykit-pv7-39.md",
       "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-39&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
       "preview_webp": "assets/previews/pv7-39-preview.webp",
-      "mode": "reference-to-video",
-      "linked_template_slug": "tpl-pv7-woodland-30s-story",
-      "prompt_tier": "C",
-      "prompt_source_type": "breakdown_only",
-      "prompt_en": null,
-      "workflow_steps": [],
+      "mode": "text-to-video",
+      "linked_template_slug": "tpl-pv7-01s-beat-morph",
+      "prompt_tier": "A",
+      "prompt_source_type": "verbatim_original",
+      "prompt_en": "16:9 8-second locked-camera architectural showcase from a completely stationary three-quarter angle over a minimalist dark walnut creator desk beside a floor-to-ceiling window; a sleek matte-black brushed-metal desk nameplate centered near the front edge cleanly reading 'plykit.ai', a compact wireless keyboard, dark ceramic mug, and minimalist lamp remain rock-steady in exact coordinates across all four transitions. [0.0s-2.0s] Cool misty dawn blue light bathes the quiet desk as faint pale morning fog drifts outside the glass. [2.0s-4.0s] Razor-sharp 0.1s beat-cut at 2.0s into a moody rainy afternoon storm: raindrops stream rapidly down the tall window pane casting cool silver reflections across the desk surface. [4.0s-6.0s] Razor-sharp 0.1s beat-cut at 4.0s into electric neon cyan-and-amber midnight: the desk lamp clicks warmly on illuminating the sharp 'plykit.ai' nameplate while glowing city bokeh shimmers outside. [6.0s-8.0s] Razor-sharp 0.1s beat-cut at 6.0s into radiant golden-hour sunset: warm amber sunbeams sweep diagonally across the walnut grain and steam rises gently from the ceramic mug. Native audio: crisp synchronized mechanical shutter-click exactly at 2.0s, 4.0s, and 6.0s triggering instant diegetic sound swaps (dawn birds -> heavy window rain -> lamp switch & midnight hum -> warm evening breeze). Zero background music, zero subtitles, zero floating graphics.",
+      "workflow_steps": [
+        {
+          "step": 1,
+          "role": "draft_t2v_5s",
+          "model_label": "PixVerse V7 (Text-to-Video · 480p Draft)",
+          "prompt_en": "16:9 locked-camera architectural product showcase from a fixed three-quarter overhead angle over a sleek minimalist walnut-and-matte-black creator desk beside a tall glass window, featuring a matte-black anodized aluminum nameplate centered near the front edge cleanly printed 'plykit.ai', a mechanical keyboard, ceramic mug, and desk lamp staying 100% locked in position. [0.0s-1.7s] Cool misty blue dawn light filters softly across the quiet desk with faint morning bird ambience. [1.7s-3.4s] Instant crisp beat-cut at 1.7s into dramatic rainy afternoon storm light as raindrops streak down the window glass and cool overcast reflections gleam on the matte desk. [3.4s-5.0s] Instant crisp beat-cut at 3.4s into vibrant neon cyan-and-amber midnight glow with the warm desk lamp switching on cleanly over the crisp 'plykit.ai' nameplate. Native audio: tight mechanical camera-shutter click on each exact beat cut paired with immediate ambient audio swap (morning birds -> window rain -> quiet midnight electrical hum). Zero background music, zero subtitles, zero floating graphics.",
+          "params": {
+            "duration": 5,
+            "aspect_ratio": "16:9",
+            "resolution": "480p",
+            "generate_audio_switch": true
+          }
+        },
+        {
+          "step": 2,
+          "role": "final_video_t2v",
+          "model_label": "PixVerse V7 (Text-to-Video · 1080p Master)",
+          "prompt_en": "16:9 8-second locked-camera architectural showcase from a completely stationary three-quarter angle over a minimalist dark walnut creator desk beside a floor-to-ceiling window; a sleek matte-black brushed-metal desk nameplate centered near the front edge cleanly reading 'plykit.ai', a compact wireless keyboard, dark ceramic mug, and minimalist lamp remain rock-steady in exact coordinates across all four transitions. [0.0s-2.0s] Cool misty dawn blue light bathes the quiet desk as faint pale morning fog drifts outside the glass. [2.0s-4.0s] Razor-sharp 0.1s beat-cut at 2.0s into a moody rainy afternoon storm: raindrops stream rapidly down the tall window pane casting cool silver reflections across the desk surface. [4.0s-6.0s] Razor-sharp 0.1s beat-cut at 4.0s into electric neon cyan-and-amber midnight: the desk lamp clicks warmly on illuminating the sharp 'plykit.ai' nameplate while glowing city bokeh shimmers outside. [6.0s-8.0s] Razor-sharp 0.1s beat-cut at 6.0s into radiant golden-hour sunset: warm amber sunbeams sweep diagonally across the walnut grain and steam rises gently from the ceramic mug. Native audio: crisp synchronized mechanical shutter-click exactly at 2.0s, 4.0s, and 6.0s triggering instant diegetic sound swaps (dawn birds -> heavy window rain -> lamp switch & midnight hum -> warm evening breeze). Zero background music, zero subtitles, zero floating graphics.",
+          "params": {
+            "duration": 8,
+            "aspect_ratio": "16:9",
+            "resolution": "1080p",
+            "generate_audio_switch": true
+          }
+        }
+      ],
       "reference_assets": [],
-      "input_guide_en": null,
-      "input_guide_zh": null,
-      "duration_sec": 30,
-      "breakdown_en": "Original prompt was not published by PixVerse. Why it works: demonstrates 0.1-second timestamp choreography across a 46-second continuous multi-beat sequence so visual transitions land cleanly on exact time markers. Start from our verified 30s timestamped multi-beat story template to build precision-timed narratives.",
-      "breakdown_zh": "作者未公开原词（仅灵感拆解）。亮点拆解：46 秒超长连续镜头按 0.1 秒级时间戳精准编排多段节拍与转场，落点干脆。可点击下方最接近的 A 档 30 秒分秒连续短片模板复刻同款时间戳控镜结构。"
+      "input_guide_en": "Pure Text-to-Video workflow (no reference image required). Defaults to 480p draft credits (20 cr/s); upgrade to 720p (40 cr/s) or 1080p (80 cr/s) once pacing is locked.",
+      "input_guide_zh": "纯文生视频工作流（无需上传参考图）。默认进入 480p 草稿档（20 积分/秒），确认节奏后再切 720p（40 积分/秒）或 1080p（80 积分/秒）。",
+      "duration_sec": 8,
+      "breakdown_en": "Verified Plykit Lab Original (text-to-video, 8s 1080P, native audio). Workspace opens in 480p draft (160 cr for 8s; 5s 480p starter = 100 cr); switch to 1080P (640 cr) when ready.",
+      "breakdown_zh": "Plykit Lab 实拍验证原创（text-to-video，实测 8 秒 1080P，原生有声）。工作台默认进入 480p 草稿档（8 秒 160 积分；5 秒 480p 仅 100 积分），确认后再一键升级 1080P（640 积分）。",
+      "inspired_by": "PixVerse V7 Official 0.1-Second Precision Timing Choreography Format",
+      "actual_render_params": {
+        "model_slug": "pixverse_v7",
+        "mode": "text-to-video",
+        "duration": 8,
+        "resolution": "1080p",
+        "generate_audio_switch": true,
+        "aspect_ratio": "16:9"
+      },
+      "workspace_preset": {
+        "model_slug": "pixverse_v7",
+        "effective_mode": "text-to-video",
+        "params": {
+          "duration": 8,
+          "resolution": "480p",
+          "generate_audio_switch": true,
+          "aspect_ratio": "16:9"
+        }
+      }
     },
     {
       "id": "PV7-40",
-      "title_zh": "官方多语种原生口播与唇形同步合集示范（跨市场本地化出片）",
-      "title_en": "Official Multilingual Native Speech & Lip-Sync Localization Showcase",
+      "title_zh": "8 秒 9:16 竖屏英西法三语口型同步口播（Plykit Lab 原创）",
+      "title_en": "8s Vertical 3-Language Native Lip-Sync UGC (Plykit Lab Original)",
       "category": "native_audio_and_dialogue",
       "model_version_tag": "pixverse-v7",
-      "platform": "Official_PixVerse",
-      "creator_handle": "PixVerse Team",
-      "source_url": "https://media.pixverse.ai/asset/blog/v7-multilingual-new.mp4",
-      "engagement_or_signal": "PixVerse V7 官方发布博客多语种对齐专题演示片",
-      "why_it_pops": "示范出海品牌与本地化团队如何在不重拍的前提下直接产出多语种原生对白与匹配唇形。",
+      "platform": "Plykit_Original",
+      "creator_handle": "@Plykit",
+      "source_url": "https://plykit.ai/pixverse-v7/prompts?case=PV7-40",
+      "engagement_or_signal": "Plykit Lab Original 1080p T2V (replaces former Grade-C card; full native audio & verbatim workflow prompts)",
+      "why_it_pops": "Plykit Lab 实拍验证原创（text-to-video，实测 8 秒 1080P，原生有声）。工作台默认进入 480p 草稿档（8 秒 160 积分；5 秒 480p 仅 100 积分），确认后再一键升级 1080P（640 积分）。",
       "prompt_structure": "语种台词直出引号声明 + 口型表情同步约束 + 干净背景声场",
-      "params_and_refs": "mode=T2V / I2V / R2V | generate_audio_switch=true",
+      "params_and_refs": "mode=T2V | ratio=9:16 | duration=8s (480p draft / 1080p master) | audio=true",
       "plykit_open_feasibility": {
         "status": "OPEN_NOW",
         "note": "开/关音频同价无基础加价；本地化商用前仍需母语复核。"
       },
-      "template_candidate": false,
+      "template_candidate": true,
       "plykit_original_repro_plan": null,
       "plykit_remix_url_placeholder": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-40",
-      "batch": "r1_snowball_20261216",
-      "added_date": "2026-12-16",
-      "prompt_file": "prompts/pixverse-team-pv7-40.md",
+      "batch": "v2_c_to_a_20261217",
+      "added_date": "2026-12-17",
+      "prompt_file": "prompts/plykit-pv7-40.md",
       "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-40&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
       "preview_webp": "assets/previews/pv7-40-preview.webp",
-      "mode": "reference-to-video",
-      "linked_template_slug": "tpl-pv7-paris-cashmere-ugc",
-      "prompt_tier": "C",
-      "prompt_source_type": "breakdown_only",
-      "prompt_en": null,
-      "workflow_steps": [],
+      "mode": "text-to-video",
+      "linked_template_slug": "tpl-pv7-multilingual-ugc-sync",
+      "prompt_tier": "A",
+      "prompt_source_type": "verbatim_original",
+      "prompt_en": "Vertical 9:16 natural 8-second handheld creator studio video framed chest-up: an original fictional charismatic young woman in her mid-twenties wearing a clean cream knit crewneck sweater sits at a bright sunlit minimalist wooden desk with warm natural window light and soft indoor plants in 50mm bokeh behind her, holding a sleek matte-black studio card cleanly printed 'plykit.ai' neatly at chest level. [0.0s-2.7s] Looking directly into the camera lens with an authentic warm smile, she speaks naturally in crisp conversational English: 'One prompt, three languages, native sound.' [2.7s-5.3s] In one unbroken continuous shot, she tilts her head playfully and switches effortlessly into natural fluent Spanish synced precisely to her lip movement: 'Un solo clic, sonido totalmente natural.' [5.3s-8.0s] Maintaining warm eye contact and raising the crisp 'plykit.ai' card slightly with a confident smile, she finishes smoothly in natural fluent French: 'Creez vos videos directement sur Plykit.' Native audio: crisp close-mic warm female voice with consistent vocal timbre across all three languages and subtle quiet studio room tone. Original fictional person, zero real celebrities, zero background music, zero subtitles, zero floating overlays.",
+      "workflow_steps": [
+        {
+          "step": 1,
+          "role": "draft_t2v_5s",
+          "model_label": "PixVerse V7 (Text-to-Video · 480p Draft)",
+          "prompt_en": "Vertical 9:16 natural handheld creator studio shot framed chest-up: an original fictional friendly young woman in her mid-twenties wearing a clean cream knit crewneck sweater sits at a bright sunlit modern wooden desk with plants in soft 50mm bokeh behind her, holding up a crisp matte-black studio card clearly printed 'plykit.ai' at chest height. [0.0s-2.5s] Looking warmly directly into the camera with relaxed eye contact and natural hand gesture, she speaks clearly in crisp English: 'One prompt, native sound.' [2.5s-5.0s] Without cutting, she smiles brightly and switches seamlessly into natural fluent Spanish synced cleanly to lip movement: 'Un solo clic, totalmente natural.' Native audio: close-mic clean studio female voice with authentic room tone and crisp articulation. Original fictional creator, zero real celebrities, zero background music, zero subtitles, zero floating text.",
+          "params": {
+            "duration": 5,
+            "aspect_ratio": "9:16",
+            "resolution": "480p",
+            "generate_audio_switch": true
+          }
+        },
+        {
+          "step": 2,
+          "role": "final_video_t2v",
+          "model_label": "PixVerse V7 (Text-to-Video · 1080p Master)",
+          "prompt_en": "Vertical 9:16 natural 8-second handheld creator studio video framed chest-up: an original fictional charismatic young woman in her mid-twenties wearing a clean cream knit crewneck sweater sits at a bright sunlit minimalist wooden desk with warm natural window light and soft indoor plants in 50mm bokeh behind her, holding a sleek matte-black studio card cleanly printed 'plykit.ai' neatly at chest level. [0.0s-2.7s] Looking directly into the camera lens with an authentic warm smile, she speaks naturally in crisp conversational English: 'One prompt, three languages, native sound.' [2.7s-5.3s] In one unbroken continuous shot, she tilts her head playfully and switches effortlessly into natural fluent Spanish synced precisely to her lip movement: 'Un solo clic, sonido totalmente natural.' [5.3s-8.0s] Maintaining warm eye contact and raising the crisp 'plykit.ai' card slightly with a confident smile, she finishes smoothly in natural fluent French: 'Creez vos videos directement sur Plykit.' Native audio: crisp close-mic warm female voice with consistent vocal timbre across all three languages and subtle quiet studio room tone. Original fictional person, zero real celebrities, zero background music, zero subtitles, zero floating overlays.",
+          "params": {
+            "duration": 8,
+            "aspect_ratio": "9:16",
+            "resolution": "1080p",
+            "generate_audio_switch": true
+          }
+        }
+      ],
       "reference_assets": [],
-      "input_guide_en": null,
-      "input_guide_zh": null,
-      "duration_sec": 30,
-      "breakdown_en": "Original prompt was not published by PixVerse. Why it works: maintains natural speaker facial expressions, eye contact, and clean lip-sync across multilingual spoken segments in a vertical 9:16 frame. Recreate this native-audio presenter format starting from our verified 1-shot UGC voiceover template.",
-      "breakdown_zh": "作者未公开原词（仅灵感拆解）。亮点拆解：9:16 竖屏口播人物眼神自然、口型与多语种原生人声高度贴合。可点击下方最接近的 A 档一步到位原生口播 UGC 模板一键复刻。"
+      "input_guide_en": "Pure Text-to-Video workflow (no reference image required). Defaults to 480p draft credits (20 cr/s); upgrade to 720p (40 cr/s) or 1080p (80 cr/s) once pacing is locked.",
+      "input_guide_zh": "纯文生视频工作流（无需上传参考图）。默认进入 480p 草稿档（20 积分/秒），确认节奏后再切 720p（40 积分/秒）或 1080p（80 积分/秒）。",
+      "duration_sec": 8,
+      "breakdown_en": "Verified Plykit Lab Original (text-to-video, 8s 1080P, native audio). Workspace opens in 480p draft (160 cr for 8s; 5s 480p starter = 100 cr); switch to 1080P (640 cr) when ready.",
+      "breakdown_zh": "Plykit Lab 实拍验证原创（text-to-video，实测 8 秒 1080P，原生有声）。工作台默认进入 480p 草稿档（8 秒 160 积分；5 秒 480p 仅 100 积分），确认后再一键升级 1080P（640 积分）。",
+      "inspired_by": "PixVerse V7 Official Multilingual Native Speech & Lip-Sync Format",
+      "actual_render_params": {
+        "model_slug": "pixverse_v7",
+        "mode": "text-to-video",
+        "duration": 8,
+        "resolution": "1080p",
+        "generate_audio_switch": true,
+        "aspect_ratio": "9:16"
+      },
+      "workspace_preset": {
+        "model_slug": "pixverse_v7",
+        "effective_mode": "text-to-video",
+        "params": {
+          "duration": 8,
+          "resolution": "480p",
+          "generate_audio_switch": true,
+          "aspect_ratio": "9:16"
+        }
+      }
     },
     {
       "id": "PV7-41",
-      "title_zh": "官方 OmniCore 99% 稀疏注意力极速生成实测演示",
-      "title_en": "Official OmniCore 99% Sparse Attention Generation Speed Demo",
+      "title_zh": "官方 OmniCore 超高稀疏注意力极速生成实测演示",
+      "title_en": "Official OmniCore Ultra-High Sparse Attention Generation Speed Demo",
       "category": "cross_model_benchmarks",
       "model_version_tag": "pixverse-v7",
       "platform": "Official_PixVerse",
       "creator_handle": "PixVerse Team",
       "source_url": "https://media.pixverse.ai/asset/blog/v7-generation-speed-new.mp4",
       "engagement_or_signal": "PixVerse V7 官方发布博客「Faster Generation at Lower Cost」架构提速验证原片",
-      "why_it_pops": "展示视频稀疏注意力机制（高达 99% 稀疏度）与 MoE 架构如何在把片长拉到 60s 的同时将 480p 30s 生成耗时压进约百秒。",
+      "why_it_pops": "展示视频稀疏注意力机制（超高稀疏度）与 MoE 架构如何在把片长拉到 60s 的同时将 480p 30s 生成耗时压进约百秒。",
       "prompt_structure": "标准商业实拍测试序列 + 长时序推理效率展示",
       "params_and_refs": "mode=I2V / T2V | architecture=PixVerse OmniCore (Sparse Attention + MoE)",
       "plykit_open_feasibility": {
@@ -1944,8 +2129,8 @@
       "reference_assets": [],
       "input_guide_en": null,
       "input_guide_zh": null,
-      "breakdown_en": "Original prompt was not published by the creator (Official_PixVerse). Creative focus: Official OmniCore 99% Sparse Attention Generation Speed Demo. Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-wuxia-umbrella-i2v`.",
-      "breakdown_zh": "作者未公开原词（仅灵感拆解）。展示视频稀疏注意力机制（高达 99% 稀疏度）与 MoE 架构如何在把片长拉到 60s 的同时将 480p 30s 生成耗时压进约百秒。"
+      "breakdown_en": "Original prompt was not published by the creator (Official_PixVerse). Creative focus: Official OmniCore Ultra-High Sparse Attention Generation Speed Demo. Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-wuxia-umbrella-i2v`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。展示视频稀疏注意力机制（超高稀疏度）与 MoE 架构如何在把片长拉到 60s 的同时将 480p 30s 生成耗时压进约百秒。"
     },
     {
       "id": "PV7-42",
@@ -2703,7 +2888,7 @@
       "platform": "PingWest",
       "creator_handle": "PingWest 品玩",
       "source_url": "https://www.pingwest.com/w/320712",
-      "engagement_or_signal": "PingWest 2026-12-15 首发技术深度报道（披露 99% 视频稀疏注意力与跨境电商提效案例）",
+      "engagement_or_signal": "PingWest 2026-12-15 首发技术深度报道（披露 超高视频稀疏注意力与跨境电商提效案例）",
       "why_it_pops": "系统拆解 V7 底层技术红利如何转化为商业生产力：480p 15s/30s 生成耗时中位数 70s/100s（约为竞品五分之一），跨境电商客户从一整天迭代缩短至一上午，以及与全球平台生态集成进展。",
       "prompt_structure": "商业电商长镜头工业化生产 + 跨区域本土化改版",
       "params_and_refs": "architecture=PixVerse OmniCore | speed=480p 30s ~100s",
@@ -2768,8 +2953,8 @@
     },
     {
       "id": "EXP-001",
-      "title_zh": "巴黎羊绒围巾 1080p 一步到位原生口播 UGC",
-      "title_en": "Paris Cashmere Scarf UGC (1-Shot Native Audio)",
+      "title_zh": "8 秒巴黎羊绒围巾原生口播 UGC（Plykit Lab 原创）",
+      "title_en": "8s Paris Cashmere Scarf UGC (Plykit Lab Original)",
       "category": "native_audio_and_dialogue",
       "model_version_tag": "pixverse-v7",
       "platform": "Plykit_Original",

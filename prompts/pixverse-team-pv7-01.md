@@ -1,6 +1,6 @@
-# PV7-01 · Pale Pink Sherpa Slippers Product Replacement in Existing Footage
+# PV7-01 · 5s Sherpa Slippers Product Replacement in Video (Plykit Lab Original)
 
-> **淡粉羊羔绒拖鞋原片级商品局部替换（R2V 视频+单图替换）**
+> **5 秒原片级淡粉羊羔绒拖鞋局部替换（Plykit Lab 原创）**
 >
 > [![Watch & Remake on Plykit](https://img.shields.io/badge/Watch_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7/prompts?case=PV7-01&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
 

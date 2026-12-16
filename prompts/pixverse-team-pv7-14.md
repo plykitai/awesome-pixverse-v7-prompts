@@ -10,7 +10,7 @@
 | **Prompt Truth Tier** | `Tier B · verbatim_author` — PixVerse V7 Official Prompt Guide |
 | **Model Version** | `pixverse-v7` |
 | **Category** | `60s Long Takes & Cinema` (`long_take_60s_cinema`) |
-| **Verified Duration** | `5s` |
+| **Verified Duration** | `30s` |
 | **Platform & Creator** | Official_PixVerse · [PixVerse Team](https://media.pixverse.ai/asset/media/camera-skateboard.mp4) |
 | **Original Post** | [Open Source Post ↗](https://media.pixverse.ai/asset/media/camera-skateboard.mp4) |
 | **Linked Built-in Template** | [`tpl-pv7-woodland-30s-story`](https://plykit.ai/templates/tpl-pv7-woodland-30s-story?utm_source=github&utm_medium=prompt_file_template&utm_campaign=awesome-pixverse-v7-prompts) |

@@ -1,6 +1,6 @@
-# EXP-001 · Paris Cashmere Scarf UGC (1-Shot Native Audio)
+# EXP-001 · 8s Paris Cashmere Scarf UGC (Plykit Lab Original)
 
-> **巴黎羊绒围巾 1080p 一步到位原生口播 UGC**
+> **8 秒巴黎羊绒围巾原生口播 UGC（Plykit Lab 原创）**
 >
 > [![Watch & Remake on Plykit](https://img.shields.io/badge/Watch_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7/prompts?case=EXP-001&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
 

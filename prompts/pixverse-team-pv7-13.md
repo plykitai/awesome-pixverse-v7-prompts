@@ -1,6 +1,6 @@
-# PV7-13 · 60s 8-Shot Woodland Story: Mole & Dormouse Crossing Fallen Trunk
+# PV7-13 · 30s Continuous 3D Woodland Story: Hedgehog & Squirrel (Plykit Lab Original)
 
-> **官方 60 秒林间冒险八镜叙事指南（鼹鼠与睡鼠跨倒木光影渐变）**
+> **30 秒连续 3D 林间动画短片：刺猬与小松鼠跨溪（Plykit Lab 原创）**
 >
 > [![Watch & Remake on Plykit](https://img.shields.io/badge/Watch_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7/prompts?case=PV7-13&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
 

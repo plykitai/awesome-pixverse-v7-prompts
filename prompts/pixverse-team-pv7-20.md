@@ -1,6 +1,6 @@
-# PV7-20 · 15s 3D Wuxia Red-Umbrella Action Short (@image1 Anchor & Inertia)
+# PV7-20 · 12s 3D Wuxia Red-Umbrella Action Short (Plykit Lab Original)
 
-> **15 秒 3D 武侠红油纸伞林间追逐短片（`@image1` 装备锁定 + 物理惯性转场）**
+> **12 秒 3D 武侠红油纸伞林间追逐短片（Plykit Lab 原创）**
 >
 > [![Watch & Remake on Plykit](https://img.shields.io/badge/Watch_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7/prompts?case=PV7-20&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
 

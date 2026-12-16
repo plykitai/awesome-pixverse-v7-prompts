@@ -10,7 +10,7 @@
 | **Prompt Truth Tier** | `Tier B · verbatim_author` — PixVerse V7 Official 60s Guide (Copy-Ready Prompt) |
 | **Model Version** | `pixverse-v7` |
 | **Category** | `Multimodal R2V & Styles` (`multimodal_r2v_and_styles`) |
-| **Verified Duration** | `5s` |
+| **Verified Duration** | `60s` |
 | **Platform & Creator** | Official_PixVerse · [PixVerse Team](https://media.pixverse.ai/asset/media/gallery-animated.mp4) |
 | **Original Post** | [Open Source Post ↗](https://media.pixverse.ai/asset/media/gallery-animated.mp4) |
 | **Linked Built-in Template** | [`tpl-pv7-4flavor-soda-ad`](https://plykit.ai/templates/tpl-pv7-4flavor-soda-ad?utm_source=github&utm_medium=prompt_file_template&utm_campaign=awesome-pixverse-v7-prompts) |

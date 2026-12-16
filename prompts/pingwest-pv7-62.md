@@ -25,7 +25,7 @@
 - **Why It Works (EN)**: Original prompt was not published by the creator (PingWest). Creative focus: PingWest Analysis: PixVerse OmniCore Sparse Architecture & 5x Generation Speed. Key workflow pattern: text-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-wuxia-umbrella-i2v`.
 - **创意拆解（ZH）**: 作者未公开原词（仅灵感拆解）。系统拆解 V7 底层技术红利如何转化为商业生产力：480p 15s/30s 生成耗时中位数 70s/100s（约为竞品五分之一），跨境电商客户从一整天迭代缩短至一上午，以及与全球平台生态集成进展。
 - **Workflow Mode**: `text-to-video`
-- **Community / Official Signal**: PingWest 2026-12-15 首发技术深度报道（披露 99% 视频稀疏注意力与跨境电商提效案例）
+- **Community / Official Signal**: PingWest 2026-12-15 首发技术深度报道（披露 超高视频稀疏注意力与跨境电商提效案例）
 
 ## Recommended Verified Built-in Template
 

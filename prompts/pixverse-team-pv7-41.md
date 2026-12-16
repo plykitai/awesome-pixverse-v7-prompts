@@ -1,6 +1,6 @@
-# PV7-41 · Official OmniCore 99% Sparse Attention Generation Speed Demo
+# PV7-41 · Official OmniCore Ultra-High Sparse Attention Generation Speed Demo
 
-> **官方 OmniCore 99% 稀疏注意力极速生成实测演示**
+> **官方 OmniCore 超高稀疏注意力极速生成实测演示**
 >
 > [![Watch & Remake on Plykit](https://img.shields.io/badge/Watch_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7/prompts?case=PV7-41&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
 
@@ -22,8 +22,8 @@
 
 > **Honesty Notice**: The creator did not publish a full verbatim prompt for this showcase. Rather than fabricating or dumping an internal summary into a prompt box, this entry provides a transparent shot breakdown and links to the closest verified Plykit Grade-A built-in template.
 
-- **Why It Works (EN)**: Original prompt was not published by the creator (Official_PixVerse). Creative focus: Official OmniCore 99% Sparse Attention Generation Speed Demo. Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-wuxia-umbrella-i2v`.
-- **创意拆解（ZH）**: 作者未公开原词（仅灵感拆解）。展示视频稀疏注意力机制（高达 99% 稀疏度）与 MoE 架构如何在把片长拉到 60s 的同时将 480p 30s 生成耗时压进约百秒。
+- **Why It Works (EN)**: Original prompt was not published by the creator (Official_PixVerse). Creative focus: Official OmniCore Ultra-High Sparse Attention Generation Speed Demo. Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-wuxia-umbrella-i2v`.
+- **创意拆解（ZH）**: 作者未公开原词（仅灵感拆解）。展示视频稀疏注意力机制（超高稀疏度）与 MoE 架构如何在把片长拉到 60s 的同时将 480p 30s 生成耗时压进约百秒。
 - **Workflow Mode**: `image-to-video`
 - **Community / Official Signal**: PixVerse V7 官方发布博客「Faster Generation at Lower Cost」架构提速验证原片
 
