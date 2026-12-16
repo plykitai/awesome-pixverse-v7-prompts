@@ -7,38 +7,41 @@
 | Field | Value |
 | :--- | :--- |
 | **Case ID** | `PV7-28` |
+| **Prompt Truth Tier** | `Tier B · verbatim_author` — PixVerse V7 Official Prompt Guide (Case 7) |
 | **Model Version** | `pixverse-v7` |
 | **Category** | `Native Audio & Dialogue` (`native_audio_and_dialogue`) |
 | **Platform & Creator** | Official_PixVerse · [PixVerse Team](https://media.pixverse.ai/asset/media/audio-korean.mp4) |
 | **Original Post** | [Open Source Post ↗](https://media.pixverse.ai/asset/media/audio-korean.mp4) |
+| **Linked Built-in Template** | [`tpl-pv7-paris-cashmere-ugc`](https://plykit.ai/templates/tpl-pv7-paris-cashmere-ugc?utm_source=github&utm_medium=prompt_file_template&utm_campaign=awesome-pixverse-v7-prompts) |
 | **Plykit Live Feasibility** | `OPEN_NOW` — 开/关音频同价；教学类短片交付前需由熟手或母语者检查口型与操作顺序准确性。 |
 | **Added Date / Batch** | `2026-12-16` (`v1_20261216`) |
 
 ---
 
-## Prompt Structure / Reproducible Blueprint
+## Published Author Prompt (Verbatim)
 
-> Note: Structured workflow breakdown distilled from the public showcase for reproducible creation (not claimed as a verbatim copy unless quoted by the creator).
-
-```text
-咖啡师与透明手冲壶设定 + 引号韩语三步教学台词 + 同步动作链(中心慢注→停顿焖蒸→画圆注水) + 禁用配乐与字幕
-```
-
-## Parameters & References
+> Source: **PixVerse V7 Official Prompt Guide (Case 7)** ([Original Post ↗](https://media.pixverse.ai/asset/media/audio-korean.mp4))
 
 ```text
-mode=T2V / I2V | audio=true (Korean native speech + cafe ambience)
+An adult Korean barista stands behind a wooden café counter with a white dripper containing a paper filter and a transparent glass server. In natural Korean she says: “물을 한꺼번에 붓지 말고, 가운데부터 천천히 부어 주세요. 커피가 충분히 젖으면 잠깐 기다립니다. 그다음 작은 원을 그리며 물을 더해 보세요.” She lifts a gooseneck kettle and pours slowly from the center, pauses as the grounds bloom, then continues in small circles. Keep both her face and hands visible. Match lip movement and pour timing to the instruction. Use café ambience without distracting music or captions.
 ```
 
-## Why It Works & Signal
+## Input Preparation Guide
 
-- **Creative Breakdown**: 极佳示范「步骤型教学视频」如何用原生口播替代后期配音：韩语台词拆成三句（「不要一次倒完，从中心慢注」→「咖啡粉充分浸湿后稍等」→「接着画小圆圈注水」），且画面同步完成对应动作与咖啡馆白噪音。
+- **EN**: Text-to-Video ready, or attach a pour-over coffee setup still in Image-to-Video. Adjust the Korean spoken line and pour timing to match your café or tutorial script.
+- **ZH**: 可直接文生视频运行，或在 I2V 上传手冲咖啡吧台首帧图；按你的教程台词替换韩语对白与注水节奏。
+
+## Parameters & Signal
+
+- **Workflow Mode**: `image-to-video`
+- **Creative Breakdown (ZH)**: 极佳示范「步骤型教学视频」如何用原生口播替代后期配音：韩语台词拆成三句（「不要一次倒完，从中心慢注」→「咖啡粉充分浸湿后稍等」→「接着画小圆圈注水」），且画面同步完成对应动作与咖啡馆白噪音。
 - **Community / Official Signal**: PixVerse V7 官方 Prompt Guide Case 7（多语种实用教学片声画对齐标杆）
 
 ## Watch HD Audio & One-Click Remake on Plykit
 
 - **Playable Gallery Card (EN)**: [▶ Watch & Remake `PV7-28` on Plykit](https://plykit.ai/pixverse-v7/prompts?case=PV7-28&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
-- **Direct Workspace Prefill (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-28&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
+- **Built-in Template (EN)**: [🧩 Open `tpl-pv7-paris-cashmere-ugc` Template](https://plykit.ai/templates/tpl-pv7-paris-cashmere-ugc?utm_source=github&utm_medium=prompt_file_template&utm_campaign=awesome-pixverse-v7-prompts)
+- **Direct Workspace (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-28&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
 - **中文可播画廊卡片**: [▶ 在 Plykit 中文站观看与一键复刻 `PV7-28`](https://plykit.ai/zh/pixverse-v7/prompts?case=PV7-28&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
 
 ---

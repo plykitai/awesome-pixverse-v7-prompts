@@ -7,38 +7,36 @@
 | Field | Value |
 | :--- | :--- |
 | **Case ID** | `PV7-55` |
+| **Prompt Truth Tier** | `Tier C · breakdown_only` — Original Prompt Not Published |
 | **Model Version** | `pixverse-v7` |
 | **Category** | `60s Long Takes & Cinema` (`long_take_60s_cinema`) |
 | **Platform & Creator** | YouTube · [NOBYZONE ai](https://www.youtube.com/watch?v=tlQWZ3XCe3c) |
 | **Original Post** | [Open Source Post ↗](https://www.youtube.com/watch?v=tlQWZ3XCe3c) |
+| **Linked Built-in Template** | [`tpl-pv7-woodland-30s-story`](https://plykit.ai/templates/tpl-pv7-woodland-30s-story?utm_source=github&utm_medium=prompt_file_template&utm_campaign=awesome-pixverse-v7-prompts) |
 | **Plykit Live Feasibility** | `OPEN_NOW` — 支持 21:9 宽银幕与 16:9 电影画幅直接输出。 |
 | **Added Date / Batch** | `2026-12-16` (`r1_snowball_20261216`) |
 
 ---
 
-## Prompt Structure / Reproducible Blueprint
+## Creative Breakdown (Original Prompt Not Published)
 
-> Note: Structured workflow breakdown distilled from the public showcase for reproducible creation (not claimed as a verbatim copy unless quoted by the creator).
+> **Honesty Notice**: The creator did not publish a full verbatim prompt for this showcase. Rather than fabricating or dumping an internal summary into a prompt box, this entry provides a transparent shot breakdown and links to the closest verified Plykit Grade-A built-in template.
 
-```text
-戏剧张力布光 + 人物神态特写切换 + 氛围配乐收尾
-```
-
-## Parameters & References
-
-```text
-mode=T2V / I2V | ratio=16:9 | genre=indie short film
-```
-
-## Why It Works & Signal
-
-- **Creative Breakdown**: 展现独立 AI 电影作者如何把暗调光影、悬疑表演节奏与配音音效融合为具有完整情绪结尾的短片。
+- **Why It Works (EN)**: Original prompt was not published by the creator (YouTube). Creative focus: THE LAST LAUGH — PixVerse V7 Short Film. Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-woodland-30s-story`.
+- **创意拆解（ZH）**: 作者未公开原词（仅灵感拆解）。展现独立 AI 电影作者如何把暗调光影、悬疑表演节奏与配音音效融合为具有完整情绪结尾的短片。
+- **Workflow Mode**: `image-to-video`
 - **Community / Official Signal**: YouTube oEmbed Verified · AI 短片导演 NOBYZONE 首发实拍作品
+
+## Recommended Verified Built-in Template
+
+- **Closest Grade-A Template (EN)**: [⚡ Recreate with `tpl-pv7-woodland-30s-story` on Plykit](https://plykit.ai/templates/tpl-pv7-woodland-30s-story?utm_source=github&utm_medium=prompt_file_template&utm_campaign=awesome-pixverse-v7-prompts)
+- **同类 A 档内置模板（ZH）**: [⚡ 使用 `tpl-pv7-woodland-30s-story` 一键复刻](https://plykit.ai/zh/templates/tpl-pv7-woodland-30s-story?utm_source=github&utm_medium=prompt_file_template_zh&utm_campaign=awesome-pixverse-v7-prompts)
 
 ## Watch HD Audio & One-Click Remake on Plykit
 
 - **Playable Gallery Card (EN)**: [▶ Watch & Remake `PV7-55` on Plykit](https://plykit.ai/pixverse-v7/prompts?case=PV7-55&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
-- **Direct Workspace Prefill (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-55&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
+- **Built-in Template (EN)**: [🧩 Open `tpl-pv7-woodland-30s-story` Template](https://plykit.ai/templates/tpl-pv7-woodland-30s-story?utm_source=github&utm_medium=prompt_file_template&utm_campaign=awesome-pixverse-v7-prompts)
+- **Direct Workspace (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-55&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
 - **中文可播画廊卡片**: [▶ 在 Plykit 中文站观看与一键复刻 `PV7-55`](https://plykit.ai/zh/pixverse-v7/prompts?case=PV7-55&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
 
 ---

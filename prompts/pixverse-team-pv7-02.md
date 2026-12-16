@@ -7,40 +7,81 @@
 | Field | Value |
 | :--- | :--- |
 | **Case ID** | `PV7-02` |
+| **Prompt Truth Tier** | `Tier A · verbatim_original` — **Plykit Lab Original** (Inspired by PixVerse V7 Multi-SKU Beverage Commercial Format) |
 | **Model Version** | `pixverse-v7` |
 | **Category** | `E-Commerce & Commercial Ads` (`ecommerce_ad`) |
+| **Verified Duration** | `10s` |
 | **Platform & Creator** | Official_PixVerse · [PixVerse Team](https://media.pixverse.ai/asset/blog/v7-product-new.mp4) |
 | **Original Post** | [Open Source Post ↗](https://media.pixverse.ai/asset/blog/v7-product-new.mp4) |
+| **Linked Built-in Template** | [`tpl-pv7-4flavor-soda-ad`](https://plykit.ai/templates/tpl-pv7-4flavor-soda-ad?utm_source=github&utm_medium=prompt_file_template&utm_campaign=awesome-pixverse-v7-prompts) |
 | **Plykit Live Feasibility** | `OPEN_NOW` — Plykit R2V 仅传 image_references 时不加收输入秒数，直接按输出秒数计费（最高 2K）；仍建议极小配料表字样留后期图层叠加。 |
 | **Added Date / Batch** | `2026-12-16` (`v1_20261216`) |
 
 ---
 
-## Prompt Structure / Reproducible Blueprint
+## Plykit Lab Original — Verbatim Workflow Prompts
 
-> Note: Structured workflow breakdown distilled from the public showcase for reproducible creation (not claimed as a verbatim copy unless quoted by the creator).
+> **Plykit Lab Original** (Inspired by PixVerse V7 Multi-SKU Beverage Commercial Format). Every prompt below is the exact English prompt used to produce this showcase (zero summary formulas). Workspace opens in low-barrier `480p` draft mode by default; upgrade to `1080p` / `2K` anytime.
 
-```text
-商品多SKU参考锁(@can1..@can4) + 转场语法(水果前景擦镜 + 旋转匹配剪辑) + 物理质感约束(金属冷凝水珠/冷饮无误出热气) + 净版输出指令(no subtitles, no overlay text)
-```
+### Step 1 · Seedream 5 Flash (2K Text-to-Image) (`generate_can_lime`)
 
-## Parameters & References
+**Parameters**: `{"aspect_ratio": "9:16", "resolution": "2K"}`
 
 ```text
-mode=R2V(纯图参考) / I2V | refs=多SKU参考图 | ratio=9:16 或 16:9 | resolution=1080p/2k | audio=true
+Ultra-crisp 9:16 commercial beverage studio photography of a single chilled 330ml matte emerald-lime aluminum sparkling water can covered in cold condensation droplets, minimalist original label reading 'SOLARIS SPARK' in clean modern sans-serif and 'ZESTY LIME' below with subtle geometric citrus lines, centered on a dark slate studio plinth with dramatic teal rim lighting. Zero real beverage brands, zero clutter.
 ```
 
-## Why It Works & Signal
+### Step 2 · Seedream 5 Flash (2K Text-to-Image) (`generate_can_peach`)
 
-- **Creative Breakdown**: 解决 AI 商广最致命的「多 SKU 串色与罐身小字糊成乱码」：通过水果擦镜与旋转匹配剪辑连续切换四款口味，罐身主标、330ml 小字、拉环磨砂质感与冷凝水珠高度一致，且支持输出无字幕、无花字、无配乐净版底片方便后期叠促销价。
-- **Community / Official Signal**: PixVerse V7 官方发布博客「Faithful Product Rendering」首推案例 + 新智元/卡尔同款实测（FIZZ CLUB / 330ml 小字清晰）
-- **Original Remake Plan (Plykit Template Candidate)**: 用 Seedream 5 Flash 设计 100% 原创虚构气泡水品牌「SOLARIS SPARK」青柠绿与白桃粉两款 330ml 铝罐正面图（@lime_can, @peach_can），规避现实饮料版权。 | Params: `model=pixverse-v7, mode=reference-to-video, aspect_ratio=9:16, duration=10s, image_references=[@lime_can, @peach_can], generate_audio_switch=true`
+**Parameters**: `{"aspect_ratio": "9:16", "resolution": "2K"}`
 
+```text
+Ultra-crisp 9:16 commercial beverage studio photography of a single chilled 330ml matte blush-peach aluminum sparkling water can covered in cold condensation droplets, minimalist original label reading 'SOLARIS SPARK' in clean modern sans-serif and 'WHITE PEACH' below with subtle geometric peach lines, centered on a dark slate studio plinth with warm golden-coral rim lighting. Zero real beverage brands, zero clutter.
+```
+
+### Step 3 · Seedream 5 Flash (2K Text-to-Image) (`generate_can_berry`)
+
+**Parameters**: `{"aspect_ratio": "9:16", "resolution": "2K"}`
+
+```text
+Ultra-crisp 9:16 commercial beverage studio photography of a single chilled 330ml matte deep-berry violet aluminum sparkling water can covered in cold condensation droplets, minimalist original label reading 'SOLARIS SPARK' in clean modern sans-serif and 'WILD BERRY' below with subtle geometric berry lines, centered on a dark slate studio plinth with vibrant magenta-cyan rim lighting. Zero real beverage brands, zero clutter.
+```
+
+### Step 4 · Seedream 5 Flash (2K Text-to-Image) (`generate_can_yuzu`)
+
+**Parameters**: `{"aspect_ratio": "9:16", "resolution": "2K"}`
+
+```text
+Ultra-crisp 9:16 commercial beverage studio photography of a single chilled 330ml matte golden-yuzu yellow aluminum sparkling water can covered in cold condensation droplets, minimalist original label reading 'SOLARIS SPARK' in clean modern sans-serif and 'GOLDEN YUZU' below with subtle geometric sun lines, centered on a dark slate studio plinth with crisp amber rim lighting. Zero real beverage brands, zero clutter.
+```
+
+### Step 5 · PixVerse V7 (Reference-to-Video) (`final_video_r2v`)
+
+**Parameters**: `{"duration": 10, "aspect_ratio": "9:16", "resolution": "2k", "generate_audio_switch": true, "image_refs": ["@lime", "@peach", "@berry", "@yuzu"]}`
+
+```text
+Ultra-crisp 2K 9:16 commercial beverage wipe-cut showcase on a dark reflective slate studio plinth with volumetric cold mist, clean plate with zero subtitles or overlay graphics, keeping exact sharp typography on every can label. [0.0s-2.5s] Hero macro push-in and low-angle orbit around @lime gleaming with cold condensation droplets; sharp metallic can-pop click and crisp effervescent fizz. [2.5s-5.0s] A fresh lime slice whips right across the lens at 2.5s as an invisible wipe-cut directly into @peach rotating smoothly through rose-gold chilled vapor. [5.0s-7.5s] Sparkling water droplets sweep diagonally across frame at 5.0s revealing @berry spinning under dramatic violet-cyan rim lighting with crisp ice clinks. [7.5s-10.0s] A golden citrus mist burst wipes across lens at 7.5s into @yuzu glowing in warm amber rim light, pulling back smoothly to showcase all four chilled cans lined up cleanly on dark slate. High-impact commercial foley: crisp aluminum tab snap, fizzing bubbles, splash whooshes, and clean punchy percussion.
+```
+
+## Preloaded Reference Assets
+
+| Role | Type | Label | Asset Link |
+| :--- | :--- | :--- | :--- |
+| `subject` | `image` | Zesty Lime Can (@lime) | [Open Asset ↗](https://cdn.plykit.ai/media/pixverse-v7/pv7-02/refs/pv7-02-can-lime.webp) |
+| `subject` | `image` | White Peach Can (@peach) | [Open Asset ↗](https://cdn.plykit.ai/media/pixverse-v7/pv7-02/refs/pv7-02-can-peach.webp) |
+| `subject` | `image` | Wild Berry Can (@berry) | [Open Asset ↗](https://cdn.plykit.ai/media/pixverse-v7/pv7-02/refs/pv7-02-can-berry.webp) |
+| `subject` | `image` | Golden Yuzu Can (@yuzu) | [Open Asset ↗](https://cdn.plykit.ai/media/pixverse-v7/pv7-02/refs/pv7-02-can-yuzu.webp) |
+
+## Input & Draft Guidance
+
+- **EN**: Preloaded Plykit Lab reference assets included. Defaults to 480p draft credits; switch to 1080p or 2K once motion looks right.
+- **ZH**: 已预装 Plykit Lab 实拍配套参考素材。默认进入 480p 低门槛草稿档，确认动作后再一键切换 1080p/2K。
 
 ## Watch HD Audio & One-Click Remake on Plykit
 
 - **Playable Gallery Card (EN)**: [▶ Watch & Remake `PV7-02` on Plykit](https://plykit.ai/pixverse-v7/prompts?case=PV7-02&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
-- **Direct Workspace Prefill (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-02&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
+- **Built-in Template (EN)**: [🧩 Open `tpl-pv7-4flavor-soda-ad` Template](https://plykit.ai/templates/tpl-pv7-4flavor-soda-ad?utm_source=github&utm_medium=prompt_file_template&utm_campaign=awesome-pixverse-v7-prompts)
+- **Direct Workspace (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-02&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
 - **中文可播画廊卡片**: [▶ 在 Plykit 中文站观看与一键复刻 `PV7-02`](https://plykit.ai/zh/pixverse-v7/prompts?case=PV7-02&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
 
 ---

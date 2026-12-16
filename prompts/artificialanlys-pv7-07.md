@@ -7,38 +7,44 @@
 | Field | Value |
 | :--- | :--- |
 | **Case ID** | `PV7-07` |
+| **Prompt Truth Tier** | `Tier B · partial_author` — Artificial Analysis (@ArtificialAnlys) X post (public excerpt) |
 | **Model Version** | `pixverse-v7` |
 | **Category** | `E-Commerce & Commercial Ads` (`ecommerce_ad`) |
 | **Platform & Creator** | X · [@ArtificialAnlys](https://x.com/ArtificialAnlys/status/2132718255215444108) |
 | **Original Post** | [Open Source Post ↗](https://x.com/ArtificialAnlys/status/2132718255215444108) |
+| **Linked Built-in Template** | [`tpl-pv7-4flavor-soda-ad`](https://plykit.ai/templates/tpl-pv7-4flavor-soda-ad?utm_source=github&utm_medium=prompt_file_template&utm_campaign=awesome-pixverse-v7-prompts) |
 | **Plykit Live Feasibility** | `OPEN_NOW` — 纯 T2V 即可在 Plykit 直接复现此大空间写实商拍光影质感。 |
 | **Added Date / Batch** | `2026-12-16` (`v1_20261216`) |
 
 ---
 
-## Prompt Structure / Reproducible Blueprint
+## Published Author Prompt (Partial Excerpt)
 
-> Note: Structured workflow breakdown distilled from the public showcase for reproducible creation (not claimed as a verbatim copy unless quoted by the creator).
+> **Partial Excerpt Notice**: Public excerpt published by the creator; extend the ending beats before running a 480p draft.
+> **节选说明**：作者仅公开了前段英文原词节选，运行 480p 试片前请补全结尾镜头与声景。
 
-```text
-质感定位(Clean photorealistic product-demo footage) + 宏大工业空间(huge empty aircraft hangar) + 自然光位(bright daylight)
-```
-
-## Parameters & References
+> Source: **Artificial Analysis (@ArtificialAnlys) X post (public excerpt)** ([Original Post ↗](https://x.com/ArtificialAnlys/status/2132718255215444108))
 
 ```text
-mode=T2V | ratio=16:9 | resolution=1080p | audio=true
+Clean photorealistic product-demo footage inside a huge empty aircraft hangar, bright daylight coming in through the open doors. A red shipping container sits along the left wall. A chest-high stack of wooden pallets stands in the exact centre of the…
 ```
 
-## Why It Works & Signal
+## Input Preparation Guide
 
-- **Creative Breakdown**: 直接曝光登上 AA-Video-T2V v2.1 榜首的真实评测 Prompt 之一：巨大空旷机库内的干净商业产品演示画面，检验大纵深工业建筑透视、自然日光漫反射与地面金属质感真实度。
+- **EN**: Partial public benchmark excerpt (Text-to-Video 16:9). Extend the excerpt with your own camera motion, product action, and soundscape cues before running a 480p draft.
+- **ZH**: 此为公开基准评测的前半段原词节选（文生视频 16:9）；运行 480p 草稿前请自行补全后半段运镜、动作与声景指令。
+
+## Parameters & Signal
+
+- **Workflow Mode**: `text-to-video`
+- **Creative Breakdown (ZH)**: 直接曝光登上 AA-Video-T2V v2.1 榜首的真实评测 Prompt 之一：巨大空旷机库内的干净商业产品演示画面，检验大纵深工业建筑透视、自然日光漫反射与地面金属质感真实度。
 - **Community / Official Signal**: Artificial Analysis 官方推特 2026-12-15 实测帖（#1 T2V 榜单代表性评测样本）
 
 ## Watch HD Audio & One-Click Remake on Plykit
 
 - **Playable Gallery Card (EN)**: [▶ Watch & Remake `PV7-07` on Plykit](https://plykit.ai/pixverse-v7/prompts?case=PV7-07&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
-- **Direct Workspace Prefill (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-07&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
+- **Built-in Template (EN)**: [🧩 Open `tpl-pv7-4flavor-soda-ad` Template](https://plykit.ai/templates/tpl-pv7-4flavor-soda-ad?utm_source=github&utm_medium=prompt_file_template&utm_campaign=awesome-pixverse-v7-prompts)
+- **Direct Workspace (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-07&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
 - **中文可播画廊卡片**: [▶ 在 Plykit 中文站观看与一键复刻 `PV7-07`](https://plykit.ai/zh/pixverse-v7/prompts?case=PV7-07&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
 
 ---

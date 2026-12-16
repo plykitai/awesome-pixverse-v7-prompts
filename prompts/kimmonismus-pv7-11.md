@@ -7,38 +7,36 @@
 | Field | Value |
 | :--- | :--- |
 | **Case ID** | `PV7-11` |
+| **Prompt Truth Tier** | `Tier C · breakdown_only` — Original Prompt Not Published |
 | **Model Version** | `pixverse-v7` |
 | **Category** | `0.1s Timestamp Choreography` (`timestamp_choreography`) |
 | **Platform & Creator** | X · [@kimmonismus](https://x.com/kimmonismus/status/2132857523342643591) |
 | **Original Post** | [Open Source Post ↗](https://x.com/kimmonismus/status/2132857523342643591) |
+| **Linked Built-in Template** | [`tpl-pv7-woodland-30s-story`](https://plykit.ai/templates/tpl-pv7-woodland-30s-story?utm_source=github&utm_medium=prompt_file_template&utm_campaign=awesome-pixverse-v7-prompts) |
 | **Plykit Live Feasibility** | `OPEN_NOW` — Plykit 支持高达 20,000 字符 Prompt，可完整写入多段 0.1s 精确时间戳脚本。 |
 | **Added Date / Batch** | `2026-12-16` (`v1_20261216`) |
 
 ---
 
-## Prompt Structure / Reproducible Blueprint
+## Creative Breakdown (Original Prompt Not Published)
 
-> Note: Structured workflow breakdown distilled from the public showcase for reproducible creation (not claimed as a verbatim copy unless quoted by the creator).
+> **Honesty Notice**: The creator did not publish a full verbatim prompt for this showcase. Rather than fabricating or dumping an internal summary into a prompt box, this entry provides a transparent shot breakdown and links to the closest verified Plykit Grade-A built-in template.
 
-```text
-场景状态锚定 + [0.xs] 关键事件触发点 + 视听同步收束
-```
-
-## Parameters & References
-
-```text
-mode=T2V / I2V | precision=0.1s cues | audio=true
-```
-
-## Why It Works & Signal
-
-- **Creative Breakdown**: 点中传统视频模型的核心痛点——「画面写得很细，但根本控制不了动作究竟在第几秒发生」；直接展示 PixVerse V7 十分之一秒级时间戳如何让创作者把控节奏权。
+- **Why It Works (EN)**: Original prompt was not published by the creator (X). Creative focus: X Breakdown: Why 0.1-Second Prompt Timestamps Change AI Video Direction. Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-woodland-30s-story`.
+- **创意拆解（ZH）**: 作者未公开原词（仅灵感拆解）。点中传统视频模型的核心痛点——「画面写得很细，但根本控制不了动作究竟在第几秒发生」；直接展示 PixVerse V7 十分之一秒级时间戳如何让创作者把控节奏权。
+- **Workflow Mode**: `image-to-video`
 - **Community / Official Signal**: X 知名 AI 评测 KOL @kimmonismus（Chubby♨️）首发当日热评与视频示范
+
+## Recommended Verified Built-in Template
+
+- **Closest Grade-A Template (EN)**: [⚡ Recreate with `tpl-pv7-woodland-30s-story` on Plykit](https://plykit.ai/templates/tpl-pv7-woodland-30s-story?utm_source=github&utm_medium=prompt_file_template&utm_campaign=awesome-pixverse-v7-prompts)
+- **同类 A 档内置模板（ZH）**: [⚡ 使用 `tpl-pv7-woodland-30s-story` 一键复刻](https://plykit.ai/zh/templates/tpl-pv7-woodland-30s-story?utm_source=github&utm_medium=prompt_file_template_zh&utm_campaign=awesome-pixverse-v7-prompts)
 
 ## Watch HD Audio & One-Click Remake on Plykit
 
 - **Playable Gallery Card (EN)**: [▶ Watch & Remake `PV7-11` on Plykit](https://plykit.ai/pixverse-v7/prompts?case=PV7-11&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
-- **Direct Workspace Prefill (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-11&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
+- **Built-in Template (EN)**: [🧩 Open `tpl-pv7-woodland-30s-story` Template](https://plykit.ai/templates/tpl-pv7-woodland-30s-story?utm_source=github&utm_medium=prompt_file_template&utm_campaign=awesome-pixverse-v7-prompts)
+- **Direct Workspace (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-11&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
 - **中文可播画廊卡片**: [▶ 在 Plykit 中文站观看与一键复刻 `PV7-11`](https://plykit.ai/zh/pixverse-v7/prompts?case=PV7-11&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
 
 ---

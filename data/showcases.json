@@ -14,7 +14,7 @@
       "`T2V`, single-frame `I2V`, and multimodal `R2V` (up to 30 images + 5 videos + 5 audio tracks with `@ref_name` binding).",
       "Continuous `3–60s` whole-second duration, `0.1s` timestamp prompting (up to 20,000 chars), and `480p / 720p / 1080p / 2K` output.",
       "Optional native audio (`generate_audio_switch`) at zero extra base credit surcharge.",
-      "Plykit live credits (Option A): `480p = 20 cr/s` (`5s = 100 cr`, fits 120 free starter credits), `720p = 40 cr/s`, `1080p = 80 cr/s`, `2K = 150 cr/s`."
+      "Plykit live credits: `480p = 20 cr/s` (`5s = 100 cr`, fits 120 free starter credits), `720p = 40 cr/s`, `1080p = 80 cr/s`, `2K = 150 cr/s`."
     ],
     "honest_boundaries_en": [
       "`I2V` takes a single start frame only (no `end_image_url` first-last-frame interpolation and no `aspect_ratio` override); use `R2V` for multi-image continuity.",
@@ -26,6 +26,11 @@
     "total_count": 64,
     "template_candidate_count": 11,
     "changelog": [
+      {
+        "date": "2026-12-17",
+        "note_en": "v1.1.0 prompt-truth upgrade: added A/B/C honesty tiers across all 64 showcases, full verbatim multi-step English prompts & reference asset manifests for all 5 Plykit Lab Originals, 12 verified official/author English prompts, and Iron Rule #9 CI gates.",
+        "note_zh": "v1.1.0 真实提示词升级：全库 64 例落实 A/B/C 三档诚实分级，5 款原创全面输出多步完整英文原词与参考素材清单，收录 12 条已核官方/作者公开英文原词，并在 sync_readme.py --check 固化铁律第 9 条硬门禁。"
+      },
       {
         "date": "2026-12-17",
         "note_en": "v1.0.0 upgrade: added 60s Highlight Reel with chapters, GitHub Release v1.0.0 downloadable 1080p MP4 bundle, 16-card animated WebP grid with 3-way link separation, EXP-001 (total 64), and compact text-only index for all remaining showcases.",
@@ -97,7 +102,14 @@
         "title": "Try PixVerse V7 on Plykit (Open Prompts)"
       }
     ],
-    "chapters_locked": true
+    "chapters_locked": true,
+    "valid_template_slugs": [
+      "tpl-pv7-r2v-footwear-swap",
+      "tpl-pv7-4flavor-soda-ad",
+      "tpl-pv7-woodland-30s-story",
+      "tpl-pv7-wuxia-umbrella-i2v",
+      "tpl-pv7-paris-cashmere-ugc"
+    ]
   },
   "total_count": 64,
   "template_candidate_count": 11,
@@ -131,7 +143,111 @@
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-01.md",
       "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-01&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
-      "preview_webp": "assets/previews/pv7-01-preview.webp"
+      "preview_webp": "assets/previews/pv7-01-preview.webp",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-r2v-footwear-swap",
+      "prompt_tier": "A",
+      "prompt_source_type": "verbatim_original",
+      "inspired_by": "PixVerse V7 Official Prompt Guide Case 8 (In-Video Product Swap)",
+      "prompt_en": "Keep the exact indoor hardwood living room, warm morning window lighting, camera motion, leg movement, cream linen pants, gray socks, and natural footstep sounds from @walk completely unchanged, but seamlessly replace the plain slate-blue sandals on both feet with the fluffy cream-apricot knit house slippers from @slipper. Preserve realistic knit fabric compression, sole contact shadows on the oak floor, and natural walking physics. Zero text, zero logos.",
+      "workflow_steps": [
+        {
+          "step": 1,
+          "role": "generate_product_ref",
+          "model_label": "Seedream 5 Flash (2K Text-to-Image)",
+          "prompt_en": "Clean luxury e-commerce studio product photography of a single pair of original cream-apricot chunky knit fluffy house slippers with thick sculpted off-white cloud soles, neatly angled three-quarter view on a pure seamless warm white studio floor with soft diffused daylight and crisp tactile knit fiber texture. Zero brand logos, zero text, zero watermarks.",
+          "params": {
+            "aspect_ratio": "1:1",
+            "resolution": "2K"
+          }
+        },
+        {
+          "step": 2,
+          "role": "generate_base_still",
+          "model_label": "Seedream 5 Flash (2K Text-to-Image)",
+          "prompt_en": "Candid 9:16 vertical low-angle indoor lifestyle photo showing only the lower legs and feet of a person wearing relaxed cream linen lounge pants, plain light-gray cotton socks, and plain slate-blue slide sandals stepping casually across a sunlit warm oak hardwood living room floor beside a woven beige rug. Natural window morning light, realistic smartphone camera depth of field, NO face visible, zero logos, zero text.",
+          "params": {
+            "aspect_ratio": "9:16",
+            "resolution": "2K"
+          }
+        },
+        {
+          "step": 3,
+          "role": "generate_base_video",
+          "model_label": "PixVerse V7 (Image-to-Video)",
+          "prompt_en": "Smooth natural handheld smartphone video tracking the feet as the person takes three relaxed indoor steps forward across the warm oak hardwood floor, pauses briefly to tilt one foot slightly to show the footwear comfortably in sunlit morning light, then takes one more gentle step onto the woven beige rug. Soft natural indoor footsteps on hardwood floor, quiet sunlit room ambience, zero music, zero text.",
+          "params": {
+            "duration": 5,
+            "resolution": "720p",
+            "generate_audio_switch": true
+          }
+        },
+        {
+          "step": 4,
+          "role": "final_video_r2v",
+          "model_label": "PixVerse V7 (Reference-to-Video)",
+          "prompt_en": "Keep the exact indoor hardwood living room, warm morning window lighting, camera motion, leg movement, cream linen pants, gray socks, and natural footstep sounds from @walk completely unchanged, but seamlessly replace the plain slate-blue sandals on both feet with the fluffy cream-apricot knit house slippers from @slipper. Preserve realistic knit fabric compression, sole contact shadows on the oak floor, and natural walking physics. Zero text, zero logos.",
+          "params": {
+            "duration": 5,
+            "aspect_ratio": "9:16",
+            "resolution": "1080p",
+            "generate_audio_switch": true,
+            "video_refs": [
+              "@walk"
+            ],
+            "image_refs": [
+              "@slipper"
+            ]
+          }
+        }
+      ],
+      "duration_sec": 5,
+      "actual_render_params": {
+        "model_slug": "pixverse_v7",
+        "mode": "reference-to-video",
+        "duration": 5,
+        "resolution": "1080p",
+        "generate_audio_switch": true,
+        "aspect_ratio": "9:16"
+      },
+      "workspace_preset": {
+        "model_slug": "pixverse_v7",
+        "effective_mode": "reference-to-video",
+        "params": {
+          "duration": 5,
+          "resolution": "480p",
+          "generate_audio_switch": true,
+          "aspect_ratio": "9:16"
+        }
+      },
+      "reference_assets": [
+        {
+          "role": "reference",
+          "type": "video",
+          "label_en": "Original Walking Base Video (@walk · 5s)",
+          "label_zh": "原片试穿参考视频（@walk · 5 秒）",
+          "thumb_url": "https://cdn.plykit.ai/media/pixverse-v7/pv7-01/refs/pv7-01-base-video-poster.webp",
+          "video_url": "https://cdn.plykit.ai/media/pixverse-v7/pv7-01/refs/pv7-01-base-video.mp4"
+        },
+        {
+          "role": "subject",
+          "type": "image",
+          "label_en": "Replacement Slippers (@slipper)",
+          "label_zh": "替换拖鞋商品图（@slipper）",
+          "thumb_url": "https://cdn.plykit.ai/media/pixverse-v7/pv7-01/refs/pv7-01-slipper.webp"
+        },
+        {
+          "role": "start_frame",
+          "type": "image",
+          "label_en": "Base Walking Still (Step 1)",
+          "label_zh": "基础试穿首帧静图（步骤 1）",
+          "thumb_url": "https://cdn.plykit.ai/media/pixverse-v7/pv7-01/refs/pv7-01-base-still.webp"
+        }
+      ],
+      "input_guide_en": "Preloaded Plykit Lab reference assets included. Defaults to 480p draft credits; switch to 1080p or 2K once motion looks right.",
+      "input_guide_zh": "已预装 Plykit Lab 实拍配套参考素材。默认进入 480p 低门槛草稿档，确认动作后再一键切换 1080p/2K。",
+      "breakdown_en": "Verified Plykit Lab Original (reference-to-video, 5s 1080P, native audio).",
+      "breakdown_zh": "直击跨境电商与信息流投流最大痛点「已有爆款实拍片直接换 SKU」：用 `@video1` 保留原片模特动作、房间光影、运镜节奏与口播语音，仅把脚上及手持的拖鞋 1:1 替换为 `@image1` 淡粉卷毛露趾拖鞋，从正面穿戴、低角度仰拍到近景手持纹理均稳态一致。"
     },
     {
       "id": "PV7-02",
@@ -162,7 +278,126 @@
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-02.md",
       "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-02&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
-      "preview_webp": "assets/previews/pv7-02-preview.webp"
+      "preview_webp": "assets/previews/pv7-02-preview.webp",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-4flavor-soda-ad",
+      "prompt_tier": "A",
+      "prompt_source_type": "verbatim_original",
+      "inspired_by": "PixVerse V7 Multi-SKU Beverage Commercial Format",
+      "prompt_en": "Ultra-crisp 2K 9:16 commercial beverage wipe-cut showcase on a dark reflective slate studio plinth with volumetric cold mist, clean plate with zero subtitles or overlay graphics, keeping exact sharp typography on every can label. [0.0s-2.5s] Hero macro push-in and low-angle orbit around @lime gleaming with cold condensation droplets; sharp metallic can-pop click and crisp effervescent fizz. [2.5s-5.0s] A fresh lime slice whips right across the lens at 2.5s as an invisible wipe-cut directly into @peach rotating smoothly through rose-gold chilled vapor. [5.0s-7.5s] Sparkling water droplets sweep diagonally across frame at 5.0s revealing @berry spinning under dramatic violet-cyan rim lighting with crisp ice clinks. [7.5s-10.0s] A golden citrus mist burst wipes across lens at 7.5s into @yuzu glowing in warm amber rim light, pulling back smoothly to showcase all four chilled cans lined up cleanly on dark slate. High-impact commercial foley: crisp aluminum tab snap, fizzing bubbles, splash whooshes, and clean punchy percussion.",
+      "workflow_steps": [
+        {
+          "step": 1,
+          "role": "generate_can_lime",
+          "model_label": "Seedream 5 Flash (2K Text-to-Image)",
+          "prompt_en": "Ultra-crisp 9:16 commercial beverage studio photography of a single chilled 330ml matte emerald-lime aluminum sparkling water can covered in cold condensation droplets, minimalist original label reading 'SOLARIS SPARK' in clean modern sans-serif and 'ZESTY LIME' below with subtle geometric citrus lines, centered on a dark slate studio plinth with dramatic teal rim lighting. Zero real beverage brands, zero clutter.",
+          "params": {
+            "aspect_ratio": "9:16",
+            "resolution": "2K"
+          }
+        },
+        {
+          "step": 2,
+          "role": "generate_can_peach",
+          "model_label": "Seedream 5 Flash (2K Text-to-Image)",
+          "prompt_en": "Ultra-crisp 9:16 commercial beverage studio photography of a single chilled 330ml matte blush-peach aluminum sparkling water can covered in cold condensation droplets, minimalist original label reading 'SOLARIS SPARK' in clean modern sans-serif and 'WHITE PEACH' below with subtle geometric peach lines, centered on a dark slate studio plinth with warm golden-coral rim lighting. Zero real beverage brands, zero clutter.",
+          "params": {
+            "aspect_ratio": "9:16",
+            "resolution": "2K"
+          }
+        },
+        {
+          "step": 3,
+          "role": "generate_can_berry",
+          "model_label": "Seedream 5 Flash (2K Text-to-Image)",
+          "prompt_en": "Ultra-crisp 9:16 commercial beverage studio photography of a single chilled 330ml matte deep-berry violet aluminum sparkling water can covered in cold condensation droplets, minimalist original label reading 'SOLARIS SPARK' in clean modern sans-serif and 'WILD BERRY' below with subtle geometric berry lines, centered on a dark slate studio plinth with vibrant magenta-cyan rim lighting. Zero real beverage brands, zero clutter.",
+          "params": {
+            "aspect_ratio": "9:16",
+            "resolution": "2K"
+          }
+        },
+        {
+          "step": 4,
+          "role": "generate_can_yuzu",
+          "model_label": "Seedream 5 Flash (2K Text-to-Image)",
+          "prompt_en": "Ultra-crisp 9:16 commercial beverage studio photography of a single chilled 330ml matte golden-yuzu yellow aluminum sparkling water can covered in cold condensation droplets, minimalist original label reading 'SOLARIS SPARK' in clean modern sans-serif and 'GOLDEN YUZU' below with subtle geometric sun lines, centered on a dark slate studio plinth with crisp amber rim lighting. Zero real beverage brands, zero clutter.",
+          "params": {
+            "aspect_ratio": "9:16",
+            "resolution": "2K"
+          }
+        },
+        {
+          "step": 5,
+          "role": "final_video_r2v",
+          "model_label": "PixVerse V7 (Reference-to-Video)",
+          "prompt_en": "Ultra-crisp 2K 9:16 commercial beverage wipe-cut showcase on a dark reflective slate studio plinth with volumetric cold mist, clean plate with zero subtitles or overlay graphics, keeping exact sharp typography on every can label. [0.0s-2.5s] Hero macro push-in and low-angle orbit around @lime gleaming with cold condensation droplets; sharp metallic can-pop click and crisp effervescent fizz. [2.5s-5.0s] A fresh lime slice whips right across the lens at 2.5s as an invisible wipe-cut directly into @peach rotating smoothly through rose-gold chilled vapor. [5.0s-7.5s] Sparkling water droplets sweep diagonally across frame at 5.0s revealing @berry spinning under dramatic violet-cyan rim lighting with crisp ice clinks. [7.5s-10.0s] A golden citrus mist burst wipes across lens at 7.5s into @yuzu glowing in warm amber rim light, pulling back smoothly to showcase all four chilled cans lined up cleanly on dark slate. High-impact commercial foley: crisp aluminum tab snap, fizzing bubbles, splash whooshes, and clean punchy percussion.",
+          "params": {
+            "duration": 10,
+            "aspect_ratio": "9:16",
+            "resolution": "2k",
+            "generate_audio_switch": true,
+            "image_refs": [
+              "@lime",
+              "@peach",
+              "@berry",
+              "@yuzu"
+            ]
+          }
+        }
+      ],
+      "duration_sec": 10,
+      "actual_render_params": {
+        "model_slug": "pixverse_v7",
+        "mode": "reference-to-video",
+        "duration": 10,
+        "resolution": "2k",
+        "generate_audio_switch": true,
+        "aspect_ratio": "9:16"
+      },
+      "workspace_preset": {
+        "model_slug": "pixverse_v7",
+        "effective_mode": "reference-to-video",
+        "params": {
+          "duration": 10,
+          "resolution": "480p",
+          "generate_audio_switch": true,
+          "aspect_ratio": "9:16"
+        }
+      },
+      "reference_assets": [
+        {
+          "role": "subject",
+          "type": "image",
+          "label_en": "Zesty Lime Can (@lime)",
+          "label_zh": "青柠口味罐（@lime）",
+          "thumb_url": "https://cdn.plykit.ai/media/pixverse-v7/pv7-02/refs/pv7-02-can-lime.webp"
+        },
+        {
+          "role": "subject",
+          "type": "image",
+          "label_en": "White Peach Can (@peach)",
+          "label_zh": "白桃口味罐（@peach）",
+          "thumb_url": "https://cdn.plykit.ai/media/pixverse-v7/pv7-02/refs/pv7-02-can-peach.webp"
+        },
+        {
+          "role": "subject",
+          "type": "image",
+          "label_en": "Wild Berry Can (@berry)",
+          "label_zh": "莓果口味罐（@berry）",
+          "thumb_url": "https://cdn.plykit.ai/media/pixverse-v7/pv7-02/refs/pv7-02-can-berry.webp"
+        },
+        {
+          "role": "subject",
+          "type": "image",
+          "label_en": "Golden Yuzu Can (@yuzu)",
+          "label_zh": "金柚口味罐（@yuzu）",
+          "thumb_url": "https://cdn.plykit.ai/media/pixverse-v7/pv7-02/refs/pv7-02-can-yuzu.webp"
+        }
+      ],
+      "input_guide_en": "Preloaded Plykit Lab reference assets included. Defaults to 480p draft credits; switch to 1080p or 2K once motion looks right.",
+      "input_guide_zh": "已预装 Plykit Lab 实拍配套参考素材。默认进入 480p 低门槛草稿档，确认动作后再一键切换 1080p/2K。",
+      "breakdown_en": "Verified Plykit Lab Original (reference-to-video, 10s 2K, native audio).",
+      "breakdown_zh": "解决 AI 商广最致命的「多 SKU 串色与罐身小字糊成乱码」：通过水果擦镜与旋转匹配剪辑连续切换四款口味，罐身主标、330ml 小字、拉环磨砂质感与冷凝水珠高度一致，且支持输出无字幕、无花字、无配乐净版底片方便后期叠促销价。"
     },
     {
       "id": "PV7-03",
@@ -192,7 +427,19 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-03.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-03&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-03&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-4flavor-soda-ad",
+      "prompt_tier": "B",
+      "prompt_source_type": "verbatim_author",
+      "prompt_source_label": "PixVerse V7 Official Prompt Guide (Case 6)",
+      "prompt_en": "An adult French presenter stands at a bright home display table. She gently drapes a burgundy knitted scarf over her shoulders, then brings the knit texture closer to the camera. Facing the camera, she says in natural French: “Cette écharpe est douce et facile à assortir. Vous pouvez la porter autour du cou ou simplement sur les épaules. Regardez la maille : elle apporte une jolie texture à une tenue toute simple.” Her gestures are unhurried and her lip movement follows the spoken words. Keep the scarf's color and knit pattern consistent. Use quiet room ambience and no subtitles or added claims.",
+      "workflow_steps": [],
+      "input_guide_en": "Text-to-Video ready, or upload 1 portrait still of your knitwear/apparel item in Image-to-Video for stricter garment fidelity. Swap the French spoken line for your product message.",
+      "input_guide_zh": "可直接文生视频运行，或在 I2V 模式上传 1 张服装首帧图提高商品还原度；可将法语台词替换为你的产品口播文案。",
+      "reference_assets": [],
+      "breakdown_en": "Published author prompt (PixVerse V7 Official Prompt Guide (Case 6)). Text-to-Video ready, or upload 1 portrait still of your knitwear/apparel item in Image-to-Video for stricter garment fidelity. Swap the French spoken line for your product message.",
+      "breakdown_zh": "把「模特动作节拍 × 原生法语台词 × 商品织物特写」放进同一遍生成，无需单独找法语配音员再对口型：先将酒红针织围巾披肩，再把细腻针织纹理凑近镜头，口型与法语介绍句严丝合缝。"
     },
     {
       "id": "PV7-04",
@@ -218,7 +465,19 @@
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-04.md",
       "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-04&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
-      "preview_webp": "assets/previews/pv7-04-preview.webp"
+      "preview_webp": "assets/previews/pv7-04-preview.webp",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-4flavor-soda-ad",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "duration_sec": 30,
+      "breakdown_en": "Original prompt was not published by PixVerse. Why it works: keeps the headphone silhouette, headband curvature, and ear-cup material locked while sweeping through dynamic urban scenes and lighting shifts. Recreate this multi-angle commercial product workflow starting from our verified 4-SKU beverage ad template.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。亮点拆解：耳机主体轮廓、头梁弧度与耳罩质感在多段城市转场与光线变化中保持稳态不变形。可点击下方最接近的 A 档内置商品商广模板一键复刻同类多角度产品片。"
     },
     {
       "id": "PV7-05",
@@ -243,7 +502,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/flash-cash-pv7-05.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-05&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-05&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-4flavor-soda-ad",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: I Made a 60-Second Christmas Commercial in ONE AI Generation (PixVerse V7). Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-4flavor-soda-ad`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。直观验证 PixVerse V7「60 秒连续单遍」在节日电商营销上的生产力意义：过去需要拆 6–10 条短片剪辑的圣诞礼物故事广告，如今一条 Prompt 直接交付完整起承转合。"
     },
     {
       "id": "PV7-06",
@@ -268,7 +538,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/renderhour-pv7-06.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-06&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-06&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "text-to-video",
+      "linked_template_slug": "tpl-pv7-4flavor-soda-ad",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (RenderHour). Creative focus: Ocean-View Living Room 3s 1080p Vertical Architectural Shot With Sound. Key workflow pattern: text-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-4flavor-soda-ad`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。极简却极具商业参考价值的地产/民宿空镜样本：公开透明展示 3 秒 1080×1920 竖屏推进海景窗帘微动与轻柔海浪声的实跑效果，并实算同档 1080p 成本显著低于 Kling 4.0 / 4.5 Preview。"
     },
     {
       "id": "PV7-07",
@@ -293,7 +574,21 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/artificialanlys-pv7-07.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-07&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-07&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "text-to-video",
+      "linked_template_slug": "tpl-pv7-4flavor-soda-ad",
+      "prompt_tier": "B",
+      "prompt_source_type": "partial_author",
+      "prompt_source_label": "Artificial Analysis (@ArtificialAnlys) X post (public excerpt)",
+      "prompt_en": "Clean photorealistic product-demo footage inside a huge empty aircraft hangar, bright daylight coming in through the open doors. A red shipping container sits along the left wall. A chest-high stack of wooden pallets stands in the exact centre of the…",
+      "workflow_steps": [],
+      "input_guide_en": "Partial public benchmark excerpt (Text-to-Video 16:9). Extend the excerpt with your own camera motion, product action, and soundscape cues before running a 480p draft.",
+      "input_guide_zh": "此为公开基准评测的前半段原词节选（文生视频 16:9）；运行 480p 草稿前请自行补全后半段运镜、动作与声景指令。",
+      "partial_notice_en": "Public excerpt published by the creator; extend the ending beats before running a 480p draft.",
+      "partial_notice_zh": "作者仅公开了前段英文原词节选，运行 480p 试片前请补全结尾镜头与声景。",
+      "reference_assets": [],
+      "breakdown_en": "Published author prompt (Artificial Analysis (@ArtificialAnlys) X post (public excerpt)). Partial public benchmark excerpt (Text-to-Video 16:9). Extend the excerpt with your own camera motion, product action, and soundscape cues before running a 480p draft.",
+      "breakdown_zh": "直接曝光登上 AA-Video-T2V v2.1 榜首的真实评测 Prompt 之一：巨大空旷机库内的干净商业产品演示画面，检验大纵深工业建筑透视、自然日光漫反射与地面金属质感真实度。"
     },
     {
       "id": "PV7-08",
@@ -323,7 +618,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-08.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-08&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-08&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (Official_PixVerse). Creative focus: 30s Five-Performer Industrial Station Dance MV (8-Phrase 0.1s Timing). Key workflow pattern: reference-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-woodland-30s-story`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。用精确到百分之一秒的 `[0.0–3.75s]` / `[3.75–7.5s]` / `[7.5–11.25s]` 八段音乐乐句切分 30 秒，5 位舞者在废弃地铁站的俯拍、横移与 C 位交接中始终保持发型、面容、服装不串位，且严格锁定「纯器乐舞曲、不乱开口对嘴」。"
     },
     {
       "id": "PV7-09",
@@ -348,7 +654,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/ai-videos-lab-pv7-09.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-09&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-09&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: PixVerse V7 vs Seedance 2.5: Can AI Follow Orders?. Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-woodland-30s-story`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。直面专业视频创作者最关心的「听话能力」：把 PixVerse V7 与 Seedance 2.5 放在同一组高难度约束提示词下比对，检验 V7 是否真能做到不擅自加戏、按时间点切镜。"
     },
     {
       "id": "PV7-10",
@@ -373,7 +690,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/creator-pv7-10.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-10&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-10&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "text-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (Ifeng). Creative focus: Finger-Snap Snowfall at 4.9s Timestamp Frame-Audit (0.033s Accuracy). Key workflow pattern: text-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-woodland-30s-story`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。硬核工程级检验：测试连打五次响指房间五次变化，并指定第 4.9 秒窗外开始下雪（30fps 应为 4s27 帧），实测成片第 4s28 帧窗外飘雪——误差仅 1 帧（约 0.033 秒）！同时实测峡谷树叶冲浪第 3.3s / 7.8s 腾空落地与跨镜对白提前切走。"
     },
     {
       "id": "PV7-11",
@@ -398,7 +726,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/kimmonismus-pv7-11.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-11&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-11&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (X). Creative focus: X Breakdown: Why 0.1-Second Prompt Timestamps Change AI Video Direction. Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-woodland-30s-story`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。点中传统视频模型的核心痛点——「画面写得很细，但根本控制不了动作究竟在第几秒发生」；直接展示 PixVerse V7 十分之一秒级时间戳如何让创作者把控节奏权。"
     },
     {
       "id": "PV7-12",
@@ -423,7 +762,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/ai-lab-pv7-12.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-12&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-12&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: Japanese Hands-On: 0.1s Timing Control & High Cross-Shot Consistency. Key workflow pattern: reference-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-woodland-30s-story`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。聚焦二次元与日系角色创作最敏感的「角色五官/服饰不崩 + 0.1 秒分镜切拍」实测，为动画 PV / 漫剧赛道提供跨语言实证参考。"
     },
     {
       "id": "PV7-13",
@@ -454,7 +804,63 @@
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-13.md",
       "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-13&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
-      "preview_webp": "assets/previews/pv7-13-preview.webp"
+      "preview_webp": "assets/previews/pv7-13-preview.webp",
+      "mode": "text-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "A",
+      "prompt_source_type": "verbatim_original",
+      "inspired_by": "PixVerse V7 Official 60s Woodland Continuous Narrative Format",
+      "prompt_en": "16:9 heartwarming 30-second continuous theatrical 3D animated woodland short film with rich painterly lighting, volumetric forest sunbeams, and tactile fur and fabric detail, starring two original fictional animal companions: a brave young hedgehog wearing an olive-green hooded cloak and a lively red squirrel wearing a cozy cream knit scarf. [0.0s-6.0s] Smooth dolly glide through a sunlit misty pine forest clearing; the hedgehog adjusts his olive hood while gazing down at a rushing crystal stream blocked by a wide mossy fallen log. [6.0s-12.0s] The cream-scarf squirrel scampers effortlessly halfway across the mossy log, pauses to balance on a tiny fern sprout, and beckons warmly with a bright reassuring smile. [12.0s-19.0s] Camera tracks low beside the hedgehog as he carefully places one paw then another onto the damp bark, wobbling slightly over rushing water droplets while a golden butterfly flutters past his nose. [19.0s-25.0s] The squirrel reaches out a tiny paw to steady him; together they hop safely onto the sunlit meadow bank covered in glowing wildflowers and floating pollen motes. [25.0s-30.0s] Sweeping cinematic crane rise as both companions look out over a breathtaking golden-hour forest valley, sharing a triumphant high-five as warm sunset light bathes the treetops. Continuous immersive natural soundscape: gentle rushing stream, chirping woodland birds, soft pawsteps on moss, tiny joyful squeaks, and an uplifting warm orchestral folk score. Zero text.",
+      "workflow_steps": [
+        {
+          "step": 1,
+          "role": "draft_t2v_10s",
+          "model_label": "PixVerse V7 (Text-to-Video · 480p Draft)",
+          "prompt_en": "16:9 heartwarming theatrical 3D animated forest adventure film with lush Studio-grade lighting, dappled golden sunlight, and rich moss textures, starring two original characters: a curious young hedgehog wearing an olive-green hooded cloak and a nimble red squirrel wearing a soft cream knit scarf. [0.0s-5.0s] Continuous gentle tracking shot through an ancient mossy woodland as the olive-hooded hedgehog hesitates at the edge of a sparkling forest stream beside a fallen moss-covered log. [5.0s-10.0s] The cream-scarf squirrel darts playfully across the log, turns back with an encouraging wave, and the hedgehog takes a brave first step forward as sunbeams break through the canopy. Warm acoustic woodland ambience: babbling brook, rustling leaves, tiny paws on damp bark, and gentle whimsical flute-and-string score.",
+          "params": {
+            "duration": 10,
+            "aspect_ratio": "16:9",
+            "resolution": "480p",
+            "generate_audio_switch": true
+          }
+        },
+        {
+          "step": 2,
+          "role": "final_video_t2v",
+          "model_label": "PixVerse V7 (Text-to-Video · 1080p Master)",
+          "prompt_en": "16:9 heartwarming 30-second continuous theatrical 3D animated woodland short film with rich painterly lighting, volumetric forest sunbeams, and tactile fur and fabric detail, starring two original fictional animal companions: a brave young hedgehog wearing an olive-green hooded cloak and a lively red squirrel wearing a cozy cream knit scarf. [0.0s-6.0s] Smooth dolly glide through a sunlit misty pine forest clearing; the hedgehog adjusts his olive hood while gazing down at a rushing crystal stream blocked by a wide mossy fallen log. [6.0s-12.0s] The cream-scarf squirrel scampers effortlessly halfway across the mossy log, pauses to balance on a tiny fern sprout, and beckons warmly with a bright reassuring smile. [12.0s-19.0s] Camera tracks low beside the hedgehog as he carefully places one paw then another onto the damp bark, wobbling slightly over rushing water droplets while a golden butterfly flutters past his nose. [19.0s-25.0s] The squirrel reaches out a tiny paw to steady him; together they hop safely onto the sunlit meadow bank covered in glowing wildflowers and floating pollen motes. [25.0s-30.0s] Sweeping cinematic crane rise as both companions look out over a breathtaking golden-hour forest valley, sharing a triumphant high-five as warm sunset light bathes the treetops. Continuous immersive natural soundscape: gentle rushing stream, chirping woodland birds, soft pawsteps on moss, tiny joyful squeaks, and an uplifting warm orchestral folk score. Zero text.",
+          "params": {
+            "duration": 30,
+            "aspect_ratio": "16:9",
+            "resolution": "1080p",
+            "generate_audio_switch": true
+          }
+        }
+      ],
+      "duration_sec": 30,
+      "actual_render_params": {
+        "model_slug": "pixverse_v7",
+        "mode": "text-to-video",
+        "duration": 30,
+        "resolution": "1080p",
+        "generate_audio_switch": true,
+        "aspect_ratio": "16:9"
+      },
+      "workspace_preset": {
+        "model_slug": "pixverse_v7",
+        "effective_mode": "text-to-video",
+        "params": {
+          "duration": 30,
+          "resolution": "480p",
+          "generate_audio_switch": true,
+          "aspect_ratio": "16:9"
+        }
+      },
+      "reference_assets": [],
+      "input_guide_en": "Pure Text-to-Video workflow (no reference image required). Defaults to 480p draft credits; upgrade to 1080p once pacing is locked.",
+      "input_guide_zh": "纯文生视频工作流（无需上传参考图）。默认进入 480p 草稿档，确认节奏后再切 1080p。",
+      "breakdown_en": "Verified Plykit Lab Original (text-to-video, 30s 1080P, native audio).",
+      "breakdown_zh": "确立 60s 长叙事的黄金工程法则：先定义「起点→障碍→合作解决→结局」因果链，把场景参考图和角色描述职责分离，规定「右→左」统一行进方向与「冷紫林荫→暖金日光」光影过渡，让 8 个镜头（0–7s..52–60s）在同一地理空间连贯展开。"
     },
     {
       "id": "PV7-14",
@@ -480,7 +886,20 @@
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-14.md",
       "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-14&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
-      "preview_webp": "assets/previews/pv7-14-preview.webp"
+      "preview_webp": "assets/previews/pv7-14-preview.webp",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "B",
+      "prompt_source_type": "verbatim_author",
+      "prompt_source_label": "PixVerse V7 Official Prompt Guide",
+      "prompt_en": "Create a 30-second, 16:9 photoreal street film in exactly one uninterrupted camera take. Use @image2 as the rider's identity and outfit reference and @image1 as the skateboard reference. Keep face, hair, clothes, board shape, and board graphics consistent. The rider moves continuously forward from a record-store doorway through a connected New York street route.\n0–3 s: Start low outside the doorway. Follow the rider as he sets the board down and pushes off.\n3–7 s: Track from the front-side at full-body distance while he prepares, performs, and lands a kickflip over a shallow gutter.\n7–11 s: Move along the open side of a low ledge as he approaches, grinds, and rolls away. Keep board and contact point visible.\n11–15 s: Follow beside a short stair set as he jumps and lands on the lower street.\n15–30 s: Continue through bank turns and one final obstacle, then settle into a clear moving end frame.\nThe camera may rise, lower, arc, and change side only along a physically possible route. It cannot pass through walls, the rider, or the board. No hidden cuts, full-frame blackout transitions, floating wheels, or slow-motion shortcuts. Keep natural wheel, landing, and street sounds tied to the visible action.",
+      "workflow_steps": [],
+      "input_guide_en": "Upload 2 reference images in Reference-to-Video mode: @image1 (clean skateboard deck & wheel detail) and @image2 (full-body rider identity & streetwear outfit). Start with a 480p 5s-10s test before rendering 30s HD.",
+      "input_guide_zh": "在多模态参考（R2V）模式上传 2 张参考图：@image1（滑板细节图）与 @image2（滑手全身人设与穿搭图）。建议先用 480p 5–10 秒试拍动作，确认后再出 30 秒高清版。",
+      "reference_assets": [],
+      "duration_sec": 5,
+      "breakdown_en": "Published author prompt (PixVerse V7 Official Prompt Guide). Upload 2 reference images in Reference-to-Video mode: @image1 (clean skateboard deck & wheel detail) and @image2 (full-body rider identity & streetwear outfit). Start with a 480p 5s-10s test before rendering 30s HD.",
+      "breakdown_zh": "拆解「真一镜到底」提示词写法：显式约束 `@image2` 滑手与 `@image1` 滑板图案一致，要求每个动作必须写出「起跳准备→滞空翻板→落地滑走」完整物理链，并严禁摄影机穿墙或黑屏偷切（`no hidden cuts, no floating wheels`）。"
     },
     {
       "id": "PV7-15",
@@ -505,7 +924,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/creator-pv7-15.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-15&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-15&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (BAAI_Hub). Creative focus: 1996 Train to 2026 Bullet Train to 2056 Space Elevator 60s One-Take & Multi-Cut Drama. Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-woodland-30s-story`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。中文圈含金量最高的深度实测合集之一：一镜穿过两道车厢门跨越 60 年时代变迁原生 1080p 直出；《相亲局》60s 内切二十余次全景与桌面茶水特写，前夫哥被「喝淡了的茶」当场拆穿，吊灯桌具零跑位、微表情与台词严丝合缝；同时实测 1080p 30s 耗时约 6 分钟、60s 约 14 分钟。"
     },
     {
       "id": "PV7-16",
@@ -530,7 +960,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/ai-pv7-16.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-16&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-16&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (Woshipm). Creative focus: 60s Glowing Rollerskating, Snow-to-City Violin & 4-Ref Vintage Racing Chase. Key workflow pattern: reference-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-woodland-30s-story`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。从创作者真实交付线出发连测 8 组高难度场景：60s 女主穿发光轮滑穿过菜市场并飞跃五车；60s 小提琴手从雪山穿过夕阳拱廊到夜晚摩天轮跨越四重光影；50s 雨夜窗前双人冷暖光微表情；更塞入 4 张三视图跑出 30s 复古赛车追逐，连车身 BLAUPUNKT/BOSCH/Shell/GOODYEAR 密集贴花大多保住未糊！"
     },
     {
       "id": "PV7-17",
@@ -555,7 +996,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/creator-pv7-17.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-17&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-17&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-4flavor-soda-ad",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (Weibo_Article). Creative focus: Rainy-Night Motorcyclist Drone Chase & Commercial Episode Workflow. Key workflow pattern: reference-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-4flavor-soda-ad`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。行业视角拆解「有效成片成本」：《雨夜骑手》高速暴雨中两架红色扫描无人机紧追黑衣女骑手，检验高速多主体空间调度；另有电梯门三次开合声响精确触发三次换装，以及授权版《济公全传》AI 剧正式商用落地案例。"
     },
     {
       "id": "PV7-18",
@@ -580,7 +1032,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/ai-creator-tools-act-pv7-18.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-18&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-18&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "text-to-video",
+      "linked_template_slug": "tpl-pv7-4flavor-soda-ad",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: I Gave PixVerse V7 One Prompt. It Made a 60 Second Spy Film.. Key workflow pattern: text-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-4flavor-soda-ad`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。检验海外硬核影视向题材（潜行、悬疑追踪、多镜头动作调度）在单次 60 秒输出中的表现，证明即使不做多段抽卡拼接也能在单遍输出里建立完整戏剧张力。"
     },
     {
       "id": "PV7-19",
@@ -605,7 +1068,19 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/artificialanlys-pv7-19.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-19&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-19&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "B",
+      "prompt_source_type": "verbatim_author",
+      "prompt_source_label": "Artificial Analysis (@ArtificialAnlys) X post",
+      "prompt_en": "The camera pushes into a close up: the knight's amber visor slit fills the frame. The camera slides through the slit into a POV from the knight's eyes, looking down a flat vector corridor. HUD bars light up at the frame edges. One continuous take.",
+      "workflow_steps": [],
+      "input_guide_en": "Upload 1 flat-vector or illustrated knight helmet close-up as the Image-to-Video opening frame so the push-through visor transition anchors to your exact art style.",
+      "input_guide_zh": "在 I2V 模式上传 1 张扁平矢量或插画骑士头盔近景作为首帧，确保穿镜进入面罩第一人称视角的画风连续。",
+      "reference_assets": [],
+      "breakdown_en": "Published author prompt (Artificial Analysis (@ArtificialAnlys) X post). Upload 1 flat-vector or illustrated knight helmet close-up as the Image-to-Video opening frame so the push-through visor transition anchors to your exact art style.",
+      "breakdown_zh": "极高难度的「单首帧空间穿透镜」测试：从极近特写推入骑士头盔琥珀色观察缝，穿过缝隙直接切入头盔内部第一人称视角（POV）俯瞰扁平矢量走廊，且屏幕边缘 HUD 指示条逐一亮起，一镜到底完成。"
     },
     {
       "id": "PV7-20",
@@ -636,7 +1111,66 @@
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-20.md",
       "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-20&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
-      "preview_webp": "assets/previews/pv7-20-preview.webp"
+      "preview_webp": "assets/previews/pv7-20-preview.webp",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-wuxia-umbrella-i2v",
+      "prompt_tier": "A",
+      "prompt_source_type": "verbatim_original",
+      "inspired_by": "PixVerse V7 Official Prompt Guide Case 5 (Wuxia Red Umbrella Action)",
+      "prompt_en": "Cinematic 2K high-budget 3D CGI martial-arts single continuous tracking shot evolving naturally from the misty dawn bamboo forest scene. [0.0s-4.0s] Camera glides smoothly forward as raindrops patter onto the crimson oiled-paper umbrella; the dark-robed swordswoman pivots sharply, spinning the umbrella in a luminous crimson arc that flings a crystalline ring of water droplets into slow-motion dawn sunbeams. [4.0s-8.5s] She launches effortlessly upward from the mossy bluestone steps in an acrobatic wuxia leap, midnight-indigo silk robes and silver ribbons flowing with realistic aerodynamic physics as bamboo stalks sway past the camera lens. [8.5s-12.0s] She lands silently on a high weathered stone lantern ledge, lowering the crimson umbrella slightly to reveal her calm resolute gaze through drifting emerald mist. Rich cinema foley: crisp rain patter on paper, silk cloth whoosh, distant bamboo creaks, light stone landing, and a dramatic minimalist guqin-and-taiko crescendo. Zero text.",
+      "workflow_steps": [
+        {
+          "step": 1,
+          "role": "generate_start_frame",
+          "model_label": "Seedream 5 Flash (2K Text-to-Image)",
+          "prompt_en": "Cinematic 16:9 high-budget 3D CGI martial-arts film still: an original fictional young Chinese swordswoman in flowing midnight-indigo and charcoal silk robes with silver embroidery stands poised on rain-wet mossy bluestone steps inside a towering misty emerald bamboo forest at dawn, holding a vivid crimson oiled-paper umbrella angled over her shoulder while raindrops glisten in the air. Volumetric sunbeams, ultra-detailed cloth and bamboo textures, anamorphic depth of field. Original character, zero existing IP, zero text.",
+          "params": {
+            "aspect_ratio": "16:9",
+            "resolution": "2K"
+          }
+        },
+        {
+          "step": 2,
+          "role": "final_video_i2v",
+          "model_label": "PixVerse V7 (Image-to-Video)",
+          "prompt_en": "Cinematic 2K high-budget 3D CGI martial-arts single continuous tracking shot evolving naturally from the misty dawn bamboo forest scene. [0.0s-4.0s] Camera glides smoothly forward as raindrops patter onto the crimson oiled-paper umbrella; the dark-robed swordswoman pivots sharply, spinning the umbrella in a luminous crimson arc that flings a crystalline ring of water droplets into slow-motion dawn sunbeams. [4.0s-8.5s] She launches effortlessly upward from the mossy bluestone steps in an acrobatic wuxia leap, midnight-indigo silk robes and silver ribbons flowing with realistic aerodynamic physics as bamboo stalks sway past the camera lens. [8.5s-12.0s] She lands silently on a high weathered stone lantern ledge, lowering the crimson umbrella slightly to reveal her calm resolute gaze through drifting emerald mist. Rich cinema foley: crisp rain patter on paper, silk cloth whoosh, distant bamboo creaks, light stone landing, and a dramatic minimalist guqin-and-taiko crescendo. Zero text.",
+          "params": {
+            "duration": 12,
+            "resolution": "2k",
+            "generate_audio_switch": true
+          }
+        }
+      ],
+      "duration_sec": 12,
+      "actual_render_params": {
+        "model_slug": "pixverse_v7",
+        "mode": "image-to-video",
+        "duration": 12,
+        "resolution": "2k",
+        "generate_audio_switch": true
+      },
+      "workspace_preset": {
+        "model_slug": "pixverse_v7",
+        "effective_mode": "image-to-video",
+        "params": {
+          "duration": 12,
+          "resolution": "480p",
+          "generate_audio_switch": true
+        }
+      },
+      "reference_assets": [
+        {
+          "role": "start_frame",
+          "type": "image",
+          "label_en": "Wuxia Swordswoman Start Frame",
+          "label_zh": "武侠红伞首帧锚定图",
+          "thumb_url": "https://cdn.plykit.ai/media/pixverse-v7/pv7-20/refs/pv7-20-wuxia.webp"
+        }
+      ],
+      "input_guide_en": "Preloaded Plykit Lab reference assets included. Defaults to 480p draft credits; switch to 1080p or 2K once motion looks right.",
+      "input_guide_zh": "已预装 Plykit Lab 实拍配套参考素材。默认进入 480p 低门槛草稿档，确认动作后再一键切换 1080p/2K。",
+      "breakdown_en": "Verified Plykit Lab Original (image-to-video, 12s 2K, native audio).",
+      "breakdown_zh": "把一把「红油纸伞」同时设为视觉锚点、武打道具与遮挡转场机关：黑发女侠奔跑穿过秋林、枝头跃起空中撑伞、滑步落地寺庙水潭前，严格要求每个动作必须包含起势、惯性与落点，拒绝无重力漂浮与乱闪屏。"
     },
     {
       "id": "PV7-21",
@@ -661,7 +1195,19 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-21.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-21&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-21&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-wuxia-umbrella-i2v",
+      "prompt_tier": "B",
+      "prompt_source_type": "verbatim_author",
+      "prompt_source_label": "PixVerse V7 Official Prompt Guide (Case 3)",
+      "prompt_en": "Create a 30-second, 16:9 cel-shaded anime rhythm-game character promo. Use @image1 as the only character and color reference. Preserve the character's ivory hair, cyan heart-shaped eye highlights, black bow and accessories, gothic outfit, cyan sleeve ribbons, and two-hand heart gesture in every shot.\nUse bold black outlines, flat shadows, cyan/black/ivory blocks, tilted comic panels, pixel score graphics, and clean readable type. Edit to an approximately 160 BPM electronic drum track: three quick cuts, a half-beat pause, then a new layout on the downbeat. Open with eye, earring, and hand close-ups; reveal the full character on the next strong beat. Move through a rhythm-game interface and return to a clear character poster at the end. Allow hair and ribbons to continue moving for a beat after the body stops.\nOnly these English words may appear: PLAY, ALL PERFECT, ERROR 404, GAME OVER?, NOPE., and GAME ON. Keep the character's face and costume stable. No extra text or watermark.",
+      "workflow_steps": [],
+      "input_guide_en": "Upload 1 clean cel-shaded anime character sheet as @image1 in Reference-to-Video mode to preserve hair, eye highlights, and ribbon colors across dynamic dance cuts.",
+      "input_guide_zh": "在 R2V 模式上传 1 张二次元角色立绘并绑定为 @image1，锁定发色、眼神高光与丝带细节以稳定多镜舞动切换。",
+      "reference_assets": [],
+      "breakdown_en": "Published author prompt (PixVerse V7 Official Prompt Guide (Case 3)). Upload 1 clean cel-shaded anime character sheet as @image1 in Reference-to-Video mode to preserve hair, eye highlights, and ribbon colors across dynamic dance cuts.",
+      "breakdown_zh": "二次元与游戏宣发神级写法：仅靠 `@image1` 锁死象牙白发、青色心形瞳孔与黑色蝴蝶结，锁定「青/黑/象牙白」三色视觉系统与 160 BPM 电音鼓点快切，更在提示词里用白名单锁死画面中允许出现的 6 个英文单词（PLAY / ALL PERFECT / ERROR 404 / GAME OVER? / NOPE. / GAME ON），大幅降低伪字率。"
     },
     {
       "id": "PV7-22",
@@ -687,7 +1233,20 @@
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-22.md",
       "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-22&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
-      "preview_webp": "assets/previews/pv7-22-preview.webp"
+      "preview_webp": "assets/previews/pv7-22-preview.webp",
+      "mode": "text-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "B",
+      "prompt_source_type": "verbatim_author",
+      "prompt_source_label": "PixVerse V7 Official Prompt Guide",
+      "prompt_en": "Create a 30-second, 16:9 handcrafted clay stop-motion story. A young founder in a miniature attic has an app idea. A small matte-silver clay box opens and six thumb-sized white robots climb out to design, test, and launch the app. Keep the founder, box, robots, and orange comet app mascot consistent in every shot.\nUse visible clay fingerprints and seams, felt, cardboard, matchstick furniture, shallow depth of field, and a deliberate 12-frame-per-second stop-motion feel. Hard cuts only. 0–4 s: idea at the desk. 4–8 s: press the box button and reveal the robots. 8–12 s: robots build the interface. 12–16 s: the founder makes the orange mascot. 16–20 s: robots test it. 20–25 s: the app launches and windows in the clay city light up. 25–30 s: robots return to the box and the camera settles on the product.\nUse foley for the button, tools, footsteps, clay, and city windows. No dialogue, voice-over, background music, unrelated logos, or smooth 3D rendering. End with one short, user-supplied brand line only.",
+      "workflow_steps": [],
+      "input_guide_en": "Text-to-Video ready with zero mandatory reference images. Optionally upload a custom 1-line brand card or clay character sheet in R2V if you want locked brand colors.",
+      "input_guide_zh": "文生视频可直接运行（无需强制传图）；如需锁定自有品牌配色或粘土角色造型，可改用 R2V 上传角色设定图。",
+      "reference_assets": [],
+      "duration_sec": 5,
+      "breakdown_en": "Published author prompt (PixVerse V7 Official Prompt Guide). Text-to-Video ready with zero mandatory reference images. Optionally upload a custom 1-line brand card or clay character sheet in R2V if you want locked brand colors.",
+      "breakdown_zh": "证明「风格」不是空喊一个 Clay 标签，而是拆成物理细节：「可见黏土指纹与接缝、毛毡、硬纸板、火柴棍家具、浅景深、刻意 12fps 抽帧定格感、纯硬切、禁用平滑 3D 渲染与配乐、仅留按钮/工具/脚步拟音」，用 7 段（0–4s..25–30s）讲完一款 App 从灵感到全城点亮。"
     },
     {
       "id": "PV7-23",
@@ -712,7 +1271,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-23.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-23&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-23&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-wuxia-umbrella-i2v",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (Official_PixVerse). Creative focus: Official Multi-Reference Generation for Reusable Brand & Character Assets. Key workflow pattern: reference-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-wuxia-umbrella-i2v`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。集中展示 V7 最核心的生产力跃迁：把同一套人物、商品、运镜片段和音频素材绑定为可复用资产，在多个新场景中无需重拍直接重组生成。"
     },
     {
       "id": "PV7-24",
@@ -737,7 +1307,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/tech-apex0-pv7-24.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-24&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-24&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-wuxia-umbrella-i2v",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (X). Creative focus: One Character, Multiple Surreal Art Styles Journey in PixVerse V7. Key workflow pattern: reference-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-wuxia-umbrella-i2v`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。社媒极高完播率的「同一角色穿越多重画风」视觉钩子：人物主体与动态姿势保持连贯，而周围光影、笔触与色彩世界连续蜕变，天然适合 9:16 短视频前 3 秒留存。"
     },
     {
       "id": "PV7-25",
@@ -762,7 +1343,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/mayorkingai-pv7-25.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-25&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-25&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-wuxia-umbrella-i2v",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (X). Creative focus: One Colorless City Across Seven Distinct Art Styles in PixVerse V7. Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-wuxia-umbrella-i2v`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。在一条街景连续运镜中从无色线稿城市一路横跨 7 种迥异画风，严格考验模型在风格剧烈突变时能否不丢失街道建筑几何透视。"
     },
     {
       "id": "PV7-26",
@@ -787,7 +1379,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/comfyui-official-docs-pv7-26.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-26&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-26&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-wuxia-umbrella-i2v",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (ComfyUI_Docs). Creative focus: ComfyUI Official Partner Node Spec: T2V / I2V / R2V Workflows & Seed Reality. Key workflow pattern: reference-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-wuxia-umbrella-i2v`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。工程界必读的权威真相源：明确给出 `@Image1 dances like @Video1 to the beat of @Audio1` 标准语法、单条视频/音频 `>=3s` 总计 `<=30s` 限制、参考视频追加计费规则，并诚实披露「即便固定 seed 结果仍具非确定性（non-deterministic regardless of seed）」。"
     },
     {
       "id": "PV7-27",
@@ -817,7 +1420,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-pv7-27.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-27&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-27&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-4flavor-soda-ad",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: Zoomies | A PixVerse Original Made With PixVerse V7. Key workflow pattern: reference-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-4flavor-soda-ad`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。官方亲自用 PixVerse V7 出品的完整故事短片《Zoomies》，集中展现高速萌宠动态、室内多场景串联与原生同步音效/喜剧配乐的结合。"
     },
     {
       "id": "PV7-28",
@@ -842,7 +1456,19 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-28.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-28&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-28&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-paris-cashmere-ugc",
+      "prompt_tier": "B",
+      "prompt_source_type": "verbatim_author",
+      "prompt_source_label": "PixVerse V7 Official Prompt Guide (Case 7)",
+      "prompt_en": "An adult Korean barista stands behind a wooden café counter with a white dripper containing a paper filter and a transparent glass server. In natural Korean she says: “물을 한꺼번에 붓지 말고, 가운데부터 천천히 부어 주세요. 커피가 충분히 젖으면 잠깐 기다립니다. 그다음 작은 원을 그리며 물을 더해 보세요.” She lifts a gooseneck kettle and pours slowly from the center, pauses as the grounds bloom, then continues in small circles. Keep both her face and hands visible. Match lip movement and pour timing to the instruction. Use café ambience without distracting music or captions.",
+      "workflow_steps": [],
+      "input_guide_en": "Text-to-Video ready, or attach a pour-over coffee setup still in Image-to-Video. Adjust the Korean spoken line and pour timing to match your café or tutorial script.",
+      "input_guide_zh": "可直接文生视频运行，或在 I2V 上传手冲咖啡吧台首帧图；按你的教程台词替换韩语对白与注水节奏。",
+      "reference_assets": [],
+      "breakdown_en": "Published author prompt (PixVerse V7 Official Prompt Guide (Case 7)). Text-to-Video ready, or attach a pour-over coffee setup still in Image-to-Video. Adjust the Korean spoken line and pour timing to match your café or tutorial script.",
+      "breakdown_zh": "极佳示范「步骤型教学视频」如何用原生口播替代后期配音：韩语台词拆成三句（「不要一次倒完，从中心慢注」→「咖啡粉充分浸湿后稍等」→「接着画小圆圈注水」），且画面同步完成对应动作与咖啡馆白噪音。"
     },
     {
       "id": "PV7-29",
@@ -867,7 +1493,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-pv7-29.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-29&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-29&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-paris-cashmere-ugc",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: PixVerse V7 Is Live with 60 Seconds in a Single Generation. Key workflow pattern: reference-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-paris-cashmere-ugc`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。官方正面定义 V7 核心卖点：单个提示词在一次生成中跑通完整 60 秒视听序列（含对白、SFX 与配乐协同），展示从「碎片剪辑」到「整片直出」的范式切换。"
     },
     {
       "id": "PV7-30",
@@ -892,7 +1529,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/sebastian-hardys-pv7-30.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-30&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-30&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-paris-cashmere-ugc",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: Create 3D Animated Stories With AI | PixVerse V7 Full Tutorial. Key workflow pattern: reference-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-paris-cashmere-ugc`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。面向动画短剧与儿童内容创作者的实操全流程拆解：演示如何利用 V7 把 3D 动画角色、布光氛围与多视角镜头放进同一工作流连续出片。"
     },
     {
       "id": "PV7-31",
@@ -917,7 +1565,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/trainer1300-pv7-31.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-31&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-31&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-4flavor-soda-ad",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: I Made a Christmas Movie From Just 4 AI Prompts (PixVerse V7). Key workflow pattern: reference-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-4flavor-soda-ad`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。证明「30–60s 单遍长片 × 少数几条 Prompt」的生产效率红利：过去拍一支 2–3 分钟微电影动辄需要 30–50 次 5 秒抽卡，现在 4 段长生成即可串出完整叙事片。"
     },
     {
       "id": "PV7-32",
@@ -942,7 +1601,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/artificialanlys-pv7-32.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-32&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-32&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "text-to-video",
+      "linked_template_slug": "tpl-pv7-wuxia-umbrella-i2v",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (X). Creative focus: Official Reveal: Kung Fu Santa Preview Is PixVerse V7 (#1 AA-Video-T2V v2.1). Key workflow pattern: text-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-wuxia-umbrella-i2v`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。全行业最具公信力的第三方盲测背书：揭晓连日霸榜的神秘代号「Kung Fu Santa Preview」正是 PixVerse V7，在 AA-Video-T2V v2.1 有声文生视频总榜拿下全球第 1 名，相比上代 V6 Max（#26）实现跨代跃升。"
     },
     {
       "id": "PV7-33",
@@ -967,7 +1637,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/artificialanlys-pv7-33.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-33&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-33&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-wuxia-umbrella-i2v",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (X). Creative focus: AA-Video-I2V v2.1: #1 in Camera Control, Audio Sync & Text Rendering. Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-wuxia-umbrella-i2v`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。精准指明 PixVerse V7 的核心差异化护城河：在图生视频（I2V）评测中，它在「Camera Control（运镜控制）」「Audio Synchronization（音画同步）」「Text Rendering（画面文字渲染）」三大商业制作关键子项全部位列第 1！"
     },
     {
       "id": "PV7-34",
@@ -992,7 +1673,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/empiriolabs-ai-pv7-34.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-34&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-34&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-wuxia-umbrella-i2v",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: 4-Way I2V Benchmark: PixVerse V7 vs HappyWan vs Seedance 2.5 vs MiniMax H3. Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-wuxia-umbrella-i2v`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。直击创作者最关心的选型问题：把 PixVerse V7 与 HappyWan、Seedance 2.5、MiniMax H3 放在同张首帧图下同场竞技，直观呈现四款旗舰的动态自然度、保真与风格差异。"
     },
     {
       "id": "PV7-35",
@@ -1017,7 +1709,18 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/jsfilmz-pv7-35.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-35&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-35&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "text-to-video",
+      "linked_template_slug": "tpl-pv7-4flavor-soda-ad",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: PixVerse V7 vs Seedance 2.5: 60s Single-Pass & Cost Comparison. Key workflow pattern: text-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-4flavor-soda-ad`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。由专业影视 AI 频道主刀对比 PixVerse V7 与 Seedance 2.5 在 60s vs 30s 上限、提示词节奏执行和商业性价比上的差异，为影业/广告买家提供清晰选型建议。"
     },
     {
       "id": "PV7-36",
@@ -1042,7 +1745,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-36.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-36&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-36&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (Official_PixVerse). Creative focus: Official PixVerse V7 One-Take Film Trailer. Key workflow pattern: reference-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-woodland-30s-story`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。作为 PixVerse V7 官方落地页第一眼视觉门面，集中呈现连续多景调度、光影戏剧张力与原生声画配乐耦合。"
     },
     {
       "id": "PV7-37",
@@ -1068,7 +1782,20 @@
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-37.md",
       "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-37&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
-      "preview_webp": "assets/previews/pv7-37-preview.webp"
+      "preview_webp": "assets/previews/pv7-37-preview.webp",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-4flavor-soda-ad",
+      "prompt_tier": "B",
+      "prompt_source_type": "verbatim_author",
+      "prompt_source_label": "PixVerse V7 Official 60s Guide (Copy-Ready Prompt)",
+      "prompt_en": "Create a 60-second, 16:9 cinematic woodland adventure in eight connected shots. No dialogue or on-screen text. Use the supplied forest references for scenery, lighting, composition, and material texture only. The two protagonists are original: a cautious gray mole with a moss-green hood and brown satchel, and a smaller russet dormouse with a cream scarf and ochre overalls. Keep their faces, clothing, and relative size consistent.\nThe route crosses an enormous fallen tree over a fern-filled hollow toward a sunlit clearing. A strip of loose bark lies on the near edge; the central wood is solid. Keep this geography stable. Both travelers move mainly from screen-right to screen-left, from cool lavender shade into golden light.\n0–7 s: Medium-wide at eye level. The mole descends a mossy root cautiously; the dormouse follows and notices light beyond the mushrooms. Dolly backward, keeping both characters visible.\n7–14 s: Over the mole's shoulder. The dormouse points toward the fallen tree. Slide sideways to reveal the full crossing and the clearing beyond it.\n14–21 s: Lateral tracking shot. They climb onto the trunk. The dormouse leads; the mole checks each foothold. Keep the trunk and hollow spatially consistent.\n21–28 s: Low medium shot. Loose bark bends under the dormouse's foot. She loses confidence but does not fall. Show the bark separating from the solid central wood.\n28–36 s: Side medium shot. The mole tests the central ridge with one paw, finds it firm, and shows the dormouse the safe route.\n36–44 s: Steady side track. The mole leads across intact wood and holds the dormouse's hand. Their pace is cautious and physically grounded.\n44–52 s: Front three-quarter view. They step onto mossy ground. Warm sunlight gradually reaches their faces; the mole points toward a path ahead.\n52–60 s: Wide rear three-quarter view. They walk side by side into the clearing. Crane up and back to reveal the fallen tree behind them, then hold a clean final composition for two seconds.\nSound: Maintain soft forest wind, distant birds, footsteps on moss and bark, and small cloth rustles across the cuts. No music, intelligible speech, captions, logos, or extra characters. Keep every action physically connected to the previous shot.",
+      "workflow_steps": [],
+      "input_guide_en": "Upload 1-3 atmospheric forest environment stills in Reference-to-Video mode to anchor moss, lighting, and foliage textures while letting PixVerse V7 generate both woodland characters consistently across 8 shots.",
+      "input_guide_zh": "在 R2V 模式上传 1–3 张森林环境参考图用于锁定苔藓、光影与植被质感，由模型在 8 镜连续叙事中保持两位林间主角体型与服饰稳定。",
+      "reference_assets": [],
+      "duration_sec": 5,
+      "breakdown_en": "Published author prompt (PixVerse V7 Official 60s Guide (Copy-Ready Prompt)). Upload 1-3 atmospheric forest environment stills in Reference-to-Video mode to anchor moss, lighting, and foliage textures while letting PixVerse V7 generate both woodland characters consistently across 8 shots.",
+      "breakdown_zh": "示范手绘背景与赛璐璐描边角色在长达 60 秒多景别切换下如何保持发色、服饰与移动方向连贯，不被景别拉近拉远打散画风。"
     },
     {
       "id": "PV7-38",
@@ -1094,7 +1821,19 @@
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-38.md",
       "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-38&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
-      "preview_webp": "assets/previews/pv7-38-preview.webp"
+      "preview_webp": "assets/previews/pv7-38-preview.webp",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-wuxia-umbrella-i2v",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "duration_sec": 30,
+      "breakdown_en": "Original prompt was not published by PixVerse. Why it works: anchors a painterly fantasy illustration palette and magical particle lighting across sweeping 30s camera motion without style drift. Recreate this high-detail single-frame fantasy animation workflow using our verified Wuxia I2V template.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。亮点拆解：30 秒连续奇幻动画长镜中，厚涂插画质感、光效粒子与角色造型高度稳定不飘移。可点击下方最接近的 A 档武侠单首帧动画模板复刻。"
     },
     {
       "id": "PV7-39",
@@ -1120,7 +1859,19 @@
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-39.md",
       "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-39&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
-      "preview_webp": "assets/previews/pv7-39-preview.webp"
+      "preview_webp": "assets/previews/pv7-39-preview.webp",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "duration_sec": 30,
+      "breakdown_en": "Original prompt was not published by PixVerse. Why it works: demonstrates 0.1-second timestamp choreography across a 46-second continuous multi-beat sequence so visual transitions land cleanly on exact time markers. Start from our verified 30s timestamped multi-beat story template to build precision-timed narratives.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。亮点拆解：46 秒超长连续镜头按 0.1 秒级时间戳精准编排多段节拍与转场，落点干脆。可点击下方最接近的 A 档 30 秒分秒连续短片模板复刻同款时间戳控镜结构。"
     },
     {
       "id": "PV7-40",
@@ -1146,7 +1897,19 @@
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-40.md",
       "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-40&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
-      "preview_webp": "assets/previews/pv7-40-preview.webp"
+      "preview_webp": "assets/previews/pv7-40-preview.webp",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-paris-cashmere-ugc",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "duration_sec": 30,
+      "breakdown_en": "Original prompt was not published by PixVerse. Why it works: maintains natural speaker facial expressions, eye contact, and clean lip-sync across multilingual spoken segments in a vertical 9:16 frame. Recreate this native-audio presenter format starting from our verified 1-shot UGC voiceover template.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。亮点拆解：9:16 竖屏口播人物眼神自然、口型与多语种原生人声高度贴合。可点击下方最接近的 A 档一步到位原生口播 UGC 模板一键复刻。"
     },
     {
       "id": "PV7-41",
@@ -1171,7 +1934,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-41.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-41&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-41&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-wuxia-umbrella-i2v",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (Official_PixVerse). Creative focus: Official OmniCore 99% Sparse Attention Generation Speed Demo. Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-wuxia-umbrella-i2v`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。展示视频稀疏注意力机制（高达 99% 稀疏度）与 MoE 架构如何在把片长拉到 60s 的同时将 480p 30s 生成耗时压进约百秒。"
     },
     {
       "id": "PV7-42",
@@ -1196,7 +1970,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-pv7-42.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-42&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-42&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: Official Launch Reel: PixVerse V7 Is Now Live. Key workflow pattern: reference-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-woodland-30s-story`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。浓缩展现 V7 最具代表性的跨风格运镜、60s 连续叙事与原生音画集成，是站外评测最常引用的官宣母片。"
     },
     {
       "id": "PV7-43",
@@ -1227,7 +2012,20 @@
       "added_date": "2026-12-16",
       "prompt_file": "prompts/runware-docs-examples-pv7-43.md",
       "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-43&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
-      "preview_webp": "assets/previews/pv7-43-preview.webp"
+      "preview_webp": "assets/previews/pv7-43-preview.webp",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-4flavor-soda-ad",
+      "prompt_tier": "B",
+      "prompt_source_type": "verbatim_author",
+      "prompt_source_label": "Runware Official PixVerse V7 Docs",
+      "prompt_en": "Continue directly from the supplied opening frame in one uninterrupted vertical macro shot. Keep the same lime-slice needle minder, lavender hoop, cream fabric, cobalt stitches and tangerine tabletop. In the first beat, the fingers lower the steel needle until it makes contact with the enamel and settles flat across the lime slice with a tiny metallic tick. The fingers release it and withdraw, clearly leaving the needle behind. Then a hand grips the lower rim and tips the hoop toward the camera just enough to show that the needle stays put without anyone touching it. Hold on the lime slice and the parked needle for the final beat, both in sharp focus. Keep the camera locked and the product centered in the vertical crop. Bright, playful craft-store product photography; no captions, logos or graphics.",
+      "workflow_steps": [],
+      "input_guide_en": "Upload 1 vertical 9:16 macro still photograph of your small tabletop craft/accessory product resting on fabric or wood as the Image-to-Video opening frame (aspect ratio inherits automatically from the start frame).",
+      "input_guide_zh": "在图生视频（I2V）模式上传 1 张 9:16 竖屏静物微距首帧图（如手工磁吸扣/小饰品置于布面或木桌），画面比例自动继承首帧。",
+      "reference_assets": [],
+      "duration_sec": 5,
+      "breakdown_en": "Published author prompt (Runware Official PixVerse V7 Docs). Upload 1 vertical 9:16 macro still photograph of your small tabletop craft/accessory product resting on fabric or wood as the Image-to-Video opening frame (aspect ratio inherits automatically from the start frame).",
+      "breakdown_zh": "极佳的手工/小饰品电商主图视频范例：严格保留首帧青柠切片磁吸针垫、薰衣草绣绷与橘色桌面，第一拍手指放针发出「tiny metallic tick」吸附，第二拍手倾斜绣绷证明针不滑落，最后锁焦定格。"
     },
     {
       "id": "PV7-44",
@@ -1258,7 +2056,20 @@
       "added_date": "2026-12-16",
       "prompt_file": "prompts/runware-docs-examples-pv7-44.md",
       "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-44&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
-      "preview_webp": "assets/previews/pv7-44-preview.webp"
+      "preview_webp": "assets/previews/pv7-44-preview.webp",
+      "mode": "text-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "B",
+      "prompt_source_type": "verbatim_author",
+      "prompt_source_label": "Runware Official PixVerse V7 Docs",
+      "prompt_en": "Create a standalone 16:9 documentary teaser for THE LAST POUR, in one continuous shot. A family bell foundry before dawn: cold blue light from high windows, chalk-white refractory brick, and dusty indigo workwear. Begin low and close on a broad, round clay bell mold sunk into the casting floor. A retired-looking foundry worker in a dark face shield stands on the far side; the lip of a suspended ladle hangs just above the mold's pouring cup. Track slowly sideways at floor level. As the cup comes into profile, the ladle tips and a single bright ribbon of molten bronze falls into it. The warm reflection travels across the worker's face shield and briefly reveals a second worker watching from the shadows. When the stream thins to a thread and breaks, let the camera settle with the mold and workers in the right half of the frame and a dark, uncluttered brick wall on the left. Fade in the exact title THE LAST POUR on that wall as a clean overlay in compact ivory serif capitals. Hold it steady through the end. Tactile 16mm documentary texture, restrained contrast, no slow motion, no cuts, no other text. On the soundtrack: the creak of the ladle rig, the soft rush of the pour, then one low bell note under the title. No dialogue.",
+      "workflow_steps": [],
+      "input_guide_en": "Text-to-Video ready (16:9). No reference image required; start with a 480p 5s test to lock the warm molten-bronze lighting and foley timing before upgrading to 1080p.",
+      "input_guide_zh": "文生视频（16:9）可直接运行，无需参考图；建议先以 480p 5 秒试拍熔铜火光与拟音节奏，再升级 1080p。",
+      "reference_assets": [],
+      "duration_sec": 5,
+      "breakdown_en": "Published author prompt (Runware Official PixVerse V7 Docs). Text-to-Video ready (16:9). No reference image required; start with a 480p 5s test to lock the warm molten-bronze lighting and foley timing before upgrading to 1080p.",
+      "breakdown_zh": "工业级光影与声场教程范本：凌晨冷蓝窗光下的铸钟车间，贴地横向滑轨运镜至坩埚倾倒亮橙熔铜，面罩反射出第二名老工人的剪影，最后右留工坊、左留干净暗砖墙渐显精确片名「THE LAST POUR」并伴随一声低沉钟鸣。"
     },
     {
       "id": "PV7-45",
@@ -1284,7 +2095,20 @@
       "added_date": "2026-12-16",
       "prompt_file": "prompts/runware-docs-examples-pv7-45.md",
       "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-45&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
-      "preview_webp": "assets/previews/pv7-45-preview.webp"
+      "preview_webp": "assets/previews/pv7-45-preview.webp",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "B",
+      "prompt_source_type": "verbatim_author",
+      "prompt_source_label": "Runware Official PixVerse V7 Docs",
+      "prompt_en": "Create a cinematic portrait teaser for the short documentary THE WATER LINE. Use @gauge for the instrument's appearance: preserve the brass chart drum, cream graph paper, vermilion recording nib, and worn sea-glass-green enamel. Reframe the reference into one continuous macro shot, not a still photograph. Open so tight on the graph paper that the thin red line looks like a distant ridgeline. The paper turns slowly beneath the nib as it draws a shallow rise. Ease the camera back and slightly upward until the brass drum and recording arm reveal what made the line. Raking light catches the paper fibers and the rubbed edges of the enamel; behind the gauge, the room falls away into matte plum. Keep the instrument in the lower half of the final portrait composition, with clean plum negative space above it. As the camera settles, bring up the exact title THE WATER LINE in warm ivory condensed capitals, centered in the upper third. Hold the title steady and legible through the end while the drum keeps turning below. No other text. The mood is quiet and observant, like watching a small machine leave evidence for someone who won't arrive for decades.",
+      "workflow_steps": [],
+      "input_guide_en": "Upload 1 clear reference photo of your hero physical instrument or vintage object as @gauge in Reference-to-Video mode (3:4 portrait). Start at 480p 5s to verify label legibility and water motion.",
+      "input_guide_zh": "在 R2V 模式上传 1 张清晰的主体器物/仪表参考图并绑定为 @gauge（3:4 竖屏）。建议先以 480p 5 秒验证刻度文字清晰度与水流物理。",
+      "reference_assets": [],
+      "duration_sec": 5,
+      "breakdown_en": "Published author prompt (Runware Official PixVerse V7 Docs). Upload 1 clear reference photo of your hero physical instrument or vintage object as @gauge in Reference-to-Video mode (3:4 portrait). Start at 480p 5s to verify label legibility and water motion.",
+      "breakdown_zh": "示范如何用 R2V `@gauge` 把一张静态老仪器照片拍成极具电影感的「微距→后拉揭示」片头：先极近景把红色记录线拍成远山剪影，再缓缓拉退露出黄铜转鼓与墨绿色漆面，上方梅紫色负空间精准淡入标题。"
     },
     {
       "id": "PV7-46",
@@ -1315,7 +2139,20 @@
       "added_date": "2026-12-16",
       "prompt_file": "prompts/runware-docs-examples-pv7-46.md",
       "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-46&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
-      "preview_webp": "assets/previews/pv7-46-preview.webp"
+      "preview_webp": "assets/previews/pv7-46-preview.webp",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-wuxia-umbrella-i2v",
+      "prompt_tier": "B",
+      "prompt_source_type": "verbatim_author",
+      "prompt_source_label": "Runware Official PixVerse V7 Docs",
+      "prompt_en": "Use @workshopMark as the master for the pipe silhouettes, wordmark, colors, finish, and portrait composition. Create a repeating logo animation with a locked, straight-on camera. Open on the complete mark with all three pipe bases aligned. After a brief hold, lift the pipes one at a time from left to right by roughly the height of a pipe mouth. Each rises as a rigid piece and settles back into its exact slot, like three notes played in quick succession. Let a faint pewter glint travel across each mouth at the top of its lift, then fade as the pipe seats. Preserve the pipe proportions and spacing throughout. Keep RANK & REED perfectly still and legible, with the oxblood field and lighting unchanged. End with all three pipes back at their opening positions and hold on the original lockup so the repeat has no visible jump. No cuts, camera movement, or added graphics.",
+      "workflow_steps": [],
+      "input_guide_en": "Upload 1 clean high-contrast brand emblem or workshop sign artwork as @workshopMark in Reference-to-Video mode to animate subtle lighting shimmer while locking wordmark geometry.",
+      "input_guide_zh": "在 R2V 模式上传 1 张高对比度品牌徽章/字标定稿图并绑定为 @workshopMark，实现固定机位下的光影呼吸循环同时锁死字形不变形。",
+      "reference_assets": [],
+      "duration_sec": 5,
+      "breakdown_en": "Published author prompt (Runware Official PixVerse V7 Docs). Upload 1 clean high-contrast brand emblem or workshop sign artwork as @workshopMark in Reference-to-Video mode to animate subtle lighting shimmer while locking wordmark geometry.",
+      "breakdown_zh": "打破视频模型只会拍写实场景的刻板印象：用 `@workshopMark` 锁死品牌标识字样与牛血红底色不动，仅指令三根管风琴音管从左到右依次如音符般刚性升落复位，做成零跳帧无缝循环品牌片头！"
     },
     {
       "id": "PV7-47",
@@ -1340,7 +2177,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/smartluvon-pv7-47.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-47&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-47&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "text-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: PixVerse V7 — 60s Video With Sound: 17 Examples & Kling 4.5 Preview Comparison. Key workflow pattern: text-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-woodland-30s-story`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。目前 YouTube 覆盖样本量最大的单支多案例测评之一（17 个真实测试片段），并直接与同期旗舰 Kling 4.5 Preview 在 60s vs 45s 表现上正面交锋。"
     },
     {
       "id": "PV7-48",
@@ -1365,7 +2213,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/levin-ai-pv7-48.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-48&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-48&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "text-to-video",
+      "linked_template_slug": "tpl-pv7-wuxia-umbrella-i2v",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: German Hands-On: PixVerse V7 Beats Seedance 2.5 in Rankings — How Does It Test?. Key workflow pattern: text-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-wuxia-umbrella-i2v`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。不迷信榜单跑分，用真实创作者 Prompt 检验 PixVerse V7 在榜单超越 Seedance 2.5 后的实际画面质感与提示词执行率。"
     },
     {
       "id": "PV7-49",
@@ -1390,7 +2249,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/viegas-estudio-pv7-49.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-49&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-49&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-wuxia-umbrella-i2v",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: Spanish Benchmark: PixVerse V7 vs the Rest — Best AI Video Model?. Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-wuxia-umbrella-i2v`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。高人气西语影视创作者评测，验证 V7 在西语提示词理解、镜头语言与商业可用度方面的跨语种实力。"
     },
     {
       "id": "PV7-50",
@@ -1415,7 +2285,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/snackable-ai-pv7-50.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-50&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-50&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: Always Do This for 60-Second Generations (PixVerse V7 Tutorial). Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-woodland-30s-story`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。直击新手用 60s Beta 最容易踩的坑（提示词空洞导致后 30 秒飘散），总结出先定空间锚点与分拍时间分配的方法论。"
     },
     {
       "id": "PV7-51",
@@ -1440,7 +2321,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/oklahoma-ranch-life-pv7-51.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-51&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-51&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-paris-cashmere-ugc",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: PixVerse V7 Ranch Test #1 — A Morning on the Oklahoma Ranch. Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-paris-cashmere-ugc`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。脱离赛博/科幻滤镜，检验 PixVerse V7 在美国中西部清晨薄雾、木栅栏、牲畜毛发与乡村自然环境音下的写实功底。"
     },
     {
       "id": "PV7-52",
@@ -1465,7 +2357,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/ufut-entertainment-pv7-52.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-52&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-52&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: PURE CONTROLLED CHAOS — Powerful Techno Visualizer | PixVerse V7 Test. Key workflow pattern: reference-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-woodland-30s-story`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。检验高速电子节拍下的频闪光效、几何变换与视觉张力，直接验证 V7 在 EDM / DJ 现场视觉（VJ Loop）赛道的落地能力。"
     },
     {
       "id": "PV7-53",
@@ -1490,7 +2393,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/ufut-entertainment-pv7-53.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-53&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-53&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: TOXARUS vs NEXAROTH — Colossal Alien Clash | PixVerse V7 Test. Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-woodland-30s-story`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。高难度大尺度 VFX 测试：两位巨型外星生物在废墟中的冲击波、烟尘与广角镜头压迫感，展示 V7 处理大场面碰撞与粒子遮挡的能力。"
     },
     {
       "id": "PV7-54",
@@ -1515,7 +2429,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/yeti-studio-ai-pv7-54.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-54&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-54&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "reference-to-video",
+      "linked_template_slug": "tpl-pv7-wuxia-umbrella-i2v",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: PixVerse V7 Brought Nina and Johnny to Life (Character Narrative). Key workflow pattern: reference-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-wuxia-umbrella-i2v`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。示范角色 IP 工作室如何把既有双角色设计稿放进 V7，在多镜头对话与肢体互动中保留双人外貌识别度。"
     },
     {
       "id": "PV7-55",
@@ -1540,7 +2465,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/nobyzone-ai-pv7-55.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-55&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-55&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: THE LAST LAUGH — PixVerse V7 Short Film. Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-woodland-30s-story`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。展现独立 AI 电影作者如何把暗调光影、悬疑表演节奏与配音音效融合为具有完整情绪结尾的短片。"
     },
     {
       "id": "PV7-56",
@@ -1565,7 +2501,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/nobyzone-ai-pv7-56.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-56&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-56&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: Beyond the Golden Hills — PixVerse V7 Cinematic Short. Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-woodland-30s-story`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。检验 V7 在大广角山谷逆光、黄金时刻色调一致性及缓慢航拍推进下的画面洁净度与 2K 细节潜能。"
     },
     {
       "id": "PV7-57",
@@ -1590,7 +2537,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/zainiall-pv7-57.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-57&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-57&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: Parking Lot Showdown — PixVerse V7 AI Fight Scene. Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-woodland-30s-story`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。高难度近身格斗测试：检验冷白停车库顶灯下双人持械（金属球棒）对峙时的肢体碰撞逻辑与动作连续性。"
     },
     {
       "id": "PV7-58",
@@ -1615,7 +2573,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/tracy-ai-pv7-58.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-58&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-58&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-4flavor-soda-ad",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: 60-Second AI Movie Full Workflow in PixVerse V7 (Traditional Chinese Review). Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-4flavor-soda-ad`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。面向中文创作者演示从角色设定、场景锁定到 60s 带声成片的完整零门槛路径。"
     },
     {
       "id": "PV7-59",
@@ -1640,7 +2609,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/ai-pv7-59.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-59&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-59&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "text-to-video",
+      "linked_template_slug": "tpl-pv7-4flavor-soda-ad",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: How I Made 30 AI Shorts Alone in One Day Using PixVerse V7 (Korean Workflow). Key workflow pattern: text-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-4flavor-soda-ad`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。从独立创作者产能视角拆解如何利用 V7 长时序直出与高性价比快速量产竖屏 Shorts 内容。"
     },
     {
       "id": "PV7-60",
@@ -1665,7 +2645,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/ai-pv7-60.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-60&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-60&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "text-to-video",
+      "linked_template_slug": "tpl-pv7-woodland-30s-story",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: Japanese Deep Dive: PixVerse V7 60s & 2K Video Quality Analysis. Key workflow pattern: text-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-woodland-30s-story`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。重点检验 PixVerse V7 升级至 2K 分辨率后的纹理锐度、光影层次与 60s 长镜头画面稳定性。"
     },
     {
       "id": "PV7-61",
@@ -1690,7 +2681,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/ai-teaching-ai-pv7-61.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-61&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-61&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-wuxia-umbrella-i2v",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (YouTube). Creative focus: Kung Fu Santa: The Mystery AI Video Model Ranked #1 (PixVerse V7 Explained). Key workflow pattern: image-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-wuxia-umbrella-i2v`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。清晰梳理 PixVerse V7 从匿名盲测横扫榜单到正式揭牌的全过程与核心评测维度优势。"
     },
     {
       "id": "PV7-62",
@@ -1715,7 +2717,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pingwest-pv7-62.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-62&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-62&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "text-to-video",
+      "linked_template_slug": "tpl-pv7-wuxia-umbrella-i2v",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (PingWest). Creative focus: PingWest Analysis: PixVerse OmniCore Sparse Architecture & 5x Generation Speed. Key workflow pattern: text-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-wuxia-umbrella-i2v`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。系统拆解 V7 底层技术红利如何转化为商业生产力：480p 15s/30s 生成耗时中位数 70s/100s（约为竞品五分之一），跨境电商客户从一整天迭代缩短至一上午，以及与全球平台生态集成进展。"
     },
     {
       "id": "PV7-63",
@@ -1740,7 +2753,18 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/36kr-global-pv7-63.md",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-63&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-63&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "text-to-video",
+      "linked_template_slug": "tpl-pv7-4flavor-soda-ad",
+      "prompt_tier": "C",
+      "prompt_source_type": "breakdown_only",
+      "prompt_en": null,
+      "workflow_steps": [],
+      "reference_assets": [],
+      "input_guide_en": null,
+      "input_guide_zh": null,
+      "breakdown_en": "Original prompt was not published by the creator (36Kr_Global). Creative focus: 36Kr Global: PixVerse V7 Released — Redefining Competition Logic in Video Generation. Key workflow pattern: text-to-video execution emphasizing subject stability, controlled camera pacing, and synchronized native audio. Recreate a comparable result using our verified Plykit template `tpl-pv7-4flavor-soda-ad`.",
+      "breakdown_zh": "作者未公开原词（仅灵感拆解）。用英文向全球商业市场阐明「单秒报价不等于有效成片成本」：PixVerse V7 凭借首次生成成功率提升、无字净版输出与 0.1s 提前时间轴编排，真正把 AI 视频拉入企业交付门槛。"
     },
     {
       "id": "EXP-001",
@@ -1757,7 +2781,7 @@
       "params_and_refs": "mode=I2V(单首帧) | ratio=9:16(继承首帧) | duration=8s | resolution=1080p | audio=true(原生英语口播)",
       "plykit_open_feasibility": {
         "status": "OPEN_NOW",
-        "note": "1080p 80 cr/s x 8s = 640 cr (with 2K anchor image = 680 cr total; fits Plykit live credits, Option A)."
+        "note": "1080p 80 cr/s x 8s = 640 cr (with 2K anchor image = 680 cr total; fits Plykit live credits,."
       },
       "template_candidate": true,
       "plykit_original_repro_plan": {
@@ -1771,7 +2795,66 @@
       "added_date": "2026-12-17",
       "prompt_file": "prompts/plykit-exp-001.md",
       "preview_webp": "assets/previews/exp-001-preview.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=EXP-001&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=EXP-001&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "mode": "image-to-video",
+      "linked_template_slug": "tpl-pv7-paris-cashmere-ugc",
+      "prompt_tier": "A",
+      "prompt_source_type": "verbatim_original",
+      "inspired_by": "PixVerse V7 Official Prompt Guide Case 6 (Single-Frame Native-Speech UGC)",
+      "prompt_en": "Natural 9:16 handheld vertical UGC commercial video evolving seamlessly from the exact sunlit cafe portrait with identical face, camel coat, oatmeal cashmere scarf, and warm autumn morning window light. [0.0s-2.7s] She looks warmly into the camera with a genuine relaxed smile, gently lifting one side of the thick oatmeal cashmere scarf between her fingers to showcase its cloud-soft ribbed knit weave while speaking naturally in crisp conversational English: 'Feel how unbelievably soft this ribbed cashmere is—zero itch, instant warmth.' [2.7s-5.4s] Camera glides gently closer as she turns her shoulder slightly toward the morning window light, softly brushing her fingertips across the plush fibers so golden sunbeams catch the delicate cashmere fuzz. [5.4s-8.0s] She wraps the scarf comfortably closer around her chin and smiles warmly back at the lens as the camera settles. Authentic natural room acoustics: crisp warm female voice synced cleanly to lip movement, subtle soft knit fabric rustle, and faint quiet morning cafe ambience. Zero background music, zero subtitles, zero floating text.",
+      "workflow_steps": [
+        {
+          "step": 1,
+          "role": "generate_start_frame",
+          "model_label": "Seedream 5 Flash (2K Text-to-Image)",
+          "prompt_en": "Editorial 9:16 vertical lifestyle commercial still photograph: an original fictional young European woman in her late twenties with natural warm complexion, subtle freckles, soft chestnut hair loosely tucked behind her ear, seated beside a sunlit Parisian cafe window on a crisp autumn morning. She wears a refined camel wool coat wrapped with a plush oatmeal-cream chunky ribbed cashmere scarf draped loosely around her neck and shoulders, one hand resting lightly on the soft knit texture. Warm golden window sidelight illuminating fine cashmere fibers, shallow 85mm depth of field with softly blurred espresso cup and autumn street outside. Natural authentic photography, original fictional person, zero real celebrities, zero brand logos, zero text.",
+          "params": {
+            "aspect_ratio": "9:16",
+            "resolution": "2K"
+          }
+        },
+        {
+          "step": 2,
+          "role": "final_video_i2v",
+          "model_label": "PixVerse V7 (Image-to-Video)",
+          "prompt_en": "Natural 9:16 handheld vertical UGC commercial video evolving seamlessly from the exact sunlit cafe portrait with identical face, camel coat, oatmeal cashmere scarf, and warm autumn morning window light. [0.0s-2.7s] She looks warmly into the camera with a genuine relaxed smile, gently lifting one side of the thick oatmeal cashmere scarf between her fingers to showcase its cloud-soft ribbed knit weave while speaking naturally in crisp conversational English: 'Feel how unbelievably soft this ribbed cashmere is—zero itch, instant warmth.' [2.7s-5.4s] Camera glides gently closer as she turns her shoulder slightly toward the morning window light, softly brushing her fingertips across the plush fibers so golden sunbeams catch the delicate cashmere fuzz. [5.4s-8.0s] She wraps the scarf comfortably closer around her chin and smiles warmly back at the lens as the camera settles. Authentic natural room acoustics: crisp warm female voice synced cleanly to lip movement, subtle soft knit fabric rustle, and faint quiet morning cafe ambience. Zero background music, zero subtitles, zero floating text.",
+          "params": {
+            "duration": 8,
+            "resolution": "1080p",
+            "generate_audio_switch": true
+          }
+        }
+      ],
+      "duration_sec": 8,
+      "actual_render_params": {
+        "model_slug": "pixverse_v7",
+        "mode": "image-to-video",
+        "duration": 8,
+        "resolution": "1080p",
+        "generate_audio_switch": true
+      },
+      "workspace_preset": {
+        "model_slug": "pixverse_v7",
+        "effective_mode": "image-to-video",
+        "params": {
+          "duration": 8,
+          "resolution": "480p",
+          "generate_audio_switch": true
+        }
+      },
+      "reference_assets": [
+        {
+          "role": "start_frame",
+          "type": "image",
+          "label_en": "Parisian Cafe Portrait Anchor",
+          "label_zh": "巴黎咖啡馆羊绒围巾首帧图",
+          "thumb_url": "https://cdn.plykit.ai/media/pixverse-v7/exp-001/refs/exp-001-anchor.webp"
+        }
+      ],
+      "input_guide_en": "Preloaded Plykit Lab reference assets included. Defaults to 480p draft credits; switch to 1080p or 2K once motion looks right.",
+      "input_guide_zh": "已预装 Plykit Lab 实拍配套参考素材。默认进入 480p 低门槛草稿档，确认动作后再一键切换 1080p/2K。",
+      "breakdown_en": "Verified Plykit Lab Original (image-to-video, 8s 1080P, native audio).",
+      "breakdown_zh": "单首帧 2K 锚定图直接一步出 8 秒 1080p 原生英语口播 UGC：人物直视镜头眼神清澈自然、手部轻抚粗针羊绒围巾纹理稳定，口型与柔和咖啡馆环境音精准同步，无背景音乐打架、零第三方商标。"
     }
   ]
 }

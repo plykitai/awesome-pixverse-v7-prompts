@@ -63,6 +63,60 @@ LEGACY_ASSET_TOKENS = (
     ".svg",
 )
 
+CJK_RX = re.compile(r"[\u4e00-\u9fff]")
+SUMMARY_BLACKLIST = (
+    "风格与资产锁",
+    "商品多SKU参考锁",
+    "故事弧线声明",
+    "锚定输入源",
+    "2K 锚定首帧(",
+    "公式摘要",
+    "内部公式",
+)
+FORBIDDEN_LEAK_PATTERNS = (
+    r"\bOption A\b",
+    r"fal\.ai",
+    r"fal-ai",
+    r"pixverse/v7",
+    r"kling/v4\.5-preview",
+    r"\b0\.027\b",
+    r"\b0\.049\b",
+    r"\b0\.197\b",
+    r"0\.005311",
+    r"0\.003549",
+    r"\b8\.865\b",
+    r"/home/",
+    r"openclaw",
+    r"Staging Notice",
+    r"MEDIA_REPLACEMENT_",
+    r"\[Plykit credits only\]",
+    r"LIVE_BENCHMARK_SLOT",
+    r"@X_Creator",
+)
+REF_REQUIRED_MODES = {"image-to-video", "first-last-frame", "reference-to-video"}
+
+
+def build_template_url(meta: dict, slug: str, medium: str, zh: bool = False) -> str:
+    prefix = f"https://plykit.ai/zh/templates/{slug}" if zh else f"https://plykit.ai/templates/{slug}"
+    params = [
+        ("utm_source", "github"),
+        ("utm_medium", medium),
+        ("utm_campaign", meta["repo_name"]),
+    ]
+    return prefix + "?" + urllib.parse.urlencode(params)
+
+
+def tier_badge_text(case: dict, zh: bool = False) -> str:
+    t = str(case.get("prompt_tier") or "C").upper()
+    st = str(case.get("prompt_source_type") or "")
+    if t == "A":
+        return "A · 原创原词" if zh else "A · Original"
+    if t == "B":
+        if st == "partial_author":
+            return "B · 作者原词节选" if zh else "B · Partial Prompt"
+        return "B · 作者原词" if zh else "B · Author Prompt"
+    return "C · 灵感拆解" if zh else "C · Breakdown"
+
 
 def slugify_author(handle: str) -> str:
     s = (handle or "").strip()
@@ -229,17 +283,113 @@ def render_prompt_file(meta: dict, case: dict, org: str) -> str:
     cat_en = CATEGORY_LABELS_EN.get(cat_key, cat_key)
     creator = case.get("creator_handle") or "Creator"
     src_url = case["source_url"]
+    tier = str(case.get("prompt_tier") or "C").upper()
+    source_type = str(case.get("prompt_source_type") or "breakdown_only")
+    linked_slug = str(case.get("linked_template_slug") or "")
     gallery_url = build_plykit_url(meta, "prompts", "prompt_file", case_id=cid, zh=False)
     gallery_zh = build_plykit_url(meta, "prompts", "prompt_file_zh", case_id=cid, zh=True)
     workbench_url = build_plykit_url(meta, "", "prompt_file_workbench", case_id=cid, include_ref=True, zh=False)
+    tpl_url = build_template_url(meta, linked_slug, "prompt_file_template", zh=False) if linked_slug else gallery_url
+    tpl_url_zh = build_template_url(meta, linked_slug, "prompt_file_template_zh", zh=True) if linked_slug else gallery_zh
     issue_url = (
         f"https://github.com/{org}/{meta['repo_name']}/issues/new"
         f"?template=takedown-request.md&title=Takedown+Request:+{urllib.parse.quote(cid)}"
     )
-    tpl_note = format_repro_plan_md(case.get("plykit_original_repro_plan"))
     feasibility = case.get("plykit_open_feasibility") or {}
     feas_status = feasibility.get("status", "OPEN_NOW")
     feas_note = sanitize_public_str(feasibility.get("note", ""))
+
+    dur_row = f"| **Verified Duration** | `{case['duration_sec']}s` |\n" if case.get("duration_sec") else ""
+    tier_label_map = {
+        "A": f"`Tier A · verbatim_original` — **Plykit Lab Original** (Inspired by {case.get('inspired_by') or 'official format'})",
+        "B": f"`Tier B · {source_type}` — {case.get('prompt_source_label') or 'Published Creator Prompt'}",
+        "C": "`Tier C · breakdown_only` — Original Prompt Not Published",
+    }
+    tier_row = f"| **Prompt Truth Tier** | {tier_label_map.get(tier, tier_label_map['C'])} |\n"
+    tpl_row = f"| **Linked Built-in Template** | [`{linked_slug}`]({tpl_url}) |\n" if linked_slug else ""
+
+    if tier == "A":
+        steps = case.get("workflow_steps") or []
+        step_blocks = []
+        for st in steps:
+            s_params = json.dumps(st.get("params") or {}, ensure_ascii=False)
+            step_blocks.append(
+                f"### Step {st['step']} · {st['model_label']} (`{st['role']}`)\n\n"
+                f"**Parameters**: `{s_params}`\n\n"
+                f"```text\n{st['prompt_en']}\n```"
+            )
+        steps_md = "\n\n".join(step_blocks) if step_blocks else f"```text\n{case['prompt_en']}\n```"
+        refs = case.get("reference_assets") or []
+        if refs:
+            ref_lines = [
+                "## Preloaded Reference Assets",
+                "",
+                "| Role | Type | Label | Asset Link |",
+                "| :--- | :--- | :--- | :--- |",
+            ]
+            for r in refs:
+                link_u = r.get("video_url") or r.get("thumb_url") or ""
+                ref_lines.append(f"| `{r['role']}` | `{r.get('type', 'image')}` | {r['label_en']} | [Open Asset ↗]({link_u}) |")
+            refs_md = "\n".join(ref_lines) + "\n\n"
+        else:
+            refs_md = "## Reference Assets\n\n- Pure Text-to-Video workflow (no reference image required).\n\n"
+        body_section = f"""## Plykit Lab Original — Verbatim Workflow Prompts
+
+> **Plykit Lab Original** (Inspired by {case.get('inspired_by') or 'official showcase'}). Every prompt below is the exact English prompt used to produce this showcase (zero summary formulas). Workspace opens in low-barrier `480p` draft mode by default; upgrade to `1080p` / `2K` anytime.
+
+{steps_md}
+
+{refs_md}## Input & Draft Guidance
+
+- **EN**: {case.get('input_guide_en', '')}
+- **ZH**: {case.get('input_guide_zh', '')}
+"""
+    elif tier == "B":
+        heading = (
+            "## Published Author Prompt (Partial Excerpt)"
+            if source_type == "partial_author"
+            else "## Published Author Prompt (Verbatim)"
+        )
+        partial_box = ""
+        if source_type == "partial_author":
+            partial_box = (
+                f"> **Partial Excerpt Notice**: {case.get('partial_notice_en') or 'Only the public opening excerpt was published by the creator.'}\n"
+                f"> **节选说明**：{case.get('partial_notice_zh') or '作者仅公开前段节选，运行前请补全后段镜头。'}\n\n"
+            )
+        body_section = f"""{heading}
+
+{partial_box}> Source: **{case.get('prompt_source_label') or creator}** ([Original Post ↗]({src_url}))
+
+```text
+{case['prompt_en']}
+```
+
+## Input Preparation Guide
+
+- **EN**: {case.get('input_guide_en', '')}
+- **ZH**: {case.get('input_guide_zh', '')}
+
+## Parameters & Signal
+
+- **Workflow Mode**: `{case.get('mode', 'text-to-video')}`
+- **Creative Breakdown (ZH)**: {case.get('breakdown_zh', '')}
+- **Community / Official Signal**: {case['engagement_or_signal']}
+"""
+    else:
+        body_section = f"""## Creative Breakdown (Original Prompt Not Published)
+
+> **Honesty Notice**: The creator did not publish a full verbatim prompt for this showcase. Rather than fabricating or dumping an internal summary into a prompt box, this entry provides a transparent shot breakdown and links to the closest verified Plykit Grade-A built-in template.
+
+- **Why It Works (EN)**: {case.get('breakdown_en', '')}
+- **创意拆解（ZH）**: {case.get('breakdown_zh', '')}
+- **Workflow Mode**: `{case.get('mode', 'text-to-video')}`
+- **Community / Official Signal**: {case['engagement_or_signal']}
+
+## Recommended Verified Built-in Template
+
+- **Closest Grade-A Template (EN)**: [⚡ Recreate with `{linked_slug}` on Plykit]({tpl_url})
+- **同类 A 档内置模板（ZH）**: [⚡ 使用 `{linked_slug}` 一键复刻]({tpl_url_zh})
+"""
 
     return f"""# {cid} · {case['title_en']}
 
@@ -250,38 +400,21 @@ def render_prompt_file(meta: dict, case: dict, org: str) -> str:
 | Field | Value |
 | :--- | :--- |
 | **Case ID** | `{cid}` |
-| **Model Version** | `{case['model_version_tag']}` |
+{tier_row}| **Model Version** | `{case['model_version_tag']}` |
 | **Category** | `{cat_en}` (`{cat_key}`) |
-| **Platform & Creator** | {case['platform']} · [{creator}]({src_url}) |
+{dur_row}| **Platform & Creator** | {case['platform']} · [{creator}]({src_url}) |
 | **Original Post** | [Open Source Post ↗]({src_url}) |
-| **Plykit Live Feasibility** | `{feas_status}` — {feas_note} |
+{tpl_row}| **Plykit Live Feasibility** | `{feas_status}` — {feas_note} |
 | **Added Date / Batch** | `{case.get('added_date', meta['updated_at'])}` (`{case.get('batch', 'v1_20261216')}`) |
 
 ---
 
-## Prompt Structure / Reproducible Blueprint
-
-> Note: Structured workflow breakdown distilled from the public showcase for reproducible creation (not claimed as a verbatim copy unless quoted by the creator).
-
-```text
-{case['prompt_structure']}
-```
-
-## Parameters & References
-
-```text
-{case['params_and_refs']}
-```
-
-## Why It Works & Signal
-
-- **Creative Breakdown**: {case['why_it_pops']}
-- **Community / Official Signal**: {case['engagement_or_signal']}{tpl_note}
-
+{body_section}
 ## Watch HD Audio & One-Click Remake on Plykit
 
 - **Playable Gallery Card (EN)**: [▶ Watch & Remake `{cid}` on Plykit]({gallery_url})
-- **Direct Workspace Prefill (EN)**: [⚡ Open `{meta['model_name']}` Workspace]({workbench_url})
+- **Built-in Template (EN)**: [🧩 Open `{linked_slug}` Template]({tpl_url})
+- **Direct Workspace (EN)**: [⚡ Open `{meta['model_name']}` Workspace]({workbench_url})
 - **中文可播画廊卡片**: [▶ 在 Plykit 中文站观看与一键复刻 `{cid}`]({gallery_zh})
 
 ---
@@ -291,7 +424,6 @@ def render_prompt_file(meta: dict, case: dict, org: str) -> str:
 - **Credit**: Original showcase belongs to **{creator}** ({case['platform']}: {src_url}).
 - **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue]({issue_url}) or email `support@plykit.ai` with Case ID `{cid}`. We process all takedown requests within **24 hours**.
 """
-
 
 def render_grid_html(meta: dict, items: list[dict], zh: bool = False) -> str:
     rows: list[str] = ["<table>"]
@@ -309,12 +441,13 @@ def render_grid_html(meta: dict, items: list[dict], zh: bool = False) -> str:
             title_raw = str(c["title_zh"] if zh else c["title_en"])
             title_attr = html.escape(title_raw)
             title_html = re.sub(r"`([^`]+)`", r"<code>\1</code>", title_attr)
-            prompt_txt = "查看 Prompt" if zh else "Prompt"
+            prompt_txt = "查看详情" if zh and c.get("prompt_tier") == "C" else ("查看原词" if zh else ("Breakdown" if c.get("prompt_tier") == "C" else "Prompt"))
+            tbadge = html.escape(tier_badge_text(c, zh=zh))
             rows.append(
                 f'    <td width="33%" align="center" valign="top">'
                 f'<a href="{gallery_url}"><img src="{wfile}" alt="{html.escape(cid)} {title_attr}" width="100%"/></a>'
                 f'<br/><sub><a href="{pfile}"><strong>{cid} · {title_html}</strong></a></sub>'
-                f'<br/><sub><a href="{src_url}">{creator}</a> · <a href="{pfile}">{prompt_txt}</a></sub>'
+                f'<br/><sub><code>{tbadge}</code> · <a href="{src_url}">{creator}</a> · <a href="{pfile}">{prompt_txt}</a></sub>'
                 f"</td>"
             )
         for _ in range(3 - len(chunk)):
@@ -780,6 +913,50 @@ def main() -> int:
                     mismatches.append(err)
             elif args.require_media:
                 mismatches.append(f"MISSING_WEBP: {mpath.relative_to(REPO_ROOT)}")
+
+        # Iron Rule #9 hard gates: A/B/C prompt truth, CJK/length/blacklist, refs/input_guide, leak scan
+        valid_slugs = set(meta.get("valid_template_slugs") or [])
+        for c in data["cases"]:
+            cid = c["id"]
+            tier = str(c.get("prompt_tier") or "C").upper()
+            mode = str(c.get("mode") or "")
+            lslug = str(c.get("linked_template_slug") or "")
+            if valid_slugs and lslug not in valid_slugs:
+                mismatches.append(f"IRON9_INVALID_LINKED_SLUG({cid}): {lslug}")
+            if tier in ("A", "B"):
+                pen = str(c.get("prompt_en") or "")
+                if len(pen) < 120:
+                    mismatches.append(f"IRON9_SHORT_PROMPT({cid}): len={len(pen)} < 120")
+                if CJK_RX.search(pen):
+                    mismatches.append(f"IRON9_CJK_IN_EN_PROMPT({cid})")
+                for blk in SUMMARY_BLACKLIST:
+                    if blk in pen:
+                        mismatches.append(f"IRON9_SUMMARY_BLACKLIST({cid}): {blk}")
+                for st in c.get("workflow_steps") or []:
+                    sp = str(st.get("prompt_en") or "")
+                    if len(sp) < 120 or CJK_RX.search(sp):
+                        mismatches.append(f"IRON9_BAD_STEP_PROMPT({cid}/step{st.get('step')})")
+                if mode in REF_REQUIRED_MODES and not (c.get("reference_assets") or c.get("input_guide_en")):
+                    mismatches.append(f"IRON9_MISSING_REF_OR_GUIDE({cid}): mode={mode}")
+                if tier == "A":
+                    if not c.get("duration_sec"):
+                        mismatches.append(f"IRON9_MISSING_DURATION({cid})")
+                    arp = c.get("actual_render_params") or {}
+                    if arp.get("duration") != c.get("duration_sec"):
+                        mismatches.append(f"IRON9_DURATION_MISMATCH({cid})")
+            elif tier == "C":
+                if c.get("prompt_en"):
+                    mismatches.append(f"IRON9_TIER_C_MUST_NOT_HAVE_PROMPT({cid})")
+                p_out = outputs.get(REPO_ROOT / prompt_rel_path(c), "")
+                if "Creative Breakdown (Original Prompt Not Published)" not in p_out:
+                    mismatches.append(f"IRON9_TIER_C_MISSING_HONEST_HEADING({cid})")
+
+        scan_blobs = [(path.relative_to(REPO_ROOT), expected) for path, expected in outputs.items()]
+        scan_blobs.append((Path("data/showcases.json"), DATA_PATH.read_text(encoding="utf-8")))
+        for rel, blob in scan_blobs:
+            for pat in FORBIDDEN_LEAK_PATTERNS:
+                if re.search(pat, blob, flags=re.I):
+                    mismatches.append(f"IRON9_LEAK({pat}): {rel}")
 
         if mismatches:
             print("SYNC_CHECK_FAIL:")

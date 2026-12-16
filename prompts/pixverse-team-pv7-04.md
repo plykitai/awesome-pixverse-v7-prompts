@@ -7,38 +7,37 @@
 | Field | Value |
 | :--- | :--- |
 | **Case ID** | `PV7-04` |
+| **Prompt Truth Tier** | `Tier C · breakdown_only` — Original Prompt Not Published |
 | **Model Version** | `pixverse-v7` |
 | **Category** | `E-Commerce & Commercial Ads` (`ecommerce_ad`) |
+| **Verified Duration** | `30s` |
 | **Platform & Creator** | Official_PixVerse · [PixVerse Team](https://media.pixverse.ai/asset/media/gallery-headphone.mp4) |
 | **Original Post** | [Open Source Post ↗](https://media.pixverse.ai/asset/media/gallery-headphone.mp4) |
+| **Linked Built-in Template** | [`tpl-pv7-4flavor-soda-ad`](https://plykit.ai/templates/tpl-pv7-4flavor-soda-ad?utm_source=github&utm_medium=prompt_file_template&utm_campaign=awesome-pixverse-v7-prompts) |
 | **Plykit Live Feasibility** | `OPEN_NOW` — 支持单图 I2V 或多角度三视图 R2V（仅图参考不加计输入秒数），适合 3C 硬件首发片。 |
 | **Added Date / Batch** | `2026-12-16` (`v1_20261216`) |
 
 ---
 
-## Prompt Structure / Reproducible Blueprint
+## Creative Breakdown (Original Prompt Not Published)
 
-> Note: Structured workflow breakdown distilled from the public showcase for reproducible creation (not claimed as a verbatim copy unless quoted by the creator).
+> **Honesty Notice**: The creator did not publish a full verbatim prompt for this showcase. Rather than fabricating or dumping an internal summary into a prompt box, this entry provides a transparent shot breakdown and links to the closest verified Plykit Grade-A built-in template.
 
-```text
-核心产品外形锁(头戴耳机轮廓/金属材质) + 城市场景光线(霓虹/冷暖反射) + 环绕推拉运镜轨迹 + 节奏音效
-```
-
-## Parameters & References
-
-```text
-mode=I2V / R2V | ratio=16:9 | duration=10-15s | resolution=1080p/2k | audio=true
-```
-
-## Why It Works & Signal
-
-- **Creative Breakdown**: 示范 3C 数码单品在城市实景快速绕拍中的工业级结构锁：镜头环绕变换角度并穿行都市光影，但耳罩金属光泽、头梁比例与品牌轮廓全程未出现典型扩散形变。
+- **Why It Works (EN)**: Original prompt was not published by PixVerse. Why it works: keeps the headphone silhouette, headband curvature, and ear-cup material locked while sweeping through dynamic urban scenes and lighting shifts. Recreate this multi-angle commercial product workflow starting from our verified 4-SKU beverage ad template.
+- **创意拆解（ZH）**: 作者未公开原词（仅灵感拆解）。亮点拆解：耳机主体轮廓、头梁弧度与耳罩质感在多段城市转场与光线变化中保持稳态不变形。可点击下方最接近的 A 档内置商品商广模板一键复刻同类多角度产品片。
+- **Workflow Mode**: `reference-to-video`
 - **Community / Official Signal**: PixVerse V7 官方产品页 & Review 评测点名「Camera Motion + Product Integrity」商拍样板
+
+## Recommended Verified Built-in Template
+
+- **Closest Grade-A Template (EN)**: [⚡ Recreate with `tpl-pv7-4flavor-soda-ad` on Plykit](https://plykit.ai/templates/tpl-pv7-4flavor-soda-ad?utm_source=github&utm_medium=prompt_file_template&utm_campaign=awesome-pixverse-v7-prompts)
+- **同类 A 档内置模板（ZH）**: [⚡ 使用 `tpl-pv7-4flavor-soda-ad` 一键复刻](https://plykit.ai/zh/templates/tpl-pv7-4flavor-soda-ad?utm_source=github&utm_medium=prompt_file_template_zh&utm_campaign=awesome-pixverse-v7-prompts)
 
 ## Watch HD Audio & One-Click Remake on Plykit
 
 - **Playable Gallery Card (EN)**: [▶ Watch & Remake `PV7-04` on Plykit](https://plykit.ai/pixverse-v7/prompts?case=PV7-04&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
-- **Direct Workspace Prefill (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-04&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
+- **Built-in Template (EN)**: [🧩 Open `tpl-pv7-4flavor-soda-ad` Template](https://plykit.ai/templates/tpl-pv7-4flavor-soda-ad?utm_source=github&utm_medium=prompt_file_template&utm_campaign=awesome-pixverse-v7-prompts)
+- **Direct Workspace (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-04&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
 - **中文可播画廊卡片**: [▶ 在 Plykit 中文站观看与一键复刻 `PV7-04`](https://plykit.ai/zh/pixverse-v7/prompts?case=PV7-04&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
 
 ---
