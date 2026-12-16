@@ -2,7 +2,7 @@
 
 > **管风琴工坊《RANK & REED》无缝循环动态 Logo（`@workshopMark` R2V 锁字标动效）**
 >
-> [![Remake on Plykit](https://img.shields.io/badge/Try_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-46&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+> [![Watch & Remake on Plykit](https://img.shields.io/badge/Watch_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7/prompts?case=PV7-46&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
 
 | Field | Value |
 | :--- | :--- |
@@ -11,7 +11,7 @@
 | **Category** | `Multimodal R2V & Styles` (`multimodal_r2v_and_styles`) |
 | **Platform & Creator** | Runware_Examples · [Runware Docs Examples](https://vm.runware.ai/video/os/a08dlim3/ws/5/vi/49451e3b-1e6d-48fe-a434-d88b268d3952.mp4) |
 | **Original Post** | [Open Source Post ↗](https://vm.runware.ai/video/os/a08dlim3/ws/5/vi/49451e3b-1e6d-48fe-a434-d88b268d3952.mp4) |
-| **Plykit Live Feasibility** | `{'status': 'OPEN_NOW', 'note': '极适合作为品牌 Logo 动态化模板，仅传 1 张 Logo 图走 R2V 不额外加输入秒数。'}` |
+| **Plykit Live Feasibility** | `OPEN_NOW` — 极适合作为品牌 Logo 动态化模板，仅传 1 张 Logo 图走 R2V 不额外加输入秒数。 |
 | **Added Date / Batch** | `2026-12-16` (`r1_snowball_20261216`) |
 
 ---
@@ -37,14 +37,15 @@ mode=R2V(@workshopMark) | ratio=3:4/1:1 | camera=locked | audio=true
 - **Original Remake Plan (Plykit Template Candidate)**: 用生图工具设计 100% 原创极简几何品牌徽标「NOCTURNE AUDIO」（深墨绿底配三根金色调音柱），作为 `@brandMark`。 | Params: `model=pixverse-v7, mode=reference-to-video, aspect_ratio=1:1, duration=5s, image_references=[@brandMark], generate_audio_switch=true`
 
 
-## One-Click Remake on Plykit
+## Watch HD Audio & One-Click Remake on Plykit
 
-- **English Workspace**: [▶ Open PixVerse V7 with `PV7-46` prefill on Plykit](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-46&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
-- **中文工作台**: [▶ 在 Plykit 中文站一键复刻 `PV7-46`](https://plykit.ai/zh/pixverse-v7?ref=awesome_pv7&case=PV7-46&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
+- **Playable Gallery Card (EN)**: [▶ Watch & Remake `PV7-46` on Plykit](https://plykit.ai/pixverse-v7/prompts?case=PV7-46&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+- **Direct Workspace Prefill (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-46&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
+- **中文可播画廊卡片**: [▶ 在 Plykit 中文站观看与一键复刻 `PV7-46`](https://plykit.ai/zh/pixverse-v7/prompts?case=PV7-46&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
 
 ---
 
 ## Attribution & 24h Takedown Policy
 
 - **Credit**: Original showcase belongs to **Runware Docs Examples** (Runware_Examples: https://vm.runware.ai/video/os/a08dlim3/ws/5/vi/49451e3b-1e6d-48fe-a434-d88b268d3952.mp4).
-- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-46) or email `support@plykit.ai` with Case ID `PV7-46`. We remove entries within 24 hours.
+- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-46) or email `support@plykit.ai` with Case ID `PV7-46`. We process all takedown requests within **24 hours**.

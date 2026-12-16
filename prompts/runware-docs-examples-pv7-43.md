@@ -2,7 +2,7 @@
 
 > **磁吸绣花针垫 1080p 竖屏微距商拍（I2V 单首帧物理吸附 + 清脆金属拟音）**
 >
-> [![Remake on Plykit](https://img.shields.io/badge/Try_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-43&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+> [![Watch & Remake on Plykit](https://img.shields.io/badge/Watch_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7/prompts?case=PV7-43&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
 
 | Field | Value |
 | :--- | :--- |
@@ -11,7 +11,7 @@
 | **Category** | `E-Commerce & Commercial Ads` (`ecommerce_ad`) |
 | **Platform & Creator** | Runware_Examples · [Runware Docs Examples](https://vm.runware.ai/video/os/a08dlim3/ws/5/vi/89a232bf-1e2a-475c-a026-9a2302c634e2.mp4) |
 | **Original Post** | [Open Source Post ↗](https://vm.runware.ai/video/os/a08dlim3/ws/5/vi/89a232bf-1e2a-475c-a026-9a2302c634e2.mp4) |
-| **Plykit Live Feasibility** | `{'status': 'OPEN_NOW', 'note': '100% 匹配 Plykit 单首帧 I2V（无 end_image_url，自动继承 9:16 原图比例）。'}` |
+| **Plykit Live Feasibility** | `OPEN_NOW` — 100% 匹配 Plykit 单首帧 I2V（无 end_image_url，自动继承 9:16 原图比例）。 |
 | **Added Date / Batch** | `2026-12-16` (`r1_snowball_20261216`) |
 
 ---
@@ -37,14 +37,15 @@ mode=I2V(单首帧) | resolution=1080p | aspect=9:16(沿用原图) | audio=true
 - **Original Remake Plan (Plykit Template Candidate)**: 用 Seedream 5 Flash 生成 100% 原创「薄荷绿陶瓷冰箱贴/磁性针垫与米色亚麻布桌面」9:16 首帧静物图（零品牌标识）。 | Params: `model=pixverse-v7, mode=image-to-video, duration=5s, resolution=480p->1080p, generate_audio_switch=true`
 
 
-## One-Click Remake on Plykit
+## Watch HD Audio & One-Click Remake on Plykit
 
-- **English Workspace**: [▶ Open PixVerse V7 with `PV7-43` prefill on Plykit](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-43&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
-- **中文工作台**: [▶ 在 Plykit 中文站一键复刻 `PV7-43`](https://plykit.ai/zh/pixverse-v7?ref=awesome_pv7&case=PV7-43&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
+- **Playable Gallery Card (EN)**: [▶ Watch & Remake `PV7-43` on Plykit](https://plykit.ai/pixverse-v7/prompts?case=PV7-43&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+- **Direct Workspace Prefill (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-43&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
+- **中文可播画廊卡片**: [▶ 在 Plykit 中文站观看与一键复刻 `PV7-43`](https://plykit.ai/zh/pixverse-v7/prompts?case=PV7-43&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
 
 ---
 
 ## Attribution & 24h Takedown Policy
 
 - **Credit**: Original showcase belongs to **Runware Docs Examples** (Runware_Examples: https://vm.runware.ai/video/os/a08dlim3/ws/5/vi/89a232bf-1e2a-475c-a026-9a2302c634e2.mp4).
-- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-43) or email `support@plykit.ai` with Case ID `PV7-43`. We remove entries within 24 hours.
+- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-43) or email `support@plykit.ai` with Case ID `PV7-43`. We process all takedown requests within **24 hours**.

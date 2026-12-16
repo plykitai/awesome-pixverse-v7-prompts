@@ -2,7 +2,7 @@
 
 > **AA-Video-I2V v2.1 骑士琥珀护目镜推穿第一人称 HUD 一镜到底评测题**
 >
-> [![Remake on Plykit](https://img.shields.io/badge/Try_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-19&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+> [![Watch & Remake on Plykit](https://img.shields.io/badge/Watch_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7/prompts?case=PV7-19&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
 
 | Field | Value |
 | :--- | :--- |
@@ -11,7 +11,7 @@
 | **Category** | `60s Long Takes & Cinema` (`long_take_60s_cinema`) |
 | **Platform & Creator** | X · [@ArtificialAnlys](https://x.com/ArtificialAnlys/status/2132719001524740344) |
 | **Original Post** | [Open Source Post ↗](https://x.com/ArtificialAnlys/status/2132719001524740344) |
-| **Plykit Live Feasibility** | `{'status': 'OPEN_NOW', 'note': '典型单首帧 I2V 一镜到底场景，完全适配 Plykit I2V 现网规格（注意 I2V 无 end_image_url，适合此类空间推穿镜头）。'}` |
+| **Plykit Live Feasibility** | `OPEN_NOW` — 典型单首帧 I2V 一镜到底场景，完全适配 Plykit I2V 现网规格（注意 I2V 无 end_image_url，适合此类空间推穿镜头）。 |
 | **Added Date / Batch** | `2026-12-16` (`v1_20261216`) |
 
 ---
@@ -35,14 +35,15 @@ mode=I2V(单首帧起拍) | ratio=沿用原图 | audio=true
 - **Creative Breakdown**: 极高难度的「单首帧空间穿透镜」测试：从极近特写推入骑士头盔琥珀色观察缝，穿过缝隙直接切入头盔内部第一人称视角（POV）俯瞰扁平矢量走廊，且屏幕边缘 HUD 指示条逐一亮起，一镜到底完成。
 - **Community / Official Signal**: Artificial Analysis 官方推特 2026-12-15 公开 I2V 夺冠组评测原题视频
 
-## One-Click Remake on Plykit
+## Watch HD Audio & One-Click Remake on Plykit
 
-- **English Workspace**: [▶ Open PixVerse V7 with `PV7-19` prefill on Plykit](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-19&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
-- **中文工作台**: [▶ 在 Plykit 中文站一键复刻 `PV7-19`](https://plykit.ai/zh/pixverse-v7?ref=awesome_pv7&case=PV7-19&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
+- **Playable Gallery Card (EN)**: [▶ Watch & Remake `PV7-19` on Plykit](https://plykit.ai/pixverse-v7/prompts?case=PV7-19&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+- **Direct Workspace Prefill (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-19&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
+- **中文可播画廊卡片**: [▶ 在 Plykit 中文站观看与一键复刻 `PV7-19`](https://plykit.ai/zh/pixverse-v7/prompts?case=PV7-19&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
 
 ---
 
 ## Attribution & 24h Takedown Policy
 
 - **Credit**: Original showcase belongs to **@ArtificialAnlys** (X: https://x.com/ArtificialAnlys/status/2132719001524740344).
-- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-19) or email `support@plykit.ai` with Case ID `PV7-19`. We remove entries within 24 hours.
+- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-19) or email `support@plykit.ai` with Case ID `PV7-19`. We process all takedown requests within **24 hours**.

@@ -2,7 +2,7 @@
 
 > **法语针织围巾实景电商带货（原生法语口播 + 手势触感同步）**
 >
-> [![Remake on Plykit](https://img.shields.io/badge/Try_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-03&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+> [![Watch & Remake on Plykit](https://img.shields.io/badge/Watch_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7/prompts?case=PV7-03&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
 
 | Field | Value |
 | :--- | :--- |
@@ -11,7 +11,7 @@
 | **Category** | `E-Commerce & Commercial Ads` (`ecommerce_ad`) |
 | **Platform & Creator** | Official_PixVerse · [PixVerse Team](https://media.pixverse.ai/asset/media/audio-french.mp4) |
 | **Original Post** | [Open Source Post ↗](https://media.pixverse.ai/asset/media/audio-french.mp4) |
-| **Plykit Live Feasibility** | `{'status': 'OPEN_NOW', 'note': 'Plykit 已开放 generate_audio_switch 且开/关同价无基础加价；本地化外语商用前建议母语者复核发音与商品细节。'}` |
+| **Plykit Live Feasibility** | `OPEN_NOW` — Plykit 已开放 generate_audio_switch 且开/关同价无基础加价；本地化外语商用前建议母语者复核发音与商品细节。 |
 | **Added Date / Batch** | `2026-12-16` (`v1_20261216`) |
 
 ---
@@ -37,14 +37,15 @@ mode=T2V / I2V(商品图) | ratio=16:9 或 9:16 | duration=10s | generate_audio_
 - **Original Remake Plan (Plykit Template Candidate)**: 用 Seedream 5 Flash 生成 100% 原创「焦糖羊绒格纹围巾与明亮北欧家居桌面」首帧图（无真实人物肖像侵权）。 | Params: `model=pixverse-v7, mode=image-to-video, duration=10s, generate_audio_switch=true（注：I2V 自动沿用首帧 9:16 比例）`
 
 
-## One-Click Remake on Plykit
+## Watch HD Audio & One-Click Remake on Plykit
 
-- **English Workspace**: [▶ Open PixVerse V7 with `PV7-03` prefill on Plykit](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-03&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
-- **中文工作台**: [▶ 在 Plykit 中文站一键复刻 `PV7-03`](https://plykit.ai/zh/pixverse-v7?ref=awesome_pv7&case=PV7-03&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
+- **Playable Gallery Card (EN)**: [▶ Watch & Remake `PV7-03` on Plykit](https://plykit.ai/pixverse-v7/prompts?case=PV7-03&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+- **Direct Workspace Prefill (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-03&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
+- **中文可播画廊卡片**: [▶ 在 Plykit 中文站观看与一键复刻 `PV7-03`](https://plykit.ai/zh/pixverse-v7/prompts?case=PV7-03&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
 
 ---
 
 ## Attribution & 24h Takedown Policy
 
 - **Credit**: Original showcase belongs to **PixVerse Team** (Official_PixVerse: https://media.pixverse.ai/asset/media/audio-french.mp4).
-- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-03) or email `support@plykit.ai` with Case ID `PV7-03`. We remove entries within 24 hours.
+- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-03) or email `support@plykit.ai` with Case ID `PV7-03`. We process all takedown requests within **24 hours**.

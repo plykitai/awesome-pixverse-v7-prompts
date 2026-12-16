@@ -2,7 +2,7 @@
 
 > **官方 60 秒林间冒险八镜叙事指南（鼹鼠与睡鼠跨倒木光影渐变）**
 >
-> [![Remake on Plykit](https://img.shields.io/badge/Try_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-13&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+> [![Watch & Remake on Plykit](https://img.shields.io/badge/Watch_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7/prompts?case=PV7-13&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
 
 | Field | Value |
 | :--- | :--- |
@@ -11,7 +11,7 @@
 | **Category** | `60s Long Takes & Cinema` (`long_take_60s_cinema`) |
 | **Platform & Creator** | Official_PixVerse · [PixVerse Team](https://pixverse.ai/en/blog/how-to-make-a-60-second-ai-video-with-pixverse-v7) |
 | **Original Post** | [Open Source Post ↗](https://pixverse.ai/en/blog/how-to-make-a-60-second-ai-video-with-pixverse-v7) |
-| **Plykit Live Feasibility** | `{'status': 'OPEN_NOW', 'note': 'Plykit 支持 3–60s 整秒输出；强烈建议先跑 480p 10s 验角色比例与方向逻辑，再跑 30s 1080p 稳态版或 60s（注：2K×60s 耗分 9,000 cr 需谨慎）。'}` |
+| **Plykit Live Feasibility** | `OPEN_NOW` — Plykit 支持 3–60s 整秒输出；强烈建议先跑 480p 10s 验角色比例与方向逻辑，再跑 30s 1080p 稳态版或 60s（注：2K×60s 耗分 9,000 cr 需谨慎）。 |
 | **Added Date / Batch** | `2026-12-16` (`v1_20261216`) |
 
 ---
@@ -37,14 +37,15 @@ mode=T2V / R2V(场景材质参考) | ratio=16:9 | duration=60s (720p/1080p) | au
 - **Original Remake Plan (Plykit Template Candidate)**: 纯原创 T2V（或用 Seedream 5 Flash 生成 1 张无版权森林苔藓参考图），设计全新原创角色「橄榄绿兜帽刺猬旅人 + 奶油围巾小松鼠」跨溪流断木，避免复用官方鼹鼠睡鼠造型。 | Params: `model=pixverse-v7, mode=text-to-video, aspect_ratio=16:9, duration=30s (浓缩 4 段起承转合保证零漂移，同时附 60s 扩展结构), generate_audio_switch=true`
 
 
-## One-Click Remake on Plykit
+## Watch HD Audio & One-Click Remake on Plykit
 
-- **English Workspace**: [▶ Open PixVerse V7 with `PV7-13` prefill on Plykit](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-13&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
-- **中文工作台**: [▶ 在 Plykit 中文站一键复刻 `PV7-13`](https://plykit.ai/zh/pixverse-v7?ref=awesome_pv7&case=PV7-13&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
+- **Playable Gallery Card (EN)**: [▶ Watch & Remake `PV7-13` on Plykit](https://plykit.ai/pixverse-v7/prompts?case=PV7-13&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+- **Direct Workspace Prefill (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-13&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
+- **中文可播画廊卡片**: [▶ 在 Plykit 中文站观看与一键复刻 `PV7-13`](https://plykit.ai/zh/pixverse-v7/prompts?case=PV7-13&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
 
 ---
 
 ## Attribution & 24h Takedown Policy
 
 - **Credit**: Original showcase belongs to **PixVerse Team** (Official_PixVerse: https://pixverse.ai/en/blog/how-to-make-a-60-second-ai-video-with-pixverse-v7).
-- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-13) or email `support@plykit.ai` with Case ID `PV7-13`. We remove entries within 24 hours.
+- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-13) or email `support@plykit.ai` with Case ID `PV7-13`. We process all takedown requests within **24 hours**.

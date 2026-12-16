@@ -1,23 +1,28 @@
 #!/usr/bin/env python3
-"""Single-source deterministic generator for awesome-<model>-prompts staging repos.
+"""Single-source deterministic generator for awesome-pixverse-v7-prompts.
 
-Reads data/showcases.json and generates:
-- README.md (English, 6 SOP v1.0 golden modules, 3-column <td width="33%"> grid <= 99 items)
-- README.zh-CN.md (Chinese synchronized overview + Top 15 3-column grid)
+Reads data/showcases.json (and optional $PV7_ROOT/onsite_gallery_clean_ids.json
++ $PV7_ROOT/github-animated-previews/flagship_60s_chapters.json) and generates:
+- README.md (English, 3 top CTAs, 60s highlight reel + #t= chapters, 16-card 3-column animated WebP grid with 3-way link separation, compact text-only index for remaining cases)
+- README.zh-CN.md (Chinese synchronized overview + 16-card grid + compact text-only index)
 - prompts/<author>-<id>.md (1 standalone file per showcase)
-- assets/mosaic-banner.svg, assets/montage-poster.svg, assets/thumbs/<id>.svg
+
+Never creates SVG placeholders and never overwrites .webp files.
 
 Supports:
-- --merge <delta.json> : idempotently merge newly verified expansion cases into data/showcases.json
-- --github-org <org>   : override meta.github_org (default: plykit-ai)
-- --grid-limit <N>     : max items rendered in README.md 3-column grid (default: 60, max: 99)
-- --check              : verify on-disk files match generated output byte-for-byte (exit 0/1)
+- --merge <delta.json>   : idempotently merge newly verified cases into data/showcases.json
+- --clean-ids <path>     : override path to onsite_gallery_clean_ids.json
+- --chapters <path>      : override path to flagship_60s_chapters.json
+- --github-org <org>     : override meta.github_org (default: plykitai)
+- --check                : verify generated files match disk + WebP magic/ANIM checks
+- --require-media        : with --check, require mosaic-banner.webp, montage-poster.webp, and all 16 preview WebPs on disk
 """
 from __future__ import annotations
 
 import argparse
 import html
 import json
+import os
 import re
 import sys
 import urllib.parse
@@ -25,46 +30,38 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = REPO_ROOT / "data" / "showcases.json"
+FLAGSHIP_MP4_URL = "https://cdn.plykit.ai/media/pixverse-v7/flagship-60s-16x9.mp4"
 
 CATEGORY_LABELS_EN = {
     "ecommerce_ad": "E-Commerce & Commercial Ads",
-    "ecommerce_hex_recolor": "E-Commerce & HEX Recolor",
     "timestamp_choreography": "0.1s Timestamp Choreography",
     "long_take_60s_cinema": "60s Long Takes & Cinema",
     "native_audio_and_dialogue": "Native Audio & Dialogue",
-    "native_audio": "Native Audio & Beat Sync",
     "multimodal_r2v_and_styles": "Multimodal R2V & Styles",
     "cross_model_benchmarks": "Benchmarks & Technical Guides",
     "cinematic_camera": "Cinematic Camera & Physics",
     "character_acting": "Character Acting & Microexpressions",
-    "i2v_flf_draft": "I2V, First-Last Frame & Draft-to-1080p",
+    "native_audio": "Native Audio & Beat Sync",
     "anime_vfx_benchmark": "Anime, VFX & Benchmarks",
-    "character_consistency_multiref": "Character Consistency & Multi-Ref",
-    "poster_typography_infographic": "Poster Typography & Infographics",
-    "layer_decomposition_parallax": "RGBA Layer Decomposition & 2.5D",
-    "editable_hybrid_svg": "Editable Hybrid SVG",
-    "rgba_perception_upscale": "Alpha RGBA, Perception & Upscale",
 }
 
 CATEGORY_LABELS_ZH = {
     "ecommerce_ad": "电商广告与商业带货",
-    "ecommerce_hex_recolor": "电商换景与 HEX 锁字改色",
     "timestamp_choreography": "0.1s 时间戳精准控镜",
     "long_take_60s_cinema": "60s 长镜头与电影叙事",
     "native_audio_and_dialogue": "原生声画与多语对白",
-    "native_audio": "原生声画与节拍同步",
     "multimodal_r2v_and_styles": "多模态参考 R2V 与风格迁移",
     "cross_model_benchmarks": "跨模型横评与工程实测",
     "cinematic_camera": "电影级运镜与动作物理",
     "character_acting": "人物微表情与情绪演技",
-    "i2v_flf_draft": "图生视频、首尾双帧与草稿升 1080p",
+    "native_audio": "原生声画与节拍同步",
     "anime_vfx_benchmark": "动漫特效与硬核横评",
-    "character_consistency_multiref": "角色一致性与多图参考换装",
-    "poster_typography_infographic": "海报精准排版与信息图广告",
-    "layer_decomposition_parallax": "RGBA 图层拆解与 2.5D 视差",
-    "editable_hybrid_svg": "可编辑混合活字 SVG",
-    "rgba_perception_upscale": "透明生成、深度法线与超分",
 }
+
+LEGACY_ASSET_TOKENS = (
+    "assets/thumbs/",
+    ".svg",
+)
 
 
 def slugify_author(handle: str) -> str:
@@ -79,168 +76,55 @@ def slugify_author(handle: str) -> str:
     return s[:32].strip("-") or "creator"
 
 
+def case_id_slug(case_id: str) -> str:
+    return re.sub(r"[^a-z0-9-]+", "-", str(case_id or "case").lower()).strip("-")
+
+
 def prompt_rel_path(case: dict) -> str:
     author_slug = slugify_author(str(case.get("creator_handle") or "creator"))
-    cid = re.sub(r"[^a-z0-9-]+", "-", str(case.get("id") or "case").lower()).strip("-")
+    cid = case_id_slug(str(case.get("id") or "case"))
     return f"prompts/{author_slug}-{cid}.md"
 
 
-def thumb_rel_path(case: dict) -> str:
-    cid = re.sub(r"[^a-z0-9-]+", "-", str(case.get("id") or "case").lower()).strip("-")
-    webp_rel = f"assets/thumbs/{cid}.webp"
-    if (REPO_ROOT / webp_rel).is_file():
-        return webp_rel
-    return f"assets/thumbs/{cid}.svg"
+def preview_rel_path(case: dict) -> str:
+    cid = case_id_slug(str(case.get("id") or "case"))
+    return f"assets/previews/{cid}-preview.webp"
 
 
-def mosaic_rel_path() -> str:
-    return "assets/mosaic-banner.webp" if (REPO_ROOT / "assets" / "mosaic-banner.webp").is_file() else "assets/mosaic-banner.svg"
-
-
-def montage_poster_rel_path() -> str:
-    return "assets/montage-poster.webp" if (REPO_ROOT / "assets" / "montage-poster.webp").is_file() else "assets/montage-poster.svg"
-
-
-def build_plykit_url(meta: dict, case_id: str | None, medium: str, zh: bool = False) -> str:
-    route = meta["route"].lstrip("/")
-    prefix = f"https://plykit.ai/zh/{route}" if zh else f"https://plykit.ai/{route}"
-    params = []
+def build_plykit_url(
+    meta: dict,
+    path_suffix: str,
+    medium: str,
+    case_id: str | None = None,
+    include_ref: bool = False,
+    zh: bool = False,
+) -> str:
+    route = meta["route"].strip("/")
+    base_route = f"{route}/{path_suffix.strip('/')}" if path_suffix else route
+    prefix = f"https://plykit.ai/zh/{base_route}" if zh else f"https://plykit.ai/{base_route}"
+    params: list[tuple[str, str]] = []
+    if include_ref:
+        params.append(("ref", f"awesome_{meta['short_ref']}"))
     if case_id:
-        params.append(("ref", f"awesome_{meta['short_ref']}"))
         params.append(("case", case_id))
-    else:
-        params.append(("ref", f"awesome_{meta['short_ref']}"))
     params.append(("utm_source", "github"))
     params.append(("utm_medium", medium))
     params.append(("utm_campaign", meta["repo_name"]))
     return prefix + "?" + urllib.parse.urlencode(params)
 
 
-def sort_key_featured(case: dict, idx: int) -> tuple:
-    is_tpl = 0 if case.get("template_candidate") else 1
-    cat = str(case.get("category") or "").lower()
-    is_ecom = 0 if "ecommerce" in cat else 1
-    is_v1 = 0 if str(case.get("batch") or "").startswith("v1") else 1
-    return (is_tpl, is_ecom, is_v1, idx)
-
-
-def svg_escape(text: str) -> str:
-    return html.escape(str(text or ""), quote=True)
-
-
-def wrap_svg_lines(text: str, max_chars: int = 26, max_lines: int = 2) -> list[str]:
-    words = str(text or "").split()
-    lines: list[str] = []
-    cur = ""
-    for w in words:
-        cand = f"{cur} {w}".strip()
-        if len(cand) <= max_chars:
-            cur = cand
-        else:
-            if cur:
-                lines.append(cur)
-                if len(lines) >= max_lines:
-                    break
-            cur = w[:max_chars]
-    if cur and len(lines) < max_lines:
-        lines.append(cur)
-    if not lines:
-        lines = ["Showcase"]
-    if len(lines) == max_lines and len(" ".join(words)) > sum(len(x) for x in lines) + max_lines:
-        lines[-1] = lines[-1][: max(3, max_chars - 3)].rstrip() + "..."
-    return lines
-
-
-def render_mosaic_svg(meta: dict, total: int, tpl_cnt: int) -> str:
-    title = svg_escape(f"{meta['model_name']} — {total}+ Verified Showcases")
-    sub = svg_escape(meta["tagline_en"])
-    cta = svg_escape(f"Click to browse all {total} examples & one-click remake on Plykit ->")
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="{title}">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0B0F1A"/>
-      <stop offset="55%" stop-color="#141B2D"/>
-      <stop offset="100%" stop-color="#1E1B4B"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#A855F7"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="320" rx="18" fill="url(#bg)"/>
-  <g opacity="0.16" stroke="#94A3B8" stroke-width="1">
-    <rect x="28" y="24" width="180" height="82" rx="8" fill="#1E293B"/>
-    <rect x="222" y="24" width="180" height="82" rx="8" fill="#1E293B"/>
-    <rect x="416" y="24" width="180" height="82" rx="8" fill="#1E293B"/>
-    <rect x="610" y="24" width="180" height="82" rx="8" fill="#1E293B"/>
-    <rect x="804" y="24" width="180" height="82" rx="8" fill="#1E293B"/>
-    <rect x="998" y="24" width="174" height="82" rx="8" fill="#1E293B"/>
-    <rect x="28" y="214" width="180" height="82" rx="8" fill="#1E293B"/>
-    <rect x="222" y="214" width="180" height="82" rx="8" fill="#1E293B"/>
-    <rect x="416" y="214" width="180" height="82" rx="8" fill="#1E293B"/>
-    <rect x="610" y="214" width="180" height="82" rx="8" fill="#1E293B"/>
-    <rect x="804" y="214" width="180" height="82" rx="8" fill="#1E293B"/>
-    <rect x="998" y="214" width="174" height="82" rx="8" fill="#1E293B"/>
-  </g>
-  <rect x="44" y="54" width="246" height="30" rx="15" fill="#1E293B" stroke="#38BDF8" stroke-width="1"/>
-  <text x="167" y="74" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="600" fill="#7DD3FC">MOSAIC PLACEHOLDER · {total} VERIFIED · {tpl_cnt} TEMPLATES</text>
-  <text x="44" y="142" font-family="Inter,system-ui,sans-serif" font-size="40" font-weight="800" fill="#F8FAFC">{title}</text>
-  <text x="44" y="184" font-family="Inter,system-ui,sans-serif" font-size="18" fill="#CBD5E1">{sub}</text>
-  <rect x="44" y="220" width="520" height="48" rx="10" fill="url(#accent)"/>
-  <text x="304" y="250" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="16" font-weight="700" fill="#0F172A">{cta}</text>
-</svg>
-"""
-
-
-def render_montage_poster_svg(meta: dict, total: int) -> str:
-    title = svg_escape(f"{meta['model_name']} Official Showcase Film (3–5 min Deep Dive + 60s Highlight)")
-    sub = svg_escape(f"Curated from {total} real creator outputs · Chapters, Native Audio & Plykit One-Click Remake")
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="{title}">
-  <defs>
-    <linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#090D16"/>
-      <stop offset="100%" stop-color="#1E1B4B"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="300" rx="16" fill="url(#mbg)" stroke="#334155" stroke-width="1.5"/>
-  <circle cx="110" cy="150" r="46" fill="#38BDF8" opacity="0.18" stroke="#38BDF8" stroke-width="2"/>
-  <polygon points="98,130 98,170 132,150" fill="#38BDF8"/>
-  <text x="184" y="114" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700" fill="#38BDF8">SHOWCASE MONTAGE POSTER (VERSION B · 3–5 MIN / VERSION A · 45–75S · STAGING PLACEHOLDER)</text>
-  <text x="184" y="156" font-family="Inter,system-ui,sans-serif" font-size="28" font-weight="800" fill="#F8FAFC">{title}</text>
-  <text x="184" y="194" font-family="Inter,system-ui,sans-serif" font-size="16" fill="#CBD5E1">{sub}</text>
-  <text x="184" y="232" font-family="Inter,system-ui,sans-serif" font-size="14" fill="#94A3B8">Click poster to try these exact workflows live on Plykit · Replace with CDN WebP poster once montage ships</text>
-</svg>
-"""
-
-
-def render_thumb_svg(meta: dict, case: dict) -> str:
-    cid = svg_escape(case["id"])
-    cat_key = str(case.get("category") or "")
-    cat_label = svg_escape(CATEGORY_LABELS_EN.get(cat_key, cat_key.replace("_", " ").title()))
-    lines = wrap_svg_lines(case.get("title_en") or case.get("title_zh") or cid, max_chars=28, max_lines=2)
-    creator = svg_escape(case.get("creator_handle") or "@creator")
-    badge = "TOP TEMPLATE · ONE-CLICK REMAKE" if case.get("template_candidate") else "VERIFIED SHOWCASE · REMAKE ON PLYKIT"
-    badge_bg = "#0284C7" if case.get("template_candidate") else "#334155"
-    line1 = svg_escape(lines[0])
-    line2 = svg_escape(lines[1]) if len(lines) > 1 else ""
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270" role="img" aria-label="{cid} {line1}">
-  <defs>
-    <linearGradient id="tbg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#1E293B"/>
-    </linearGradient>
-  </defs>
-  <rect width="480" height="270" rx="12" fill="url(#tbg)" stroke="#334155" stroke-width="1.5"/>
-  <rect x="20" y="20" width="92" height="26" rx="6" fill="#1E1B4B" stroke="#818CF8" stroke-width="1"/>
-  <text x="66" y="37" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="#C7D2FE">{cid}</text>
-  <text x="460" y="37" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="#94A3B8">{cat_label}</text>
-  <text x="20" y="114" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="800" fill="#F8FAFC">{line1}</text>
-  <text x="20" y="146" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="800" fill="#E2E8F0">{line2}</text>
-  <text x="20" y="188" font-family="Inter,system-ui,sans-serif" font-size="13" fill="#94A3B8">Creator: {creator}</text>
-  <rect x="20" y="214" width="320" height="34" rx="8" fill="{badge_bg}"/>
-  <text x="34" y="236" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">{svg_escape(badge)}</text>
-</svg>
-"""
+def build_guide_url(meta: dict, medium: str, zh: bool = False) -> str:
+    prefix = (
+        "https://plykit.ai/zh/posts/pixverse-v7-workflow-guide"
+        if zh
+        else "https://plykit.ai/posts/pixverse-v7-workflow-guide"
+    )
+    params = [
+        ("utm_source", "github"),
+        ("utm_medium", medium),
+        ("utm_campaign", meta["repo_name"]),
+    ]
+    return prefix + "?" + urllib.parse.urlencode(params)
 
 
 def sanitize_public_str(text: str) -> str:
@@ -282,21 +166,86 @@ def format_repro_plan_md(plan) -> str:
     return f"\n- **Original Remake Plan (Plykit Template Candidate)**: {plan}\n"
 
 
+def load_featured_ids(data: dict, clean_ids_arg: str) -> list[str]:
+    cases = data["cases"]
+    valid_ids = {c["id"]: c for c in cases}
+
+    candidate_paths: list[Path] = []
+    if clean_ids_arg:
+        candidate_paths.append(Path(clean_ids_arg))
+    env_root = os.environ.get("PV7_ROOT", "").strip()
+    if env_root:
+        candidate_paths.append(Path(env_root) / "onsite_gallery_clean_ids.json")
+    candidate_paths.append(REPO_ROOT / "data" / "onsite_gallery_clean_ids.json")
+
+    loaded_ids: list[str] = []
+    for cp in candidate_paths:
+        if cp.is_file():
+            raw = json.loads(cp.read_text(encoding="utf-8"))
+            raw_ids = raw.get("clean_ids") or raw.get("featured_16_ids") or []
+            for cid in raw_ids:
+                if cid in valid_ids and cid not in loaded_ids:
+                    loaded_ids.append(cid)
+            if loaded_ids:
+                break
+
+    if not loaded_ids:
+        for cid in data.get("meta", {}).get("featured_16_ids", []):
+            if cid in valid_ids and cid not in loaded_ids:
+                loaded_ids.append(cid)
+
+    if len(loaded_ids) < 16:
+        for c in cases:
+            if c["id"] not in loaded_ids:
+                loaded_ids.append(c["id"])
+            if len(loaded_ids) >= 16:
+                break
+
+    return loaded_ids[:16]
+
+
+def load_chapters(data: dict, chapters_arg: str) -> tuple[list[dict], bool]:
+    candidate_paths: list[Path] = []
+    if chapters_arg:
+        candidate_paths.append(Path(chapters_arg))
+    env_root = os.environ.get("PV7_ROOT", "").strip()
+    if env_root:
+        candidate_paths.append(Path(env_root) / "github-animated-previews" / "flagship_60s_chapters.json")
+    candidate_paths.append(REPO_ROOT / "data" / "flagship_60s_chapters.json")
+
+    for cp in candidate_paths:
+        if cp.is_file():
+            raw = json.loads(cp.read_text(encoding="utf-8"))
+            ch = raw.get("chapters")
+            if isinstance(ch, list) and ch:
+                return ch, True
+
+    return list(data.get("meta", {}).get("flagship_chapters", [])), bool(data.get("meta", {}).get("chapters_locked"))
+
+
 def render_prompt_file(meta: dict, case: dict, org: str) -> str:
     cid = case["id"]
     cat_key = str(case.get("category") or "")
     cat_en = CATEGORY_LABELS_EN.get(cat_key, cat_key)
     creator = case.get("creator_handle") or "Creator"
     src_url = case["source_url"]
-    plykit_url = build_plykit_url(meta, cid, "prompt_file", zh=False)
-    plykit_zh = build_plykit_url(meta, cid, "prompt_file_zh", zh=True)
-    issue_url = f"https://github.com/{org}/{meta['repo_name']}/issues/new?template=takedown-request.md&title=Takedown+Request:+{urllib.parse.quote(cid)}"
+    gallery_url = build_plykit_url(meta, "prompts", "prompt_file", case_id=cid, zh=False)
+    gallery_zh = build_plykit_url(meta, "prompts", "prompt_file_zh", case_id=cid, zh=True)
+    workbench_url = build_plykit_url(meta, "", "prompt_file_workbench", case_id=cid, include_ref=True, zh=False)
+    issue_url = (
+        f"https://github.com/{org}/{meta['repo_name']}/issues/new"
+        f"?template=takedown-request.md&title=Takedown+Request:+{urllib.parse.quote(cid)}"
+    )
     tpl_note = format_repro_plan_md(case.get("plykit_original_repro_plan"))
+    feasibility = case.get("plykit_open_feasibility") or {}
+    feas_status = feasibility.get("status", "OPEN_NOW")
+    feas_note = sanitize_public_str(feasibility.get("note", ""))
+
     return f"""# {cid} · {case['title_en']}
 
 > **{case['title_zh']}**
 >
-> [![Remake on Plykit](https://img.shields.io/badge/Try_%26_Remake_on_Plykit-{urllib.parse.quote(meta['model_name'])}-0EA5E9?style=for-the-badge)]({plykit_url})
+> [![Watch & Remake on Plykit](https://img.shields.io/badge/Watch_%26_Remake_on_Plykit-{urllib.parse.quote(meta['model_name'])}-0EA5E9?style=for-the-badge)]({gallery_url})
 
 | Field | Value |
 | :--- | :--- |
@@ -305,7 +254,7 @@ def render_prompt_file(meta: dict, case: dict, org: str) -> str:
 | **Category** | `{cat_en}` (`{cat_key}`) |
 | **Platform & Creator** | {case['platform']} · [{creator}]({src_url}) |
 | **Original Post** | [Open Source Post ↗]({src_url}) |
-| **Plykit Live Feasibility** | `{case['plykit_open_feasibility']}` |
+| **Plykit Live Feasibility** | `{feas_status}` — {feas_note} |
 | **Added Date / Batch** | `{case.get('added_date', meta['updated_at'])}` (`{case.get('batch', 'v1_20261216')}`) |
 
 ---
@@ -329,17 +278,18 @@ def render_prompt_file(meta: dict, case: dict, org: str) -> str:
 - **Creative Breakdown**: {case['why_it_pops']}
 - **Community / Official Signal**: {case['engagement_or_signal']}{tpl_note}
 
-## One-Click Remake on Plykit
+## Watch HD Audio & One-Click Remake on Plykit
 
-- **English Workspace**: [▶ Open {meta['model_name']} with `{cid}` prefill on Plykit]({plykit_url})
-- **中文工作台**: [▶ 在 Plykit 中文站一键复刻 `{cid}`]({plykit_zh})
+- **Playable Gallery Card (EN)**: [▶ Watch & Remake `{cid}` on Plykit]({gallery_url})
+- **Direct Workspace Prefill (EN)**: [⚡ Open `{meta['model_name']}` Workspace]({workbench_url})
+- **中文可播画廊卡片**: [▶ 在 Plykit 中文站观看与一键复刻 `{cid}`]({gallery_zh})
 
 ---
 
 ## Attribution & 24h Takedown Policy
 
 - **Credit**: Original showcase belongs to **{creator}** ({case['platform']}: {src_url}).
-- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue]({issue_url}) or email `support@plykit.ai` with Case ID `{cid}`. We remove entries within 24 hours.
+- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue]({issue_url}) or email `support@plykit.ai` with Case ID `{cid}`. We process all takedown requests within **24 hours**.
 """
 
 
@@ -352,18 +302,19 @@ def render_grid_html(meta: dict, items: list[dict], zh: bool = False) -> str:
         for c in chunk:
             cid = c["id"]
             pfile = prompt_rel_path(c)
-            tfile = thumb_rel_path(c)
-            plykit_url = build_plykit_url(meta, cid, medium, zh=zh)
+            wfile = preview_rel_path(c)
+            gallery_url = build_plykit_url(meta, "prompts", medium, case_id=cid, zh=zh)
             src_url = c["source_url"]
             creator = html.escape(str(c.get("creator_handle") or "creator"))
-            title = html.escape(str(c["title_zh"] if zh else c["title_en"]))
-            remake_txt = "一键复刻 ↗" if zh else "Remake ↗"
+            title_raw = str(c["title_zh"] if zh else c["title_en"])
+            title_attr = html.escape(title_raw)
+            title_html = re.sub(r"`([^`]+)`", r"<code>\1</code>", title_attr)
             prompt_txt = "查看 Prompt" if zh else "Prompt"
             rows.append(
                 f'    <td width="33%" align="center" valign="top">'
-                f'<a href="{plykit_url}"><img src="{tfile}" alt="{html.escape(cid)} {title}" width="100%"/></a>'
-                f'<br/><sub><a href="{plykit_url}"><strong>{cid} · {title}</strong></a></sub>'
-                f'<br/><sub><a href="{src_url}">{creator}</a> · <a href="{pfile}">{prompt_txt}</a> · <a href="{plykit_url}">{remake_txt}</a></sub>'
+                f'<a href="{gallery_url}"><img src="{wfile}" alt="{html.escape(cid)} {title_attr}" width="100%"/></a>'
+                f'<br/><sub><a href="{pfile}"><strong>{cid} · {title_html}</strong></a></sub>'
+                f'<br/><sub><a href="{src_url}">{creator}</a> · <a href="{pfile}">{prompt_txt}</a></sub>'
                 f"</td>"
             )
         for _ in range(3 - len(chunk)):
@@ -373,19 +324,41 @@ def render_grid_html(meta: dict, items: list[dict], zh: bool = False) -> str:
     return "\n".join(rows)
 
 
-def render_readme_en(meta: dict, cases: list[dict], org: str, grid_limit: int) -> str:
+def render_chapter_links(chapters: list[dict], zh: bool = False) -> str:
+    if not chapters:
+        label = "0:00 完整混剪" if zh else "0:00 Full Highlight Reel"
+        return f"[{label}]({FLAGSHIP_MP4_URL}#t=0)"
+    parts = []
+    for ch in chapters:
+        t = html.escape(str(ch.get("time") or "0:00"))
+        sec = int(ch.get("seconds") or 0)
+        title = str(ch.get("title") or "Chapter")
+        parts.append(f"[{t} — {title}]({FLAGSHIP_MP4_URL}#t={sec})")
+    return " · ".join(parts)
+
+
+def render_readme_en(
+    meta: dict,
+    cases: list[dict],
+    featured_ids: list[str],
+    chapters: list[dict],
+    chapters_locked: bool,
+    org: str,
+) -> str:
     total = len(cases)
     tpl_cnt = sum(1 for c in cases if c.get("template_candidate"))
-    ordered = [c for _, c in sorted(enumerate(cases), key=lambda pair: sort_key_featured(pair[1], pair[0]))]
-    grid_cap = min(total, min(max(grid_limit, 1), 99))
-    grid_items = ordered[:grid_cap]
-    overflow_items = ordered[grid_cap:]
+    by_id = {c["id"]: c for c in cases}
+    featured_items = [by_id[cid] for cid in featured_ids if cid in by_id]
+    featured_set = {c["id"] for c in featured_items}
+    remaining_items = [c for c in cases if c["id"] not in featured_set]
 
-    mosaic_url = build_plykit_url(meta, None, "readme_mosaic", zh=False)
-    hero_cta_url = build_plykit_url(meta, None, "readme_hero_cta", zh=False)
-    montage_url = build_plykit_url(meta, None, "readme_montage_poster", zh=False)
+    mosaic_url = build_plykit_url(meta, "", "readme_mosaic", include_ref=True, zh=False)
+    cta_gallery_url = build_plykit_url(meta, "prompts", "readme_hero_gallery", zh=False)
+    cta_guide_url = build_guide_url(meta, "readme_hero_guide", zh=False)
+    cta_live_url = build_plykit_url(meta, "", "readme_hero_cta", zh=False)
     skill_path = f"skills/{meta['model_slug']}-skill/SKILL.md"
     issue_url = f"https://github.com/{org}/{meta['repo_name']}/issues/new?template=takedown-request.md"
+    release_url = f"https://github.com/{org}/{meta['repo_name']}/releases/tag/v1.0.0"
 
     changelog_lines = "\n".join(f"- **{item['date']}**: {item['note_en']}" for item in meta.get("changelog", []))
     cap_lines = "\n".join(f"- {line}" for line in meta.get("core_capabilities_en", []))
@@ -399,34 +372,33 @@ def render_readme_en(meta: dict, cases: list[dict], org: str, grid_limit: int) -
         f"**{CATEGORY_LABELS_EN.get(k, k)}** ({cnt})" for k, cnt in sorted(cat_counts.items(), key=lambda x: -x[1])
     )
 
-    overflow_section = ""
-    if overflow_items:
-        tbl_rows = [
-            "",
-            f"### Full Archive Index (Remaining {len(overflow_items)} Verified Showcases)",
-            "",
-            "| ID | Showcase | Category | Creator | Prompt | Remake |",
-            "| :--- | :--- | :--- | :--- | :--- | :--- |",
-        ]
-        for c in overflow_items:
-            cid = c["id"]
-            pfile = prompt_rel_path(c)
-            plykit_url = build_plykit_url(meta, cid, "readme_archive_table", zh=False)
-            cat_en = CATEGORY_LABELS_EN.get(str(c.get("category") or ""), str(c.get("category") or ""))
-            tbl_rows.append(
-                f"| `{cid}` | {c['title_en']} | {cat_en} | [{c['creator_handle']}]({c['source_url']}) | [Prompt]({pfile}) | [Remake on Plykit ↗]({plykit_url}) |"
-            )
-        overflow_section = "\n".join(tbl_rows) + "\n"
+    grid_html = render_grid_html(meta, featured_items, zh=False)
+    chapter_links = render_chapter_links(chapters, zh=False)
+    chapter_note = "" if chapters_locked else " *(provisional cadence; exact `#t=` timestamps sync upon montage lock)*"
 
-    grid_html = render_grid_html(meta, grid_items, zh=False)
-    mosaic_src = mosaic_rel_path()
-    poster_src = montage_poster_rel_path()
+    remaining_rows = [
+        "",
+        f"### Full Index (Remaining {len(remaining_items)} of {total} Verified Showcases)",
+        "",
+        "| ID | Showcase | Category | Creator | Prompt |",
+        "| :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for c in remaining_items:
+        cid = c["id"]
+        pfile = prompt_rel_path(c)
+        cat_en = CATEGORY_LABELS_EN.get(str(c.get("category") or ""), str(c.get("category") or ""))
+        title_safe = str(c["title_en"]).replace("|", "\\|")
+        creator_safe = str(c["creator_handle"]).replace("|", "\\|")
+        remaining_rows.append(
+            f"| `{cid}` | {title_safe} | {cat_en} | [{creator_safe}]({c['source_url']}) | [Prompt]({pfile}) |"
+        )
+    remaining_section = "\n".join(remaining_rows) + "\n"
 
     return f"""<!-- Auto-generated from data/showcases.json by scripts/sync_readme.py. Do not edit manually. -->
 
 <p align="center">
   <a href="{mosaic_url}">
-    <img src="{mosaic_src}" alt="{meta['model_name']} Showcase Mosaic" width="100%"/>
+    <img src="assets/mosaic-banner.webp" alt="{meta['model_name']} Showcase Mosaic" width="100%"/>
   </a>
 </p>
 
@@ -437,9 +409,13 @@ def render_readme_en(meta: dict, cases: list[dict], org: str, grid_limit: int) -
 </p>
 
 <p align="center">
-  <a href="{hero_cta_url}">
-    <strong>▶ Browse all {total} examples &amp; one-click remake on Plykit</strong>
-  </a>
+  <a href="{cta_gallery_url}"><strong>▶ Browse {len(featured_items)} Playable Gallery</strong></a> ·
+  <a href="{cta_guide_url}"><strong>📖 Read Benchmark &amp; Guide</strong></a> ·
+  <a href="{cta_live_url}"><strong>⚡ Try PixVerse V7 Live (120 Free Credits)</strong></a>
+</p>
+
+<p align="center">
+  Click a thumbnail to watch full HD audio &amp; 1-click remake on Plykit · Click Prompt to copy right here on GitHub · Click @author for the original post.
 </p>
 
 <p align="center">
@@ -458,24 +434,29 @@ def render_readme_en(meta: dict, cases: list[dict], org: str, grid_limit: int) -
 
 ---
 
-### Watch the Showcase Film (60s 16:9 Flagship Highlight · 37.5s 9:16 Vertical Cut)
+### Watch the 60s Highlight Reel
 
 <p align="center">
-  <a href="{montage_url}">
-    <img src="{poster_src}" alt="{meta['model_name']} Showcase Montage Poster" width="100%"/>
+  <a href="{FLAGSHIP_MP4_URL}">
+    <img src="assets/montage-poster.webp" alt="{meta['model_name']} 60s Highlight Reel Poster" width="100%"/>
   </a>
 </p>
 
+<p align="center">
+  <a href="{FLAGSHIP_MP4_URL}"><strong>▶ Play 60s Reel</strong></a> ·
+  <a href="{release_url}"><strong>📦 Release v1.0.0</strong></a> <em>(downloadable 1080p 16:9 &amp; 9:16 MP4 bundle)</em>
+</p>
+
+- **Chapters**: {chapter_links}{chapter_note}
+
 ---
 
-## Featured Showcases (Top {len(grid_items)} of {total} · 3-Column Gallery)
+## Featured Playable Gallery ({len(featured_items)} Clean Animated Showcases · 3-Column Grid)
 
-> **Navigation**: Click any thumbnail to open that workflow directly on **Plykit** · Click `@creator` below any card to visit the original post · Click `Prompt` to view the full standalone blueprint in `prompts/`.
->
-> **Coverage**: {cat_summary}
+> **Coverage ({total} total showcases)**: {cat_summary}
 
 {grid_html}
-{overflow_section}
+{remaining_section}
 ---
 
 ## Capability Reality Check (Plykit Live Truth)
@@ -490,7 +471,7 @@ def render_readme_en(meta: dict, cases: list[dict], org: str, grid_limit: int) -
 
 ## 3-Step Quickstart
 
-1. **Pick a Verified Workflow**: Click any thumbnail above to open the live `{meta['model_name']}` workspace on [Plykit]({hero_cta_url}) with matching parameters, or inspect the standalone blueprint in `prompts/`.
+1. **Browse or Copy Instantly**: Click any animated preview above to watch full HD native audio & 1-click remake on [Plykit]({cta_gallery_url}), or click any **Prompt** link to inspect the standalone blueprint right here in `prompts/`.
 2. **Use the Machine-Readable Index or Agent Skill**:
    - Full JSON dataset for researchers, bloggers & AI agents: [data/showcases.json](data/showcases.json) (`{total}` verified entries, `{tpl_cnt}` top commercial template candidates).
    - Drop-in Agent Skill for Claude Code / Codex / Antigravity: [{skill_path}]({skill_path}).
@@ -510,25 +491,56 @@ def render_readme_en(meta: dict, cases: list[dict], org: str, grid_limit: int) -
 """
 
 
-def render_readme_zh(meta: dict, cases: list[dict], org: str) -> str:
+def render_readme_zh(
+    meta: dict,
+    cases: list[dict],
+    featured_ids: list[str],
+    chapters: list[dict],
+    chapters_locked: bool,
+    org: str,
+) -> str:
     total = len(cases)
     tpl_cnt = sum(1 for c in cases if c.get("template_candidate"))
-    ordered = [c for _, c in sorted(enumerate(cases), key=lambda pair: sort_key_featured(pair[1], pair[0]))]
-    top_zh = ordered[: min(total, 15)]
+    by_id = {c["id"]: c for c in cases}
+    featured_items = [by_id[cid] for cid in featured_ids if cid in by_id]
+    featured_set = {c["id"] for c in featured_items}
+    remaining_items = [c for c in cases if c["id"] not in featured_set]
 
-    mosaic_url = build_plykit_url(meta, None, "readme_mosaic_zh", zh=True)
-    hero_cta_url = build_plykit_url(meta, None, "readme_hero_cta_zh", zh=True)
+    mosaic_url = build_plykit_url(meta, "", "readme_mosaic_zh", include_ref=True, zh=True)
+    cta_gallery_url = build_plykit_url(meta, "prompts", "readme_hero_gallery_zh", zh=True)
+    cta_guide_url = build_guide_url(meta, "readme_hero_guide_zh", zh=True)
+    cta_live_url = build_plykit_url(meta, "", "readme_hero_cta_zh", zh=True)
     skill_path = f"skills/{meta['model_slug']}-skill/SKILL.md"
     issue_url = f"https://github.com/{org}/{meta['repo_name']}/issues/new?template=takedown-request.md"
+    release_url = f"https://github.com/{org}/{meta['repo_name']}/releases/tag/v1.0.0"
     changelog_lines = "\n".join(f"- **{item['date']}**：{item['note_zh']}" for item in meta.get("changelog", []))
-    grid_html = render_grid_html(meta, top_zh, zh=True)
-    mosaic_src = mosaic_rel_path()
+    grid_html = render_grid_html(meta, featured_items, zh=True)
+    chapter_links = render_chapter_links(chapters, zh=True)
+    chapter_note = "" if chapters_locked else " *（暂定节拍；混剪定稿后自动同步精确 `#t=` 时间戳）*"
+
+    remaining_rows = [
+        "",
+        f"### 全量实证索引表（其余 {len(remaining_items)} / {total} 例）",
+        "",
+        "| 编号 | 案例标题 | 分类 | 原作者 | Prompt |",
+        "| :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for c in remaining_items:
+        cid = c["id"]
+        pfile = prompt_rel_path(c)
+        cat_zh = CATEGORY_LABELS_ZH.get(str(c.get("category") or ""), str(c.get("category") or ""))
+        title_safe = str(c["title_zh"]).replace("|", "\\|")
+        creator_safe = str(c["creator_handle"]).replace("|", "\\|")
+        remaining_rows.append(
+            f"| `{cid}` | {title_safe} | {cat_zh} | [{creator_safe}]({c['source_url']}) | [查看 Prompt]({pfile}) |"
+        )
+    remaining_section = "\n".join(remaining_rows) + "\n"
 
     return f"""<!-- 由 scripts/sync_readme.py 从 data/showcases.json 自动生成，请勿手改 -->
 
 <p align="center">
   <a href="{mosaic_url}">
-    <img src="{mosaic_src}" alt="{meta['model_name']} 实证作品全景墙" width="100%"/>
+    <img src="assets/mosaic-banner.webp" alt="{meta['model_name']} 实证作品全景墙" width="100%"/>
   </a>
 </p>
 
@@ -539,9 +551,13 @@ def render_readme_zh(meta: dict, cases: list[dict], org: str) -> str:
 </p>
 
 <p align="center">
-  <a href="{hero_cta_url}">
-    <strong>▶ 在 Plykit 浏览全部 {total} 例实证作品并一键复刻同款</strong>
-  </a>
+  <a href="{cta_gallery_url}"><strong>▶ 浏览 {len(featured_items)} 个可播实证画廊</strong></a> ·
+  <a href="{cta_guide_url}"><strong>📖 阅读实战评测长文</strong></a> ·
+  <a href="{cta_live_url}"><strong>⚡ 立即试跑 PixVerse V7（含 120 免费体验积分）</strong></a>
+</p>
+
+<p align="center">
+  点击动态缩略图直达 Plykit 观看完整高清有声版并一键复刻 · 点击 Prompt 留在 GitHub 原地复制提示词 · 点击 @作者 查看原始出处。
 </p>
 
 <p align="center">
@@ -560,17 +576,32 @@ def render_readme_zh(meta: dict, cases: list[dict], org: str) -> str:
 
 ---
 
-## 精选 Top {len(top_zh)} 案例（3 列卡片墙 · 全量 {total} 例见英文首页与 `data/showcases.json`）
+### 观看 60 秒精选混剪成片
 
-> 点击缩略图直达 **Plykit 中文工作台**（自动带 UTM 复刻同款）；点击下方 `@作者` 直达原帖；点击 `查看 Prompt` 阅读仓内独立拆解文件。
+<p align="center">
+  <a href="{FLAGSHIP_MP4_URL}">
+    <img src="assets/montage-poster.webp" alt="{meta['model_name']} 60 秒混剪海报" width="100%"/>
+  </a>
+</p>
+
+<p align="center">
+  <a href="{FLAGSHIP_MP4_URL}"><strong>▶ 播放 60 秒混剪成片</strong></a> ·
+  <a href="{release_url}"><strong>📦 Release v1.0.0</strong></a> <em>（含可下载 1080p 16:9 与 9:16 MP4 成片包）</em>
+</p>
+
+- **章节直达**：{chapter_links}{chapter_note}
+
+---
+
+## 精选可播动态画廊（{len(featured_items)} 条纯净精选 · 3 列动态 WebP 网格）
 
 {grid_html}
-
+{remaining_section}
 ---
 
 ## 3 步快速上手
 
-1. **一键复刻**：点击上方任意作品卡片，即可跳转 [Plykit 中文工作台]({hero_cta_url}) 直接套用参数开跑。
+1. **看片或抄词分流**：点击上方任意动态缩略图直达 [Plykit 中文画廊]({cta_gallery_url}) 观看完整高清原生声画并一键复刻；点击标题或 `查看 Prompt` 即可在仓内 `prompts/` 复制完整配方。
 2. **开发者与 AI Agent 集成**：
    - 全量机器可读索引：[data/showcases.json](data/showcases.json)（共 `{total}` 例实证案例，含 `{tpl_cnt}` 款高转化商业模板候选）。
    - 一键安装标准化 Agent Skill：[{skill_path}]({skill_path})。
@@ -619,40 +650,54 @@ def merge_delta(data: dict, delta_path: Path) -> int:
         data["meta"]["total_count"] = len(data["cases"])
         data["meta"]["template_candidate_count"] = sum(1 for c in data["cases"] if c.get("template_candidate"))
         cl = data["meta"].setdefault("changelog", [])
-        note_en = f"Snowball Round 1 expansion: added +{added} live-verified showcases (total {len(data['cases'])})."
-        note_zh = f"第一轮滚雪球扩充：新增 +{added} 例全实证案例（累计 {len(data['cases'])} 例）。"
+        note_en = f"Snowball expansion: added +{added} live-verified showcases (total {len(data['cases'])})."
+        note_zh = f"实证案例扩充：新增 +{added} 例全实证案例（累计 {len(data['cases'])} 例）。"
         if not any(x.get("note_en") == note_en for x in cl):
             cl.insert(0, {"date": added_date, "note_en": note_en, "note_zh": note_zh})
     return added
 
 
-def compute_outputs(data: dict, org: str, grid_limit: int) -> dict[Path, str]:
+def validate_webp(path: Path, require_animated: bool = False) -> str | None:
+    if not path.is_file():
+        return f"MISSING_WEBP: {path.relative_to(REPO_ROOT)}"
+    raw = path.read_bytes()
+    if len(raw) < 12 or raw[:4] != b"RIFF" or raw[8:12] != b"WEBP":
+        return f"INVALID_WEBP_MAGIC: {path.relative_to(REPO_ROOT)}"
+    if require_animated and b"ANIM" not in raw and b"ANMF" not in raw:
+        return f"NOT_ANIMATED_WEBP: {path.relative_to(REPO_ROOT)}"
+    return None
+
+
+def compute_outputs(
+    data: dict,
+    featured_ids: list[str],
+    chapters: list[dict],
+    chapters_locked: bool,
+    org: str,
+) -> dict[Path, str]:
     meta = data["meta"]
     cases = data["cases"]
-    total = len(cases)
-    tpl_cnt = sum(1 for c in cases if c.get("template_candidate"))
 
     outputs: dict[Path, str] = {}
-    if not (REPO_ROOT / "assets" / "mosaic-banner.webp").is_file():
-        outputs[REPO_ROOT / "assets" / "mosaic-banner.svg"] = render_mosaic_svg(meta, total, tpl_cnt)
-    if not (REPO_ROOT / "assets" / "montage-poster.webp").is_file():
-        outputs[REPO_ROOT / "assets" / "montage-poster.svg"] = render_montage_poster_svg(meta, total)
-    outputs[REPO_ROOT / "README.md"] = render_readme_en(meta, cases, org, grid_limit)
-    outputs[REPO_ROOT / "README.zh-CN.md"] = render_readme_zh(meta, cases, org)
+    outputs[REPO_ROOT / "README.md"] = render_readme_en(meta, cases, featured_ids, chapters, chapters_locked, org)
+    outputs[REPO_ROOT / "README.zh-CN.md"] = render_readme_zh(meta, cases, featured_ids, chapters, chapters_locked, org)
     for c in cases:
         outputs[REPO_ROOT / prompt_rel_path(c)] = render_prompt_file(meta, c, org)
-        trel = thumb_rel_path(c)
-        if trel.endswith(".svg"):
-            outputs[REPO_ROOT / trel] = render_thumb_svg(meta, c)
     return outputs
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--merge", default="", help="Path to delta JSON to merge into data/showcases.json")
+    ap.add_argument("--clean-ids", default="", help="Optional path to onsite_gallery_clean_ids.json")
+    ap.add_argument("--chapters", default="", help="Optional path to flagship_60s_chapters.json")
     ap.add_argument("--github-org", default="", help="Override meta.github_org")
-    ap.add_argument("--grid-limit", type=int, default=60, help="Max 3-column grid items in README.md (<=99)")
     ap.add_argument("--check", action="store_true", help="Verify generated files match disk without writing")
+    ap.add_argument(
+        "--require-media",
+        action="store_true",
+        help="With --check, fail if mosaic-banner.webp, montage-poster.webp, or any of the 16 animated preview WebPs are missing",
+    )
     args = ap.parse_args()
 
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
@@ -660,7 +705,7 @@ def main() -> int:
 
     if args.github_org:
         meta["github_org"] = args.github_org
-    org = meta.get("github_org", "plykit-ai")
+    org = meta.get("github_org", "plykitai")
 
     added = 0
     if args.merge:
@@ -669,20 +714,34 @@ def main() -> int:
             return 2
         added = merge_delta(data, Path(args.merge))
 
-    # Normalize per-case derived links & strip internal-only USD fields inside data/showcases.json
+    featured_ids = load_featured_ids(data, args.clean_ids)
+    chapters, chapters_locked = load_chapters(data, args.chapters)
+    meta["featured_16_ids"] = featured_ids
+    if chapters:
+        meta["flagship_chapters"] = chapters
+    if chapters_locked:
+        meta["chapters_locked"] = True
+
+    featured_set = set(featured_ids)
     for c in data["cases"]:
         if "plykit_original_repro_plan" in c:
             c["plykit_original_repro_plan"] = sanitize_repro_plan(c["plykit_original_repro_plan"])
+        if "plykit_open_feasibility" in c and isinstance(c["plykit_open_feasibility"], dict):
+            c["plykit_open_feasibility"]["note"] = sanitize_public_str(c["plykit_open_feasibility"].get("note", ""))
         c["prompt_file"] = prompt_rel_path(c)
-        c["thumbnail_placeholder"] = thumb_rel_path(c)
-        c["plykit_url_utm"] = build_plykit_url(meta, c["id"], "showcases_json", zh=False)
+        c.pop("thumbnail_placeholder", None)
+        if c["id"] in featured_set:
+            c["preview_webp"] = preview_rel_path(c)
+        else:
+            c.pop("preview_webp", None)
+        c["plykit_url_utm"] = build_plykit_url(meta, "prompts", "showcases_json", case_id=c["id"], zh=False)
 
     meta["total_count"] = len(data["cases"])
     meta["template_candidate_count"] = sum(1 for c in data["cases"] if c.get("template_candidate"))
     data["total_count"] = meta["total_count"]
     data["template_candidate_count"] = meta["template_candidate_count"]
 
-    outputs = compute_outputs(data, org, args.grid_limit)
+    outputs = compute_outputs(data, featured_ids, chapters, chapters_locked, org)
 
     if args.check:
         mismatches: list[str] = []
@@ -691,50 +750,63 @@ def main() -> int:
                 mismatches.append(f"MISSING: {path.relative_to(REPO_ROOT)}")
             elif path.read_text(encoding="utf-8") != expected:
                 mismatches.append(f"DIFF: {path.relative_to(REPO_ROOT)}")
-        # Check no orphan prompts/thumbs
+            else:
+                for pat in LEGACY_ASSET_TOKENS:
+                    if pat.lower() in expected.lower():
+                        mismatches.append(f"LEGACY_TOKEN({pat}): {path.relative_to(REPO_ROOT)}")
+
         expected_prompts = {p.name for p in outputs if p.parent == REPO_ROOT / "prompts"}
-        actual_prompts = {p.name for p in (REPO_ROOT / "prompts").glob("*.md")} if (REPO_ROOT / "prompts").is_dir() else set()
+        actual_prompts = (
+            {p.name for p in (REPO_ROOT / "prompts").glob("*.md")} if (REPO_ROOT / "prompts").is_dir() else set()
+        )
         for orphan in sorted(actual_prompts - expected_prompts):
             mismatches.append(f"ORPHAN_PROMPT: prompts/{orphan}")
-        expected_thumbs = {p.name for p in outputs if p.parent == REPO_ROOT / "assets" / "thumbs"}
-        actual_thumbs = {p.name for p in (REPO_ROOT / "assets" / "thumbs").glob("*.svg")} if (REPO_ROOT / "assets" / "thumbs").is_dir() else set()
-        for orphan in sorted(actual_thumbs - expected_thumbs):
-            mismatches.append(f"ORPHAN_THUMB: assets/thumbs/{orphan}")
-        # Verify real WebP magic bytes for every referenced .webp asset
-        webp_refs = [mosaic_rel_path(), montage_poster_rel_path()] + [thumb_rel_path(c) for c in data["cases"]]
-        for rel in webp_refs:
-            if rel.endswith(".webp"):
-                wp = REPO_ROOT / rel
-                hdr = wp.read_bytes()[:12] if wp.is_file() else b""
-                if not (len(hdr) >= 12 and hdr[:4] == b"RIFF" and hdr[8:12] == b"WEBP"):
-                    mismatches.append(f"INVALID_WEBP: {rel}")
+
+        for legacy_svg in list((REPO_ROOT / "assets").rglob("*.svg")):
+            mismatches.append(f"LEGACY_SVG_PRESENT: {legacy_svg.relative_to(REPO_ROOT)}")
+
+        by_id = {c["id"]: c for c in data["cases"]}
+        media_targets = [
+            (REPO_ROOT / "assets" / "mosaic-banner.webp", False),
+            (REPO_ROOT / "assets" / "montage-poster.webp", False),
+        ] + [(REPO_ROOT / preview_rel_path(by_id[cid]), True) for cid in featured_ids if cid in by_id]
+
+        present_media = 0
+        for mpath, req_anim in media_targets:
+            if mpath.is_file():
+                present_media += 1
+                err = validate_webp(mpath, require_animated=req_anim)
+                if err:
+                    mismatches.append(err)
+            elif args.require_media:
+                mismatches.append(f"MISSING_WEBP: {mpath.relative_to(REPO_ROOT)}")
+
         if mismatches:
             print("SYNC_CHECK_FAIL:")
-            for m in mismatches[:20]:
+            for m in mismatches[:25]:
                 print(" ", m)
             return 1
-        print(f"SYNC_CHECK_OK: repo={meta['repo_name']} cases={meta['total_count']} prompts={len(expected_prompts)} org={org}")
+        print(
+            f"SYNC_CHECK_OK: repo={meta['repo_name']} cases={meta['total_count']} "
+            f"featured={len(featured_ids)} prompts={len(expected_prompts)} "
+            f"media_ready={present_media}/{len(media_targets)} org={org}"
+        )
         return 0
 
-    # Write updated data/showcases.json
     DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # Clean stale prompt/thumb files before writing fresh deterministic set
     prompts_dir = REPO_ROOT / "prompts"
-    thumbs_dir = REPO_ROOT / "assets" / "thumbs"
     prompts_dir.mkdir(parents=True, exist_ok=True)
-    thumbs_dir.mkdir(parents=True, exist_ok=True)
+    (REPO_ROOT / "assets" / "previews").mkdir(parents=True, exist_ok=True)
+
     expected_prompts = {p.name for p in outputs if p.parent == prompts_dir}
     for old in prompts_dir.glob("*.md"):
         if old.name not in expected_prompts:
             old.unlink()
-    expected_thumbs = {p.name for p in outputs if p.parent == thumbs_dir}
-    for old in thumbs_dir.glob("*.svg"):
-        if old.name not in expected_thumbs:
-            old.unlink()
-    for bname in ("mosaic-banner", "montage-poster"):
-        if (REPO_ROOT / "assets" / f"{bname}.webp").is_file() and (REPO_ROOT / "assets" / f"{bname}.svg").is_file():
-            (REPO_ROOT / "assets" / f"{bname}.svg").unlink()
+
+    # Never overwrite .webp; remove any stale SVG files in assets/
+    for old_svg in (REPO_ROOT / "assets").rglob("*.svg"):
+        old_svg.unlink()
 
     for path, content in outputs.items():
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -742,7 +814,7 @@ def main() -> int:
 
     print(
         f"SYNC_OK: repo={meta['repo_name']} cases={meta['total_count']} added={added} "
-        f"prompts={len(expected_prompts)} grid={min(meta['total_count'], min(args.grid_limit, 99))} org={org}"
+        f"featured={len(featured_ids)} prompts={len(expected_prompts)} org={org}"
     )
     return 0
 

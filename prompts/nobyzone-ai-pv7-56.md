@@ -2,7 +2,7 @@
 
 > **奇幻风景史诗短片《Beyond the Golden Hills》大尺度航拍光影**
 >
-> [![Remake on Plykit](https://img.shields.io/badge/Try_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-56&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+> [![Watch & Remake on Plykit](https://img.shields.io/badge/Watch_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7/prompts?case=PV7-56&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
 
 | Field | Value |
 | :--- | :--- |
@@ -11,7 +11,7 @@
 | **Category** | `60s Long Takes & Cinema` (`long_take_60s_cinema`) |
 | **Platform & Creator** | YouTube · [NOBYZONE ai](https://www.youtube.com/watch?v=RMueo18ihAg) |
 | **Original Post** | [Open Source Post ↗](https://www.youtube.com/watch?v=RMueo18ihAg) |
-| **Plykit Live Feasibility** | `{'status': 'OPEN_NOW', 'note': '适合旅游宣传片与概念艺术片头，建议先 480p 验景深再升 2K。'}` |
+| **Plykit Live Feasibility** | `OPEN_NOW` — 适合旅游宣传片与概念艺术片头，建议先 480p 验景深再升 2K。 |
 | **Added Date / Batch** | `2026-12-16` (`r1_snowball_20261216`) |
 
 ---
@@ -35,14 +35,15 @@ mode=T2V / I2V | lighting=golden hour | resolution=up to 2K
 - **Creative Breakdown**: 检验 V7 在大广角山谷逆光、黄金时刻色调一致性及缓慢航拍推进下的画面洁净度与 2K 细节潜能。
 - **Community / Official Signal**: YouTube oEmbed Verified · 黄金时刻广角自然风貌与航拍平滑运镜作品
 
-## One-Click Remake on Plykit
+## Watch HD Audio & One-Click Remake on Plykit
 
-- **English Workspace**: [▶ Open PixVerse V7 with `PV7-56` prefill on Plykit](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-56&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
-- **中文工作台**: [▶ 在 Plykit 中文站一键复刻 `PV7-56`](https://plykit.ai/zh/pixverse-v7?ref=awesome_pv7&case=PV7-56&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
+- **Playable Gallery Card (EN)**: [▶ Watch & Remake `PV7-56` on Plykit](https://plykit.ai/pixverse-v7/prompts?case=PV7-56&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+- **Direct Workspace Prefill (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-56&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
+- **中文可播画廊卡片**: [▶ 在 Plykit 中文站观看与一键复刻 `PV7-56`](https://plykit.ai/zh/pixverse-v7/prompts?case=PV7-56&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
 
 ---
 
 ## Attribution & 24h Takedown Policy
 
 - **Credit**: Original showcase belongs to **NOBYZONE ai** (YouTube: https://www.youtube.com/watch?v=RMueo18ihAg).
-- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-56) or email `support@plykit.ai` with Case ID `PV7-56`. We remove entries within 24 hours.
+- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-56) or email `support@plykit.ai` with Case ID `PV7-56`. We process all takedown requests within **24 hours**.

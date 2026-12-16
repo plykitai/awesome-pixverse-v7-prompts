@@ -2,7 +2,7 @@
 
 > **巨兽科幻史诗对决特效实测（Toxarus vs Nexaroth）**
 >
-> [![Remake on Plykit](https://img.shields.io/badge/Try_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-53&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+> [![Watch & Remake on Plykit](https://img.shields.io/badge/Watch_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7/prompts?case=PV7-53&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
 
 | Field | Value |
 | :--- | :--- |
@@ -11,7 +11,7 @@
 | **Category** | `60s Long Takes & Cinema` (`long_take_60s_cinema`) |
 | **Platform & Creator** | YouTube · [UFUT ENTERTAINMENT ](https://www.youtube.com/watch?v=yGU-t8qwI7A) |
 | **Original Post** | [Open Source Post ↗](https://www.youtube.com/watch?v=yGU-t8qwI7A) |
-| **Plykit Live Feasibility** | `{'status': 'OPEN_NOW', 'note': '大场面特效建议先跑 480p 5s 验构图尺度，再升 1080p/2K。'}` |
+| **Plykit Live Feasibility** | `OPEN_NOW` — 大场面特效建议先跑 480p 5s 验构图尺度，再升 1080p/2K。 |
 | **Added Date / Batch** | `2026-12-16` (`r1_snowball_20261216`) |
 
 ---
@@ -35,14 +35,15 @@ mode=T2V / I2V | ratio=16:9 | genre=Sci-Fi VFX | audio=true
 - **Creative Breakdown**: 高难度大尺度 VFX 测试：两位巨型外星生物在废墟中的冲击波、烟尘与广角镜头压迫感，展示 V7 处理大场面碰撞与粒子遮挡的能力。
 - **Community / Official Signal**: YouTube oEmbed Verified · 大尺度科幻怪兽物理碰撞与粒子特效测试
 
-## One-Click Remake on Plykit
+## Watch HD Audio & One-Click Remake on Plykit
 
-- **English Workspace**: [▶ Open PixVerse V7 with `PV7-53` prefill on Plykit](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-53&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
-- **中文工作台**: [▶ 在 Plykit 中文站一键复刻 `PV7-53`](https://plykit.ai/zh/pixverse-v7?ref=awesome_pv7&case=PV7-53&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
+- **Playable Gallery Card (EN)**: [▶ Watch & Remake `PV7-53` on Plykit](https://plykit.ai/pixverse-v7/prompts?case=PV7-53&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+- **Direct Workspace Prefill (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-53&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
+- **中文可播画廊卡片**: [▶ 在 Plykit 中文站观看与一键复刻 `PV7-53`](https://plykit.ai/zh/pixverse-v7/prompts?case=PV7-53&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
 
 ---
 
 ## Attribution & 24h Takedown Policy
 
 - **Credit**: Original showcase belongs to **UFUT ENTERTAINMENT ** (YouTube: https://www.youtube.com/watch?v=yGU-t8qwI7A).
-- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-53) or email `support@plykit.ai` with Case ID `PV7-53`. We remove entries within 24 hours.
+- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-53) or email `support@plykit.ai` with Case ID `PV7-53`. We process all takedown requests within **24 hours**.

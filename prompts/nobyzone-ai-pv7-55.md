@@ -2,7 +2,7 @@
 
 > **电影感独立短片《THE LAST LAUGH》PixVerse V7 全流程创作**
 >
-> [![Remake on Plykit](https://img.shields.io/badge/Try_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-55&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+> [![Watch & Remake on Plykit](https://img.shields.io/badge/Watch_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7/prompts?case=PV7-55&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
 
 | Field | Value |
 | :--- | :--- |
@@ -11,7 +11,7 @@
 | **Category** | `60s Long Takes & Cinema` (`long_take_60s_cinema`) |
 | **Platform & Creator** | YouTube · [NOBYZONE ai](https://www.youtube.com/watch?v=tlQWZ3XCe3c) |
 | **Original Post** | [Open Source Post ↗](https://www.youtube.com/watch?v=tlQWZ3XCe3c) |
-| **Plykit Live Feasibility** | `{'status': 'OPEN_NOW', 'note': '支持 21:9 宽银幕与 16:9 电影画幅直接输出。'}` |
+| **Plykit Live Feasibility** | `OPEN_NOW` — 支持 21:9 宽银幕与 16:9 电影画幅直接输出。 |
 | **Added Date / Batch** | `2026-12-16` (`r1_snowball_20261216`) |
 
 ---
@@ -35,14 +35,15 @@ mode=T2V / I2V | ratio=16:9 | genre=indie short film
 - **Creative Breakdown**: 展现独立 AI 电影作者如何把暗调光影、悬疑表演节奏与配音音效融合为具有完整情绪结尾的短片。
 - **Community / Official Signal**: YouTube oEmbed Verified · AI 短片导演 NOBYZONE 首发实拍作品
 
-## One-Click Remake on Plykit
+## Watch HD Audio & One-Click Remake on Plykit
 
-- **English Workspace**: [▶ Open PixVerse V7 with `PV7-55` prefill on Plykit](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-55&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
-- **中文工作台**: [▶ 在 Plykit 中文站一键复刻 `PV7-55`](https://plykit.ai/zh/pixverse-v7?ref=awesome_pv7&case=PV7-55&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
+- **Playable Gallery Card (EN)**: [▶ Watch & Remake `PV7-55` on Plykit](https://plykit.ai/pixverse-v7/prompts?case=PV7-55&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+- **Direct Workspace Prefill (EN)**: [⚡ Open `PixVerse V7` Workspace](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-55&utm_source=github&utm_medium=prompt_file_workbench&utm_campaign=awesome-pixverse-v7-prompts)
+- **中文可播画廊卡片**: [▶ 在 Plykit 中文站观看与一键复刻 `PV7-55`](https://plykit.ai/zh/pixverse-v7/prompts?case=PV7-55&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
 
 ---
 
 ## Attribution & 24h Takedown Policy
 
 - **Credit**: Original showcase belongs to **NOBYZONE ai** (YouTube: https://www.youtube.com/watch?v=tlQWZ3XCe3c).
-- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-55) or email `support@plykit.ai` with Case ID `PV7-55`. We remove entries within 24 hours.
+- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-55) or email `support@plykit.ai` with Case ID `PV7-55`. We process all takedown requests within **24 hours**.

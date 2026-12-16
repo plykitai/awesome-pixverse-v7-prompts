@@ -22,10 +22,15 @@
       "Long `30–60s` takes should always be draft-tested at `480p 5–10s` before committing to `1080p/2K`.",
       "Platform safety checks remain enforced (`enable_safety_checker` cannot be disabled)."
     ],
-    "updated_at": "2026-12-16",
-    "total_count": 63,
-    "template_candidate_count": 10,
+    "updated_at": "2026-12-17",
+    "total_count": 64,
+    "template_candidate_count": 11,
     "changelog": [
+      {
+        "date": "2026-12-17",
+        "note_en": "v1.0.0 upgrade: added 60s Highlight Reel with chapters, GitHub Release v1.0.0 downloadable 1080p MP4 bundle, 16-card animated WebP grid with 3-way link separation, EXP-001 (total 64), and compact text-only index for all remaining showcases.",
+        "note_zh": "v1.0.0 升级：新增顶部 60s 精选混剪与章节跳转、GitHub Release v1.0.0 高清 MP4 下载包、16 张动态 WebP 三权分立网格、补充 EXP-001（累计 64 例）及底部紧凑纯文字全库索引表。"
+      },
       {
         "date": "2026-12-16",
         "note_en": "Snowball Round 1 expansion: added +28 live-verified showcases (total 63).",
@@ -36,10 +41,66 @@
         "note_en": "Initial v1 public release: 35 live-verified PixVerse V7 showcases (100% HTTP 200, 0 legacy version bleed).",
         "note_zh": "首发 v1 正式版发布：收录 35 例全实证 PixVerse V7 作品（100% HTTP 200，零混旧版）。"
       }
-    ]
+    ],
+    "featured_16_ids": [
+      "PV7-20",
+      "PV7-02",
+      "PV7-13",
+      "PV7-01",
+      "EXP-001",
+      "PV7-04",
+      "PV7-14",
+      "PV7-22",
+      "PV7-37",
+      "PV7-38",
+      "PV7-39",
+      "PV7-40",
+      "PV7-43",
+      "PV7-44",
+      "PV7-45",
+      "PV7-46"
+    ],
+    "flagship_chapters": [
+      {
+        "time": "0:00",
+        "seconds": 0,
+        "title": "Instant Hook (128 BPM 1-Bar Flash)"
+      },
+      {
+        "time": "0:02",
+        "seconds": 2,
+        "title": "01 / 0.1s Precision Cuts & 2K Cinema"
+      },
+      {
+        "time": "0:17",
+        "seconds": 17,
+        "title": "02 / 60s Continuous Worlds & Styles"
+      },
+      {
+        "time": "0:30",
+        "seconds": 30,
+        "title": "03 / 16:9 -> 9:16 Multi-Ratio Commercial Stage"
+      },
+      {
+        "time": "0:41",
+        "seconds": 41,
+        "title": "04 / Native Audio Breath (BGM Muted · 1-Shot UGC)"
+      },
+      {
+        "time": "0:45",
+        "seconds": 45,
+        "title": "05 / Full 16:9 Finale Sprint"
+      },
+      {
+        "time": "0:56",
+        "seconds": 56,
+        "title": "Try PixVerse V7 on Plykit (Open Prompts)"
+      }
+    ],
+    "chapters_locked": true
   },
-  "total_count": 63,
-  "template_candidate_count": 10,
+  "total_count": 64,
+  "template_candidate_count": 11,
   "cases": [
     {
       "id": "PV7-01",
@@ -69,8 +130,8 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-01.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-01.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-01&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-01&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "preview_webp": "assets/previews/pv7-01-preview.webp"
     },
     {
       "id": "PV7-02",
@@ -100,8 +161,8 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-02.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-02.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-02&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-02&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "preview_webp": "assets/previews/pv7-02-preview.webp"
     },
     {
       "id": "PV7-03",
@@ -131,8 +192,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-03.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-03.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-03&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-03&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-04",
@@ -157,8 +217,8 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-04.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-04.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-04&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-04&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "preview_webp": "assets/previews/pv7-04-preview.webp"
     },
     {
       "id": "PV7-05",
@@ -183,8 +243,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/flash-cash-pv7-05.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-05.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-05&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-05&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-06",
@@ -209,8 +268,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/renderhour-pv7-06.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-06.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-06&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-06&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-07",
@@ -235,8 +293,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/artificialanlys-pv7-07.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-07.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-07&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-07&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-08",
@@ -266,8 +323,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-08.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-08.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-08&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-08&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-09",
@@ -292,8 +348,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/ai-videos-lab-pv7-09.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-09.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-09&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-09&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-10",
@@ -318,8 +373,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/creator-pv7-10.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-10.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-10&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-10&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-11",
@@ -344,8 +398,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/kimmonismus-pv7-11.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-11.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-11&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-11&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-12",
@@ -370,8 +423,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/ai-lab-pv7-12.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-12.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-12&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-12&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-13",
@@ -401,8 +453,8 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-13.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-13.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-13&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-13&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "preview_webp": "assets/previews/pv7-13-preview.webp"
     },
     {
       "id": "PV7-14",
@@ -427,8 +479,8 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-14.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-14.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-14&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-14&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "preview_webp": "assets/previews/pv7-14-preview.webp"
     },
     {
       "id": "PV7-15",
@@ -453,8 +505,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/creator-pv7-15.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-15.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-15&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-15&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-16",
@@ -479,8 +530,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/ai-pv7-16.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-16.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-16&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-16&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-17",
@@ -505,8 +555,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/creator-pv7-17.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-17.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-17&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-17&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-18",
@@ -531,8 +580,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/ai-creator-tools-act-pv7-18.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-18.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-18&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-18&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-19",
@@ -557,8 +605,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/artificialanlys-pv7-19.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-19.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-19&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-19&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-20",
@@ -588,8 +635,8 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-20.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-20.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-20&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-20&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "preview_webp": "assets/previews/pv7-20-preview.webp"
     },
     {
       "id": "PV7-21",
@@ -614,8 +661,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-21.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-21.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-21&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-21&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-22",
@@ -640,8 +686,8 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-22.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-22.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-22&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-22&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "preview_webp": "assets/previews/pv7-22-preview.webp"
     },
     {
       "id": "PV7-23",
@@ -666,8 +712,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-23.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-23.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-23&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-23&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-24",
@@ -692,8 +737,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/tech-apex0-pv7-24.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-24.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-24&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-24&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-25",
@@ -718,8 +762,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/mayorkingai-pv7-25.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-25.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-25&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-25&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-26",
@@ -744,8 +787,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/comfyui-official-docs-pv7-26.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-26.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-26&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-26&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-27",
@@ -775,8 +817,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-pv7-27.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-27.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-27&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-27&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-28",
@@ -801,8 +842,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-28.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-28.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-28&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-28&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-29",
@@ -827,8 +867,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-pv7-29.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-29.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-29&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-29&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-30",
@@ -853,8 +892,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/sebastian-hardys-pv7-30.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-30.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-30&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-30&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-31",
@@ -879,8 +917,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/trainer1300-pv7-31.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-31.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-31&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-31&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-32",
@@ -905,8 +942,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/artificialanlys-pv7-32.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-32.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-32&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-32&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-33",
@@ -931,8 +967,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/artificialanlys-pv7-33.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-33.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-33&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-33&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-34",
@@ -957,8 +992,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/empiriolabs-ai-pv7-34.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-34.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-34&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-34&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-35",
@@ -983,8 +1017,7 @@
       "batch": "v1_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/jsfilmz-pv7-35.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-35.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-35&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-35&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-36",
@@ -1009,8 +1042,7 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-36.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-36.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-36&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-36&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-37",
@@ -1035,8 +1067,8 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-37.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-37.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-37&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-37&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "preview_webp": "assets/previews/pv7-37-preview.webp"
     },
     {
       "id": "PV7-38",
@@ -1061,8 +1093,8 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-38.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-38.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-38&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-38&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "preview_webp": "assets/previews/pv7-38-preview.webp"
     },
     {
       "id": "PV7-39",
@@ -1087,8 +1119,8 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-39.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-39.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-39&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-39&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "preview_webp": "assets/previews/pv7-39-preview.webp"
     },
     {
       "id": "PV7-40",
@@ -1113,8 +1145,8 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-40.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-40.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-40&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-40&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "preview_webp": "assets/previews/pv7-40-preview.webp"
     },
     {
       "id": "PV7-41",
@@ -1139,8 +1171,7 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-team-pv7-41.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-41.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-41&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-41&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-42",
@@ -1165,8 +1196,7 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pixverse-pv7-42.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-42.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-42&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-42&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-43",
@@ -1196,8 +1226,8 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/runware-docs-examples-pv7-43.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-43.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-43&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-43&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "preview_webp": "assets/previews/pv7-43-preview.webp"
     },
     {
       "id": "PV7-44",
@@ -1227,8 +1257,8 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/runware-docs-examples-pv7-44.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-44.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-44&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-44&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "preview_webp": "assets/previews/pv7-44-preview.webp"
     },
     {
       "id": "PV7-45",
@@ -1253,8 +1283,8 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/runware-docs-examples-pv7-45.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-45.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-45&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-45&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "preview_webp": "assets/previews/pv7-45-preview.webp"
     },
     {
       "id": "PV7-46",
@@ -1284,8 +1314,8 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/runware-docs-examples-pv7-46.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-46.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-46&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-46&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts",
+      "preview_webp": "assets/previews/pv7-46-preview.webp"
     },
     {
       "id": "PV7-47",
@@ -1310,8 +1340,7 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/smartluvon-pv7-47.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-47.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-47&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-47&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-48",
@@ -1336,8 +1365,7 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/levin-ai-pv7-48.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-48.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-48&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-48&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-49",
@@ -1362,8 +1390,7 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/viegas-estudio-pv7-49.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-49.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-49&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-49&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-50",
@@ -1388,8 +1415,7 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/snackable-ai-pv7-50.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-50.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-50&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-50&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-51",
@@ -1414,8 +1440,7 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/oklahoma-ranch-life-pv7-51.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-51.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-51&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-51&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-52",
@@ -1440,8 +1465,7 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/ufut-entertainment-pv7-52.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-52.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-52&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-52&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-53",
@@ -1466,8 +1490,7 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/ufut-entertainment-pv7-53.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-53.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-53&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-53&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-54",
@@ -1492,8 +1515,7 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/yeti-studio-ai-pv7-54.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-54.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-54&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-54&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-55",
@@ -1518,8 +1540,7 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/nobyzone-ai-pv7-55.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-55.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-55&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-55&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-56",
@@ -1544,8 +1565,7 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/nobyzone-ai-pv7-56.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-56.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-56&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-56&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-57",
@@ -1570,8 +1590,7 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/zainiall-pv7-57.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-57.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-57&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-57&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-58",
@@ -1596,8 +1615,7 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/tracy-ai-pv7-58.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-58.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-58&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-58&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-59",
@@ -1622,8 +1640,7 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/ai-pv7-59.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-59.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-59&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-59&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-60",
@@ -1648,8 +1665,7 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/ai-pv7-60.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-60.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-60&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-60&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-61",
@@ -1674,8 +1690,7 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/ai-teaching-ai-pv7-61.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-61.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-61&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-61&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-62",
@@ -1700,8 +1715,7 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/pingwest-pv7-62.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-62.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-62&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-62&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     },
     {
       "id": "PV7-63",
@@ -1726,8 +1740,38 @@
       "batch": "r1_snowball_20261216",
       "added_date": "2026-12-16",
       "prompt_file": "prompts/36kr-global-pv7-63.md",
-      "thumbnail_placeholder": "assets/thumbs/pv7-63.webp",
-      "plykit_url_utm": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-63&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=PV7-63&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
+    },
+    {
+      "id": "EXP-001",
+      "title_zh": "巴黎羊绒围巾 1080p 一步到位原生口播 UGC",
+      "title_en": "Paris Cashmere Scarf UGC (1-Shot Native Audio)",
+      "category": "native_audio_and_dialogue",
+      "model_version_tag": "pixverse-v7",
+      "platform": "Plykit_Original",
+      "creator_handle": "@Plykit",
+      "source_url": "https://plykit.ai/pixverse-v7/prompts?case=EXP-001",
+      "engagement_or_signal": "Plykit Original 1-shot 1080p native audio benchmark (8s, 9:16, 32 kHz stereo AAC)",
+      "why_it_pops": "单首帧 2K 锚定图直接一步出 8 秒 1080p 原生英语口播 UGC：人物直视镜头眼神清澈自然、手部轻抚粗针羊绒围巾纹理稳定，口型与柔和咖啡馆环境音精准同步，无背景音乐打架、零第三方商标。",
+      "prompt_structure": "2K 锚定首帧(巴黎晨光咖啡馆窗边+米白粗针羊绒围巾) + 0.1s 分段自然口播与手指轻抚织物动作 + 咖啡馆柔和环境音(无背景音乐/零第三方商标)",
+      "params_and_refs": "mode=I2V(单首帧) | ratio=9:16(继承首帧) | duration=8s | resolution=1080p | audio=true(原生英语口播)",
+      "plykit_open_feasibility": {
+        "status": "OPEN_NOW",
+        "note": "1080p 80 cr/s x 8s = 640 cr (with 2K anchor image = 680 cr total; fits Plykit live credits, Option A)."
+      },
+      "template_candidate": true,
+      "plykit_original_repro_plan": {
+        "original_asset_strategy": "Use a clean 2K sunlit Parisian cafe window portrait anchor image with an unbranded oatmeal cable-knit cashmere scarf, then run PixVerse V7 single-frame I2V with native English UGC dialogue.",
+        "plykit_params": "model=pixverse-v7, mode=image-to-video, duration=8s, resolution=1080p, generate_audio_switch=true",
+        "credits_total": 680,
+        "compliance_and_qa": "Original Plykit showcase, zero third-party trademarks, full 8.04s duration with native 32 kHz stereo AAC audio."
+      },
+      "plykit_remix_url_placeholder": "https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=EXP-001",
+      "batch": "v1_originals_20261217",
+      "added_date": "2026-12-17",
+      "prompt_file": "prompts/plykit-exp-001.md",
+      "preview_webp": "assets/previews/exp-001-preview.webp",
+      "plykit_url_utm": "https://plykit.ai/pixverse-v7/prompts?case=EXP-001&utm_source=github&utm_medium=showcases_json&utm_campaign=awesome-pixverse-v7-prompts"
     }
   ]
 }
