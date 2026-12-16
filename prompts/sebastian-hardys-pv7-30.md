@@ -1,0 +1,48 @@
+# PV7-30 · Create 3D Animated Stories With AI | PixVerse V7 Full Tutorial
+
+> **3D 动画角色长篇故事实战全教程（从角色设定到 60s 多机位成片）**
+>
+> [![Remake on Plykit](https://img.shields.io/badge/Try_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-30&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+
+| Field | Value |
+| :--- | :--- |
+| **Case ID** | `PV7-30` |
+| **Model Version** | `pixverse-v7` |
+| **Category** | `Native Audio & Dialogue` (`native_audio_and_dialogue`) |
+| **Platform & Creator** | YouTube · [Sebastian Hardys](https://www.youtube.com/watch?v=dHVNm13ne_0) |
+| **Original Post** | [Open Source Post ↗](https://www.youtube.com/watch?v=dHVNm13ne_0) |
+| **Plykit Live Feasibility** | `{'status': 'OPEN_NOW', 'note': '可配合 Plykit 生图模型先出 3D 角色三视图，再走 PixVerse V7 R2V 保角色不走样。'}` |
+| **Added Date / Batch** | `2026-12-16` (`v1_20261216`) |
+
+---
+
+## Prompt Structure / Reproducible Blueprint
+
+> Note: Structured workflow breakdown distilled from the public showcase for reproducible creation (not claimed as a verbatim copy unless quoted by the creator).
+
+```text
+3D CG 风格锚定 + 角色服装与表情规范 + 多角度运镜时间段 + 氛围配乐
+```
+
+## Parameters & References
+
+```text
+mode=T2V / I2V / R2V | style=3D animation | audio=true
+```
+
+## Why It Works & Signal
+
+- **Creative Breakdown**: 面向动画短剧与儿童内容创作者的实操全流程拆解：演示如何利用 V7 把 3D 动画角色、布光氛围与多视角镜头放进同一工作流连续出片。
+- **Community / Official Signal**: YouTube oEmbed Verified · 完整示范 3D 动画短片角色一致性、多机位与光照控制全流程
+
+## One-Click Remake on Plykit
+
+- **English Workspace**: [▶ Open PixVerse V7 with `PV7-30` prefill on Plykit](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-30&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+- **中文工作台**: [▶ 在 Plykit 中文站一键复刻 `PV7-30`](https://plykit.ai/zh/pixverse-v7?ref=awesome_pv7&case=PV7-30&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
+
+---
+
+## Attribution & 24h Takedown Policy
+
+- **Credit**: Original showcase belongs to **Sebastian Hardys** (YouTube: https://www.youtube.com/watch?v=dHVNm13ne_0).
+- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-30) or email `support@plykit.ai` with Case ID `PV7-30`. We remove entries within 24 hours.

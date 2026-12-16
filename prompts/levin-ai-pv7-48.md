@@ -1,0 +1,48 @@
+# PV7-48 · German Hands-On: PixVerse V7 Beats Seedance 2.5 in Rankings — How Does It Test?
+
+> **德区对比实测：PixVerse V7 榜单击败 Seedance 2.5 后的真机实战检验**
+>
+> [![Remake on Plykit](https://img.shields.io/badge/Try_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-48&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+
+| Field | Value |
+| :--- | :--- |
+| **Case ID** | `PV7-48` |
+| **Model Version** | `pixverse-v7` |
+| **Category** | `Benchmarks & Technical Guides` (`cross_model_benchmarks`) |
+| **Platform & Creator** | YouTube · [Levin AI](https://www.youtube.com/watch?v=1G297vSvQhU) |
+| **Original Post** | [Open Source Post ↗](https://www.youtube.com/watch?v=1G297vSvQhU) |
+| **Plykit Live Feasibility** | `{'status': 'OPEN_NOW', 'note': '德语等欧洲多语种 Prompt 与原生口播均受 V7 支持。'}` |
+| **Added Date / Batch** | `2026-12-16` (`r1_snowball_20261216`) |
+
+---
+
+## Prompt Structure / Reproducible Blueprint
+
+> Note: Structured workflow breakdown distilled from the public showcase for reproducible creation (not claimed as a verbatim copy unless quoted by the creator).
+
+```text
+跨语言提示词实跑对比(PixVerse V7 vs Seedance 2.5)
+```
+
+## Parameters & References
+
+```text
+benchmark=PixVerse V7 vs Seedance 2.5 | region=DE
+```
+
+## Why It Works & Signal
+
+- **Creative Breakdown**: 不迷信榜单跑分，用真实创作者 Prompt 检验 PixVerse V7 在榜单超越 Seedance 2.5 后的实际画面质感与提示词执行率。
+- **Community / Official Signal**: YouTube oEmbed Verified · 德语区硬核 AI 视频频道首日对比实测
+
+## One-Click Remake on Plykit
+
+- **English Workspace**: [▶ Open PixVerse V7 with `PV7-48` prefill on Plykit](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-48&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+- **中文工作台**: [▶ 在 Plykit 中文站一键复刻 `PV7-48`](https://plykit.ai/zh/pixverse-v7?ref=awesome_pv7&case=PV7-48&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
+
+---
+
+## Attribution & 24h Takedown Policy
+
+- **Credit**: Original showcase belongs to **Levin AI** (YouTube: https://www.youtube.com/watch?v=1G297vSvQhU).
+- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-48) or email `support@plykit.ai` with Case ID `PV7-48`. We remove entries within 24 hours.

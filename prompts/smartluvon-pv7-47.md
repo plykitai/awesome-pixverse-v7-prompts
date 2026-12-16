@@ -1,0 +1,48 @@
+# PV7-47 · PixVerse V7 — 60s Video With Sound: 17 Examples & Kling 4.5 Preview Comparison
+
+> **俄区深度评测：PixVerse V7 17 例实测与 Kling 4.5 Preview 并排对照**
+>
+> [![Remake on Plykit](https://img.shields.io/badge/Try_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-47&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+
+| Field | Value |
+| :--- | :--- |
+| **Case ID** | `PV7-47` |
+| **Model Version** | `pixverse-v7` |
+| **Category** | `Benchmarks & Technical Guides` (`cross_model_benchmarks`) |
+| **Platform & Creator** | YouTube · [Smartluvon](https://www.youtube.com/watch?v=cMac3KCUZis) |
+| **Original Post** | [Open Source Post ↗](https://www.youtube.com/watch?v=cMac3KCUZis) |
+| **Plykit Live Feasibility** | `{'status': 'OPEN_NOW', 'note': 'Plykit 已同步部署 /pixverse-v7，可结合站内多模型对照页形成客观选型参考。'}` |
+| **Added Date / Batch** | `2026-12-16` (`r1_snowball_20261216`) |
+
+---
+
+## Prompt Structure / Reproducible Blueprint
+
+> Note: Structured workflow breakdown distilled from the public showcase for reproducible creation (not claimed as a verbatim copy unless quoted by the creator).
+
+```text
+17 组多题材实跑样本 + PixVerse V7 vs Kling 4.5 Preview 同题并排检验
+```
+
+## Parameters & References
+
+```text
+benchmark=17 V7 examples vs Kling 4.5 Preview | audio=true
+```
+
+## Why It Works & Signal
+
+- **Creative Breakdown**: 目前 YouTube 覆盖样本量最大的单支多案例测评之一（17 个真实测试片段），并直接与同期旗舰 Kling 4.5 Preview 在 60s vs 45s 表现上正面交锋。
+- **Community / Official Signal**: YouTube oEmbed Verified · 含 17 组实测样例及对比 Kling 4.5 Preview 评测视频
+
+## One-Click Remake on Plykit
+
+- **English Workspace**: [▶ Open PixVerse V7 with `PV7-47` prefill on Plykit](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-47&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+- **中文工作台**: [▶ 在 Plykit 中文站一键复刻 `PV7-47`](https://plykit.ai/zh/pixverse-v7?ref=awesome_pv7&case=PV7-47&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
+
+---
+
+## Attribution & 24h Takedown Policy
+
+- **Credit**: Original showcase belongs to **Smartluvon** (YouTube: https://www.youtube.com/watch?v=cMac3KCUZis).
+- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-47) or email `support@plykit.ai` with Case ID `PV7-47`. We remove entries within 24 hours.

@@ -1,0 +1,48 @@
+# PV7-49 · Spanish Benchmark: PixVerse V7 vs the Rest — Best AI Video Model?
+
+> **西语区横评实测：PixVerse V7 vs 主流视频模型全方位检验**
+>
+> [![Remake on Plykit](https://img.shields.io/badge/Try_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-49&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+
+| Field | Value |
+| :--- | :--- |
+| **Case ID** | `PV7-49` |
+| **Model Version** | `pixverse-v7` |
+| **Category** | `Benchmarks & Technical Guides` (`cross_model_benchmarks`) |
+| **Platform & Creator** | YouTube · [Viegas Estudio](https://www.youtube.com/watch?v=OhY_VWwvbB8) |
+| **Original Post** | [Open Source Post ↗](https://www.youtube.com/watch?v=OhY_VWwvbB8) |
+| **Plykit Live Feasibility** | `{'status': 'OPEN_NOW', 'note': '支持拉美/西班牙语创作者多语种内容工作流。'}` |
+| **Added Date / Batch** | `2026-12-16` (`r1_snowball_20261216`) |
+
+---
+
+## Prompt Structure / Reproducible Blueprint
+
+> Note: Structured workflow breakdown distilled from the public showcase for reproducible creation (not claimed as a verbatim copy unless quoted by the creator).
+
+```text
+多场景影视商业测评 + 西语创意工作流检验
+```
+
+## Parameters & References
+
+```text
+mode=T2V / I2V | region=ES | audio=true
+```
+
+## Why It Works & Signal
+
+- **Creative Breakdown**: 高人气西语影视创作者评测，验证 V7 在西语提示词理解、镜头语言与商业可用度方面的跨语种实力。
+- **Community / Official Signal**: YouTube oEmbed Verified · 767+ 首日高播放西语区深度横评
+
+## One-Click Remake on Plykit
+
+- **English Workspace**: [▶ Open PixVerse V7 with `PV7-49` prefill on Plykit](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-49&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+- **中文工作台**: [▶ 在 Plykit 中文站一键复刻 `PV7-49`](https://plykit.ai/zh/pixverse-v7?ref=awesome_pv7&case=PV7-49&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
+
+---
+
+## Attribution & 24h Takedown Policy
+
+- **Credit**: Original showcase belongs to **Viegas Estudio** (YouTube: https://www.youtube.com/watch?v=OhY_VWwvbB8).
+- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-49) or email `support@plykit.ai` with Case ID `PV7-49`. We remove entries within 24 hours.

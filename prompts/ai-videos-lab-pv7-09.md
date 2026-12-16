@@ -1,0 +1,48 @@
+# PV7-09 · PixVerse V7 vs Seedance 2.5: Can AI Follow Orders?
+
+> **PixVerse V7 vs Seedance 2.5：指令与时间轴服从度盲测对照**
+>
+> [![Remake on Plykit](https://img.shields.io/badge/Try_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-09&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+
+| Field | Value |
+| :--- | :--- |
+| **Case ID** | `PV7-09` |
+| **Model Version** | `pixverse-v7` |
+| **Category** | `0.1s Timestamp Choreography` (`timestamp_choreography`) |
+| **Platform & Creator** | YouTube · [AI Videos Lab](https://www.youtube.com/watch?v=cZe_U8Qv0YA) |
+| **Original Post** | [Open Source Post ↗](https://www.youtube.com/watch?v=cZe_U8Qv0YA) |
+| **Plykit Live Feasibility** | `{'status': 'OPEN_NOW', 'note': 'Plykit 同时已上线 /pixverse-v7 与 /seedance-2-5，创作者可在同一工作台用相同 Prompt 亲测对比。'}` |
+| **Added Date / Batch** | `2026-12-16` (`v1_20261216`) |
+
+---
+
+## Prompt Structure / Reproducible Blueprint
+
+> Note: Structured workflow breakdown distilled from the public showcase for reproducible creation (not claimed as a verbatim copy unless quoted by the creator).
+
+```text
+多约束对比测试脚本(动作顺序/镜头切换时机/物体状态改变) + 同题并排实跑对照
+```
+
+## Parameters & References
+
+```text
+mode=T2V / I2V | benchmark=PixVerse V7 vs Seedance 2.5 | audio=true
+```
+
+## Why It Works & Signal
+
+- **Creative Breakdown**: 直面专业视频创作者最关心的「听话能力」：把 PixVerse V7 与 Seedance 2.5 放在同一组高难度约束提示词下比对，检验 V7 是否真能做到不擅自加戏、按时间点切镜。
+- **Community / Official Signal**: YouTube oEmbed Verified · 395+ 首发实测播放，专测两款旗舰模型的严格脚本服从度
+
+## One-Click Remake on Plykit
+
+- **English Workspace**: [▶ Open PixVerse V7 with `PV7-09` prefill on Plykit](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-09&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+- **中文工作台**: [▶ 在 Plykit 中文站一键复刻 `PV7-09`](https://plykit.ai/zh/pixverse-v7?ref=awesome_pv7&case=PV7-09&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
+
+---
+
+## Attribution & 24h Takedown Policy
+
+- **Credit**: Original showcase belongs to **AI Videos Lab** (YouTube: https://www.youtube.com/watch?v=cZe_U8Qv0YA).
+- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-09) or email `support@plykit.ai` with Case ID `PV7-09`. We remove entries within 24 hours.

@@ -1,0 +1,48 @@
+# PV7-12 · Japanese Hands-On: 0.1s Timing Control & High Cross-Shot Consistency
+
+> **日区开发者实测：0.1 秒时间轴控制与跨镜头角色一致性**
+>
+> [![Remake on Plykit](https://img.shields.io/badge/Try_%26_Remake_on_Plykit-PixVerse%20V7-0EA5E9?style=for-the-badge)](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-12&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+
+| Field | Value |
+| :--- | :--- |
+| **Case ID** | `PV7-12` |
+| **Model Version** | `pixverse-v7` |
+| **Category** | `0.1s Timestamp Choreography` (`timestamp_choreography`) |
+| **Platform & Creator** | YouTube · [とうや【AIイラストLab.】](https://www.youtube.com/watch?v=63zMGcSm1wQ) |
+| **Original Post** | [Open Source Post ↗](https://www.youtube.com/watch?v=63zMGcSm1wQ) |
+| **Plykit Live Feasibility** | `{'status': 'OPEN_NOW', 'note': 'Plykit 全部支持日语 Prompt 语义与 0.1s 时间戳语法，建议搭配 R2V 多视角人设图使用。'}` |
+| **Added Date / Batch** | `2026-12-16` (`v1_20261216`) |
+
+---
+
+## Prompt Structure / Reproducible Blueprint
+
+> Note: Structured workflow breakdown distilled from the public showcase for reproducible creation (not claimed as a verbatim copy unless quoted by the creator).
+
+```text
+角色视觉规范 + 0.1s 精度分镜时间轴 + 日系动作与镜头节奏
+```
+
+## Parameters & References
+
+```text
+mode=I2V / R2V | precision=0.1s cues | audio=true
+```
+
+## Why It Works & Signal
+
+- **Creative Breakdown**: 聚焦二次元与日系角色创作最敏感的「角色五官/服饰不崩 + 0.1 秒分镜切拍」实测，为动画 PV / 漫剧赛道提供跨语言实证参考。
+- **Community / Official Signal**: YouTube oEmbed Verified · Digg AI 精选收录的日区高一致性与 0.1s 控时深度实测
+
+## One-Click Remake on Plykit
+
+- **English Workspace**: [▶ Open PixVerse V7 with `PV7-12` prefill on Plykit](https://plykit.ai/pixverse-v7?ref=awesome_pv7&case=PV7-12&utm_source=github&utm_medium=prompt_file&utm_campaign=awesome-pixverse-v7-prompts)
+- **中文工作台**: [▶ 在 Plykit 中文站一键复刻 `PV7-12`](https://plykit.ai/zh/pixverse-v7?ref=awesome_pv7&case=PV7-12&utm_source=github&utm_medium=prompt_file_zh&utm_campaign=awesome-pixverse-v7-prompts)
+
+---
+
+## Attribution & 24h Takedown Policy
+
+- **Credit**: Original showcase belongs to **とうや【AIイラストLab.】** (YouTube: https://www.youtube.com/watch?v=63zMGcSm1wQ).
+- **24-Hour Takedown**: If you are the creator and would like this entry modified or removed, please [open a Takedown Issue](https://github.com/plykitai/awesome-pixverse-v7-prompts/issues/new?template=takedown-request.md&title=Takedown+Request:+PV7-12) or email `support@plykit.ai` with Case ID `PV7-12`. We remove entries within 24 hours.
